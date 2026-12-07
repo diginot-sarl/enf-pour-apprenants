@@ -20,6 +20,6 @@ export function HomePage() {
     {selected&&<section className="space-y-3"><h2 className="text-lg font-semibold">Au programme aujourd’hui</h2><ScheduleContent key={selected.id} promotion={selected.id} compact/></section>}
     {selected&&<section className="space-y-3"><h2 className="text-lg font-semibold">Prochains travaux pratiques</h2><AssignmentList key={selected.id} promotion={selected.id} compact/></section>}
     <section className="space-y-3"><h2 className="text-lg font-semibold">Derniers communiqués</h2><AnnouncementList key={selected?.id||'all'} promotion={selected?.id||''} compact/></section>
-    <Card className="flex flex-wrap items-center justify-between gap-3 p-5"><div><h2 className="font-semibold">Enrichir les ressources de votre promotion</h2><p className="mt-1 text-sm text-muted-foreground">La contribution publique sera activée après mise en place de la modération.</p></div><Button asChild><a href="#/contribuer"><Plus size={18}/> Contribuer</a></Button></Card>
+    <Card className="flex flex-wrap items-center justify-between gap-3 p-5"><div><h2 className="font-semibold">Enrichir les ressources de votre promotion</h2><p className="mt-1 text-sm text-muted-foreground">Partagez un document ou une information utile à votre promotion.</p></div><Button asChild><a href="#/contribuer"><Plus size={18}/> Contribuer</a></Button></Card>
   </div>
 }
