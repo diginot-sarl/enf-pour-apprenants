@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict'
+import {createHash,randomUUID} from 'node:crypto'
+import {authenticate} from './import-resource.mjs'
+const base=(process.env.ENF_URL||'http://127.0.0.1:8090').replace(/\/$/,'')
+const token=await authenticate(base,process.env.ENF_ADMIN_EMAIL,process.env.ENF_ADMIN_PASSWORD)
+const path=(collection,id='')=>'/api/collections/'+collection+'/records'+(id?'/'+id:'')
+async function request(route,{method='GET',body,auth=false,expected=200}={}){
+ const headers={...(auth?{Authorization:typeof auth==='string'?auth:token}:{}),...(body&&!(body instanceof FormData)?{'Content-Type':'application/json'}:{})}
+ const r=await fetch(base+route,{method,headers,body:body instanceof FormData?body:body?JSON.stringify(body):undefined})
+ const raw=await r.text()
+ assert.equal(r.status,expected,route+' : '+raw.slice(0,600))
+ return raw?JSON.parse(raw):null
+}
+const post=(route,body,expected=200,auth=false)=>request(route,{method:'POST',body,expected,auth})
+const courses=(await request(path('courses'))).items
+const course=courses[0]
+const tag=randomUUID()
+const proposal=(kind,values={},file)=>{const form=new FormData();form.set('consent','yes');form.set('payload',JSON.stringify({kind,title:'Temporary CI '+tag,promotion:course.promotion,course:course.id,...values}));if(file)form.set('file',new Blob([file],{type:'application/pdf'}),'fixture.pdf');return form}
+const auto=await post('/api/enf/contribute',proposal('assignment',{instructions:'CI only',assignment_type:'individual',due_date:'2027-01-01T11:00:00Z'}),201)
+assert.equal(auto.status,'published','TP sans fichier publié automatiquement')
+const tp=await request(path('assignments',auto.published_id))
+assert.equal(tp.is_verified,false)
+const manual=await post('/api/enf/contribute',proposal('announcement',{course:'',category:'academic',audience:'promotions',content:'CI only'}),201)
+assert.equal(manual.status,'pending')
+await request(path('contributions',manual.id),{expected:403})
+await post('/api/enf/moderate/'+manual.id,{action:'approve'},403)
+const approved=await post('/api/enf/moderate/'+manual.id,{action:'approve'},200,true)
+assert.equal(approved.status,'published')
+assert.equal((await request(path('announcements',approved.published_id))).is_verified,true)
+await post('/api/enf/moderate/'+manual.id,{action:'approve'},400,true)
+const bytes=Buffer.concat([Buffer.from('%PDF-1.4\n%'+tag+'\n'),Buffer.from([255,128,0]),Buffer.from('\n%%EOF')])
+const upload=await post('/api/enf/contribute',proposal('resource',{category:'notes',description:'CI only'},bytes),201)
+assert.equal(upload.status,'pending','fichier non analysé reste privé même en mode auto')
+const saved=await request(path('contributions',upload.id),{auth:true})
+assert.equal(saved.file_checksum,createHash('sha256').update(bytes).digest('hex'))
+assert.equal(saved.scan_status,'unscanned')
+const raw=await fetch(base+'/api/files/'+saved.collectionId+'/'+saved.id+'/'+saved.files[0])
+assert.ok([403,404].includes(raw.status),'fichier de contribution privé')
+await post('/api/enf/moderate/'+upload.id,{action:'approve'},400,true)
+const published=await post('/api/enf/moderate/'+upload.id,{action:'approve',file_reviewed:true},200,true)
+const resource=await request(path('resources',published.published_id))
+assert.equal(resource.checksum,saved.file_checksum)
+const downloaded=await fetch(base+'/api/files/'+resource.collectionId+'/'+resource.id+'/'+resource.document)
+assert.equal(downloaded.status,200)
+assert.deepEqual(Buffer.from(await downloaded.arrayBuffer()),bytes)
+const report=await post('/api/enf/report',{target_type:'resources',target_id:resource.id,reason:'CI test'},201)
+await post('/api/enf/report/'+report.id,{status:'resolved',reason:'CI checked'},200,true)
+await post('/api/enf/withdraw/resources/'+resource.id,{reason:'CI withdrawal'},200,true)
+await request(path('resources',resource.id),{expected:404})
+assert.equal((await fetch(base+'/api/files/'+resource.collectionId+'/'+resource.id+'/'+resource.document)).status,404)
+const correction=await post('/api/enf/contribute',proposal('correction',{description:'CI correction'}),201)
+assert.equal(correction.status,'pending')
+await post('/api/enf/moderate/'+correction.id,{action:'resolve',reason:'CI checked'},200,true)
+await post('/api/enf/policy/assignment',{mode:'disabled'},200,true)
+await post('/api/enf/contribute',proposal('assignment',{instructions:'CI only',assignment_type:'individual',due_date:'2027-01-01T11:00:00Z'}),403)
+await post('/api/enf/policy/assignment',{mode:'auto'},200,true)
+const logs=(await request(path('moderation_logs'),{auth:true})).items
+assert.ok(logs.some(x=>x.action==='auto_published'&&x.subject_id===auto.id))
+assert.ok(logs.some(x=>x.action==='withdrawn'&&x.subject_id===resource.id))
+console.log('Contributions : validation auto/manuelle, fichiers privés, SHA-256, signalements, retrait, politiques et journal vérifiés.')

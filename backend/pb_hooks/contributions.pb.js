@@ -61,3 +61,15 @@ routerAdd("POST","/api/enf/report/{id}",e=>{
  e.app.runInTransaction(tx=>{const r=tx.findRecordById("reports",e.request.pathValue("id"));if(r.getString("status")!=="pending")throw new BadRequestError("Signalement déjà traité");r.set("status",status);r.set("resolution",reason);r.set("moderated_by",who);tx.save(r);s.log(tx,"report",r.id,status,who,reason)})
  return e.json(200,{status})
 })
+
+routerAdd("POST","/api/enf/withdraw/{collection}/{id}",e=>{
+ const s=require(__hooks+"/contribution-service.js"),who=s.actor(e)
+ const collection=s.choice(e.request.pathValue("collection"),["resources","assignments","schedules","announcements"])
+ const reason=s.str(e.requestInfo().body.reason,2000,true),id=e.request.pathValue("id")
+ e.app.runInTransaction(tx=>{
+   const r=tx.findRecordById(collection,id)
+   if(r.getString("status")!=="published")throw new BadRequestError("Contenu non publié")
+   r.set("status","withdrawn");tx.save(r);s.log(tx,collection,id,"withdrawn",who,reason)
+ })
+ return e.json(200,{status:"withdrawn"})
+})

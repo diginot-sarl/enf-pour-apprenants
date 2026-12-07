@@ -1,6 +1,14 @@
 # Historique
 
-## 0.5.0 — Lot 5 (validation CI à vérifier)
+## 0.6.0 — Lot 6 (validation CI à vérifier)
+- Correction du filtrage des communiqués ciblés ; CI du socle lot 5 réussie (47923508619).
+- Soumissions publiques typées, fichiers privés, contrôle serveur et empreinte SHA-256 brute.
+- Politiques de validation par type, publication transactionnelle, approbation/rejet et traitement des corrections.
+- Signalements, retrait journalisé et interfaces publiques.
+- Automatisation des fichiers uniquement si scanner opérationnel ; sinon contrôle manuel obligatoire.
+- Tests d’intégration des parcours de modération.
+
+## 0.5.0 — Lot 5
 - Horaires jour/semaine et séances par cours, heure de Kinshasa.
 - Sept périodes et 128 séances du PDF ENF, sans fichier institutionnel committé.
 - TP, modalités de remise, échéances et annexes protégées.
