@@ -1,7 +1,46 @@
 # ENF pour apprenants
 
-Portail communautaire de consultation des supports de cours de l’École Nationale des Finances.
+Portail communautaire de consultation des supports de cours de l’École Nationale des Finances. Version 0.1.0 — socle technique, non destiné à la production publique.
 
-Socle technique : React, TypeScript, Vite et PocketBase auto-hébergé. Développement par lots versionnés.
+## Stack
+React, TypeScript, Vite, Redux Toolkit, RTK Query, Tailwind CSS, shadcn/ui, PocketBase (SQLite et fichiers), Docker/Dokploy. Version PocketBase épinglée : 0.43.0. Le logo original et DM Sans seront intégrés au lot 2.
 
-Ne pas publier de documents institutionnels, de données personnelles ou de secrets dans ce dépôt public.
+## Démarrer avec Docker
+Prérequis : Docker Engine et Compose v2. Depuis la racine :
+```sh
+docker compose up --build -d
+docker compose logs -f enf
+```
+Portail : http://localhost:8090 ; console technique : http://localhost:8090/_/ ; API santé : http://localhost:8090/api/health. Les données sont conservées dans le volume enf_data. Suivre les instructions de première configuration PocketBase pour créer un superutilisateur ; ne jamais enregistrer ses identifiants dans Git.
+
+## Développement local sans Docker
+1. Installer Node.js 22.12+ et télécharger PocketBase 0.43.0 depuis https://pocketbase.io/docs/ ; extraire le binaire dans backend/.
+2. Dans backend/, lancer `./pocketbase serve --http=127.0.0.1:8090` (Windows : `pocketbase.exe serve --http=127.0.0.1:8090`).
+3. Dans un autre terminal :
+```sh
+cd frontend
+npm install
+npm run dev
+```
+Ouvrir http://localhost:5173. Vite relaie /api vers PocketBase. Pour un backend distinct, copier frontend/.env.example vers frontend/.env.local et définir VITE_POCKETBASE_URL.
+
+## Vérifications
+```sh
+cd frontend
+npm test
+npm run build
+cd ..
+node scripts/smoke.mjs
+```
+Le smoke test nécessite l'image Docker démarrée (API et frontend compilé sur le même port). Les versions directes npm sont épinglées ; le package-lock.json sera consolidé après une installation réussie. Ne pas utiliser npm ci avant sa création.
+
+## Données et permissions
+Les migrations initiales créent les années, cycles, promotions, enseignants et cours. Un cours a une seule promotion obligatoire ; Tronc commun est une promotion. Les lectures du catalogue sont publiques, les écritures sont verrouillées au lot 1. Les comptes utilisateurs sont créés par le superutilisateur, sans inscription publique ni auto-attribution de rôle. Aucun contenu pédagogique réel n’est fourni avec ce lot.
+
+Les supports, horaires, TP, communiqués, contributions et le backoffice seront ajoutés dans les lots suivants. Les soumissions publiques ne sont pas activées avant la mise en place des contrôles et de la modération.
+
+## Dokploy (préparation)
+Construire depuis le Dockerfile, exposer le port interne 8090 via le proxy HTTPS et monter un volume persistant sur /pb/pb_data. Ne pas ouvrir le port 8090 directement à Internet. La console technique doit être restreinte, et des sauvegardes externalisées, une politique de sécurité et les tests de recette sont requis avant une mise en production.
+
+## Dépôt public
+Ne pas publier de données personnelles, de supports réservés, de secrets, de sauvegardes ou de contenu non autorisé. Les migrations et les hooks sont versionnés ; pb_data et les fichiers téléversés restent locaux.

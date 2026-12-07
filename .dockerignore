@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+backend/pb_data
+backend/pb_public
+backend/pocketbase*
+.git
+.github

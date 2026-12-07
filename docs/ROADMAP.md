@@ -1,0 +1,11 @@
+# Feuille de route
+- 0.1.0 : initialisation du projet.
+- 0.2.0 : logo original ENF, DM Sans, design system, navigation et thèmes.
+- 0.3.0 : organisation académique, enseignants et catalogue.
+- 0.4.0 : bibliothèque des supports.
+- 0.5.0 : horaires, TP, communiqués.
+- 0.6.0 : contributions et modération configurable.
+- 0.7.0 : backoffice.
+- 0.8.0 : PWA, recherche globale, partage et optimisation.
+- 0.9.0 : recette fonctionnelle, sécurité et données initiales autorisées.
+- 1.0.0 : déploiement sur VPS via Dokploy.
