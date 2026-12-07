@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
-      - run: npm audit --omit=dev --audit-level=high
+      - run: npm audit --audit-level=high
       - name: Full dependency audit report
         run: npm audit --json > audit-report.json || true
       - uses: actions/upload-artifact@v4
@@ -93,7 +93,7 @@ jobs:
         run: docker compose -f docker-compose.production.yml down -v
 
   release:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     needs: [frontend, integration, production]
     runs-on: ubuntu-24.04
     permissions:
@@ -108,6 +108,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(node -p "require('./frontend/package.json').version")
-          if [ "$version" != "1.0.0" ]; then exit 0; fi
+          if [ "$version" != "1.0.1" ]; then exit 0; fi
           if gh release view "v$version" >/dev/null 2>&1; then exit 0; fi
           gh release create "v$version" --target "$GITHUB_SHA" --title "ENF pour apprenants V$version" --notes-file docs/RELEASE_NOTES.md
