@@ -33,7 +33,7 @@ jobs:
           node-version: '22'
       - run: docker compose up --build -d
       - run: node scripts/smoke.mjs
-      - name: Test protected resources
+      - name: Test protected resources and academic information
         shell: bash
         run: |
           export ENF_ADMIN_EMAIL=ci-resources@example.invalid
@@ -41,6 +41,7 @@ jobs:
           echo "::add-mask::$ENF_ADMIN_PASSWORD"
           docker compose exec -T enf /pb/pocketbase superuser upsert "$ENF_ADMIN_EMAIL" "$ENF_ADMIN_PASSWORD"
           node scripts/smoke-resources.mjs
+          node scripts/smoke-information.mjs
       - if: failure()
         run: docker compose logs --no-color
       - if: always()

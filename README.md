@@ -1,9 +1,9 @@
 # ENF pour apprenants
 
-Portail communautaire de consultation des supports de cours de l’École Nationale des Finances. Version 0.4.0 — bibliothèque pédagogique, non destiné à la production publique.
+Portail communautaire de consultation des supports de cours de l’École Nationale des Finances. Version 0.5.0 — informations académiques, non destiné à la production publique.
 
 ## Stack
-React, TypeScript, Vite, Redux Toolkit, RTK Query, Tailwind CSS, shadcn/ui, PocketBase (SQLite et fichiers), Docker/Dokploy. Version PocketBase épinglée : 0.43.0. DM Sans auto-hébergée, thèmes clair/sombre/système, navigation publique et structure d’administration. Le logo est un extrait du document ENF fourni ; remplacer par le fichier source haute définition autorisé avant la publication. Promotions, catalogue et bibliothèque sont connectés à PocketBase. Les autres pages métier restent des états vides jusqu’aux lots correspondants.
+React, TypeScript, Vite, Redux Toolkit, RTK Query, Tailwind CSS, shadcn/ui, PocketBase (SQLite et fichiers), Docker/Dokploy. Version PocketBase épinglée : 0.43.0. DM Sans auto-hébergée, thèmes clair/sombre/système, navigation publique et structure d’administration. Le logo est un extrait du document ENF fourni ; remplacer par le fichier source haute définition autorisé avant la publication. Promotions, catalogue, bibliothèque, horaires, TP et communiqués sont connectés à PocketBase. Les contributions et le backoffice restent en préparation.
 
 ## Démarrer avec Docker
 Prérequis : Docker Engine et Compose v2. Depuis la racine :
@@ -37,7 +37,7 @@ Le smoke test nécessite l'image Docker démarrée (API et frontend compilé sur
 ## Données et permissions
 Les migrations initiales créent les années, cycles, promotions, enseignants et cours. Un cours a une seule promotion obligatoire ; Tronc commun est une promotion. Les lectures du catalogue sont publiques, les écritures sont verrouillées au lot 1. Les comptes utilisateurs sont créés par le superutilisateur, sans inscription publique ni auto-attribution de rôle. Un référentiel initial Cycle A / Tronc commun / 2026-2027 est créé par migration, à vérifier avant publication officielle. La gestion des années, cycles, promotions, enseignants et cours se fait via la console technique PocketBase jusqu’au lot 7. Les supports originaux ne sont pas publiés.
 
-La bibliothèque gère les supports protégés, les téléchargements et la prévisualisation PDF native. Pour importer un fichier avec son empreinte SHA-256, voir [docs/RESOURCES.md](docs/RESOURCES.md). Les horaires, TP, communiqués, contributions et le backoffice seront ajoutés dans les lots suivants. Les soumissions publiques ne sont pas activées avant la mise en place des contrôles et de la modération.
+La bibliothèque gère les supports protégés, les téléchargements et la prévisualisation PDF native. Pour importer un fichier avec son empreinte SHA-256, voir [docs/RESOURCES.md](docs/RESOURCES.md). Les horaires, TP et communiqués sont consultables. Le référentiel initial comprend sept horaires et 128 créneaux de cours, issus du PDF transmis. Voir [docs/INFORMATION.md](docs/INFORMATION.md). Les contributions et le backoffice seront ajoutés dans les lots suivants. Les soumissions publiques ne sont pas activées avant la mise en place des contrôles et de la modération.
 
 ## Dokploy (préparation)
 Construire depuis le Dockerfile, exposer le port interne 8090 via le proxy HTTPS et monter un volume persistant sur /pb/pb_data. Ne pas ouvrir le port 8090 directement à Internet. La console technique doit être restreinte, et des sauvegardes externalisées, une politique de sécurité et les tests de recette sont requis avant une mise en production.

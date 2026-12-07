@@ -1,6 +1,18 @@
 # Historique
 
-## 0.4.0 — Lot 4 (validation CI à vérifier)
+## 0.5.0 — Lot 5 (validation CI à vérifier)
+- Horaires jour/semaine et séances par cours, heure de Kinshasa.
+- Sept périodes et 128 séances du PDF ENF, sans fichier institutionnel committé.
+- TP, modalités de remise, échéances et annexes protégées.
+- Communiqués généraux/ciblés, catégories, épinglage, pièces jointes.
+- Accueil et fiches de cours connectés aux nouveaux modules.
+- Tests de cohérence, visibilité et dates.
+
+## Correctif 0.4.0
+- Corrige TS2322 : option download booléenne dans le SDK PocketBase.
+- CI réussie : run 47921973447.
+
+## 0.4.0 — Lot 4
 - Bibliothèque par promotion, filtres, recherche et pagination.
 - Supports récents, supports par cours et fiches partageables.
 - Fichiers protégés, aperçu PDF natif, téléchargement et partage WhatsApp.
