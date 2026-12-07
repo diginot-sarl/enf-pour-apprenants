@@ -42,6 +42,8 @@ jobs:
           docker compose exec -T enf /pb/pocketbase superuser upsert "$ENF_ADMIN_EMAIL" "$ENF_ADMIN_PASSWORD"
           node scripts/smoke-resources.mjs
           node scripts/smoke-information.mjs
+          # Allow the built-in authentication rate-limit window to reset.
+          sleep 4
           node scripts/smoke-contributions.mjs
       - if: failure()
         run: docker compose logs --no-color
