@@ -37,7 +37,7 @@ try{
  assert.equal((await fetch(path('announcements',notice.id))).status,404)
  await create('announcements',{title:'Invalid target',content:'CI only',category:'academic',audience:'promotions',status:'published'},400)
  assert.equal((await fetch(path('announcements',notice.id),{method:'PATCH',headers,body:JSON.stringify({status:'published'})})).status,200)
- assert.ok((await list('announcements','promotions ?= "'+promotion.id+'"')).some(x=>x.id===notice.id))
+ assert.ok((await list('announcements')).some(x=>x.id===notice.id && x.promotions.includes(promotion.id)))
  for(const collection of ['schedules','schedule_sessions','assignments','announcements']){
   const response=await fetch(path(collection),{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
   assert.equal(response.status,403,'écriture anonyme interdite')

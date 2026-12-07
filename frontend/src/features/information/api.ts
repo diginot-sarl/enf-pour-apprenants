@@ -19,8 +19,8 @@ export const informationApi=api.injectEndpoints({endpoints:b=>({
  }}),
  assignment:b.query<Assignment,string>({async queryFn(id){try{return {data:await pb.collection('assignments').getOne<Assignment>(id,{expand:'course,teacher,course.promotion'})}}catch(e){return failure(e)}}}),
  announcements:b.query<Announcement[],string>({async queryFn(promotion){
-  try{const filter=promotion?pb.filter('(audience = "all" || (audience = "promotions" && promotions ?= {:p}))',{p:promotion}):'audience = "all"'
-  return {data:await pb.collection('announcements').getFullList<Announcement>({filter,sort:'-is_pinned,-published_at,-created'})}}catch(e){return failure(e)}
+  try{const records=await pb.collection('announcements').getFullList<Announcement>({sort:'-is_pinned,-published_at,-created'})
+  return {data:records.filter(x=>x.audience==='all'||(x.audience==='promotions'&&x.promotions.includes(promotion)))}}catch(e){return failure(e)}
  }}),
  announcement:b.query<Announcement,string>({async queryFn(id){try{return {data:await pb.collection('announcements').getOne<Announcement>(id)}}catch(e){return failure(e)}}})
 })})
