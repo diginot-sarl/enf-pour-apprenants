@@ -15,7 +15,7 @@ const post=(route,body,expected=200,auth=false)=>request(route,{method:'POST',bo
 const courses=(await request(path('courses'))).items
 const course=courses[0]
 const tag=randomUUID()
-const proposal=(kind,values={},file)=>{const form=new FormData();form.set('consent','yes');form.set('payload',JSON.stringify({kind,title:'Temporary CI '+tag,promotion:course.promotion,course:course.id,...values}));if(file)form.set('file',new Blob([file],{type:'application/pdf'}),'fixture.pdf');return form}
+const proposal=(kind,values={},file)=>{const form=new FormData();form.set('consent','yes');form.set('payload',JSON.stringify({kind,title:'Temporary CI '+tag,promotion:course.promotion,course:course.id,...values}));if(file){form.set('has_file','yes');form.set('file',new Blob([file],{type:'application/pdf'}),'fixture.pdf')}return form}
 const auto=await post('/api/enf/contribute',proposal('assignment',{instructions:'CI only',assignment_type:'individual',due_date:'2027-01-01T11:00:00Z'}),201)
 assert.equal(auto.status,'published','TP sans fichier publié automatiquement')
 const tp=await request(path('assignments',auto.published_id))

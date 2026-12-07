@@ -8,20 +8,20 @@ routerAdd("POST","/api/enf/contribute",e=>{
  if(!raw||typeof raw!=="object")throw new BadRequestError("Données requises")
  const data=s.validate(e.app,raw),policy=e.app.findFirstRecordByData("moderation_policies","kind",data.kind),mode=policy.getString("mode")
  if(mode==="disabled")throw new ForbiddenError("Contributions désactivées pour cette catégorie")
- const files=e.findUploadedFiles("file")||[]
- if(files.length>1||data.kind==="resource"&&files.length!==1||data.kind==="correction"&&files.length)throw new BadRequestError("Nombre de fichiers invalide")
+ const files=b.has_file==="yes" ? (e.findUploadedFiles("file")||[]) : []
+ if(b.has_file==="yes"&&!files.length||files.length>1||data.kind==="resource"&&files.length!==1||data.kind==="correction"&&files.length)throw new BadRequestError("Nombre de fichiers invalide")
  const meta=files.length?s.fileMetadata(files[0]):{scan_status:"none"}
  if(data.kind==="resource"&&e.app.findRecordsByFilter("resources","course = {:c} && checksum = {:h}","",1,0,{c:data.course,h:meta.file_checksum}).length)throw new BadRequestError("Support déjà enregistré")
  let result
  e.app.runInTransaction(tx=>{
-  const c=s.record(tx,"contributions",{...data,...meta,files,status:"pending",validation_mode:mode==="auto"?"auto":"manual"})
+  const c=s.record(tx,"contributions",{...data,...meta,...(files.length?{files}:{}),status:"pending",validation_mode:mode==="auto"?"auto":"manual"})
   s.log(tx,"contribution",c.id,"submitted","public")
   result={id:c.id,status:"pending"}
  })
  // Separate transaction: a failed publication does not discard the submitted proposal.
  if(mode==="auto"&&data.kind!=="correction"&&meta.scan_status!=="unscanned"){
   try{e.app.runInTransaction(tx=>{const c=tx.findRecordById("contributions",result.id);result.published_id=s.publish(tx,c,"system",false,false);result.status="published"})}
-  catch(err){result.status="pending"}
+  catch(err){e.app.logger().warn("Automatic contribution publication failed","id",result.id,"error",String(err));result={id:result.id,status:"pending"}}
  }
  return e.json(201,result)
 },$apis.bodyLimit(28*1024*1024))

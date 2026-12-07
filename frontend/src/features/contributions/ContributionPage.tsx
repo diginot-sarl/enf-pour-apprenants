@@ -40,7 +40,7 @@ export function ContributionPage(){
    if(kind==='schedule')Object.assign(payload,{start_date:new Date(text('start_date')+'T00:00:00+01:00').toISOString(),end_date:new Date(text('end_date')+'T23:59:59+01:00').toISOString(),sessions:sessions.map(s=>({...s,starts_at:utc(s.starts_at),ends_at:utc(s.ends_at)}))})
    const body=new FormData();body.set('payload',JSON.stringify(payload));body.set('consent',text('consent'))
    const file=data.get('file')
-   if(file instanceof File&&file.size){if(file.size>25*1024*1024)throw new Error('Le fichier dépasse 25 Mio.');body.set('file',file)}
+   if(file instanceof File&&file.size){if(file.size>25*1024*1024)throw new Error('Le fichier dépasse 25 Mio.');body.set('has_file','yes');body.set('file',file)}
    else if(kind==='resource')throw new Error('Joignez le support de cours.')
    await send(body).unwrap();form.reset();setCourse('');setSessions([emptySession()])
   }catch(err){setMessage(err instanceof Error?err.message:(err as {message?:string})?.message||'Impossible d’envoyer la contribution.')}

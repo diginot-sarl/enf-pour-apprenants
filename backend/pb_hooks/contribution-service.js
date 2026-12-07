@@ -65,8 +65,8 @@ function publish(app,c,who,manual,reviewed){
   const published_at=new Date().toISOString()
   let result,collection
   if(kind==="resource"){collection="resources";result=record(app,collection,{...common,...p,course,document:files[0],original_name:c.getString("file_name"),mime_type:c.getString("file_mime"),size_bytes:c.getInt("file_size"),checksum:c.getString("file_checksum"),published_at})}
-  else if(kind==="assignment"){collection="assignments";result=record(app,collection,{...common,...p,course,files,published_at})}
-  else if(kind==="announcement"){collection="announcements";result=record(app,collection,{...common,...p,promotions:p.audience==="all"?[]:[promotion],files,published_at,is_pinned:false})}
+  else if(kind==="assignment"){collection="assignments";result=record(app,collection,{...common,...p,course,...(files.length?{files}:{}),published_at})}
+  else if(kind==="announcement"){collection="announcements";result=record(app,collection,{...common,...p,promotions:p.audience==="all"?[]:[promotion],...(files.length?{files}:{}),published_at,is_pinned:false})}
   else if(kind==="schedule"){
    collection="schedules";result=record(app,collection,{...common,promotion,start_date:p.start_date,end_date:p.end_date,original_file:files[0]||""})
    for(const s of p.sessions){const cr=app.findRecordById("courses",s.course);record(app,"schedule_sessions",{...s,schedule:result.id,title:cr.getString("title"),teachers:cr.getStringSlice("teachers"),session_type:"course",status:"scheduled"})}
