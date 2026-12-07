@@ -36,7 +36,7 @@ export function PublicLayout({path, theme, setTheme, children}: Props) {
       <main id="main-content" tabIndex={-1} className="min-w-0 outline-none">{children}</main>
     </div>
     <footer className="mx-auto max-w-7xl px-4 pb-5 pt-2 text-xs text-muted-foreground sm:px-6 lg:pl-[258px]">
-      <p>Initiative communautaire distincte du site officiel de l’ENF. <a className="underline" href="https://enf.gouv.cd/" target="_blank" rel="noreferrer">Site institutionnel</a>.</p><a href="#/admin" className="mt-2 inline-block underline">Administration (préparation)</a>
+      <p>Initiative communautaire distincte du site officiel de l’ENF. <a className="underline" href="https://enf.gouv.cd/" target="_blank" rel="noreferrer">Site institutionnel</a>.</p><a href="#/admin" className="mt-2 inline-block underline">Administration</a>
     </footer>
     <nav aria-label="Navigation rapide" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-border bg-card px-1 pt-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
       {mobile.map(({path:url,label,icon:Icon})=><a key={url} href={'#'+url} aria-current={path===url?'page':undefined} className={cn('flex min-h-14 flex-col items-center justify-center gap-1 rounded-md text-[11px]',path===url?'font-semibold text-link':'text-muted-foreground')}><Icon size={21}/>{label}</a>)}

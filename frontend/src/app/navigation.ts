@@ -21,5 +21,6 @@ export const adminNav = [
   { path: '/admin/announcements', label: 'Communiqués', icon: Megaphone },
   { path: '/admin/moderation', label: 'Modération', icon: ShieldCheck },
   { path: '/admin/reports', label: 'Signalements', icon: Flag },
+  { path: '/admin/journal', label: 'Journal des actions', icon: ShieldCheck },
   { path: '/admin/settings', label: 'Paramètres', icon: Settings },
 ]
