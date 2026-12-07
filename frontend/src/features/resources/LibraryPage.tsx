@@ -1,0 +1,21 @@
+import { useState,useEffect } from 'react'
+import { skipToken } from '@reduxjs/toolkit/query'
+import { Search } from 'lucide-react'
+import { usePromotion } from '@/features/academics/promotion-context'
+import { PromotionPicker } from '@/features/academics/PromotionPicker'
+import { useCoursesQuery } from '@/features/academics/api'
+import { Card } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { EmptyState,ErrorState,LoadingState } from '@/components/shared/states'
+import { ResourceList } from './ResourceList'
+import { categories,type Category } from './types'
+export function LibraryPage(){
+ const p=usePromotion()
+ const q=useCoursesQuery(p.selected?.id??skipToken)
+ const [course,setCourse]=useState(''),[category,setCategory]=useState<Category|''>(''),[input,setInput]=useState(''),[search,setSearch]=useState('')
+ useEffect(()=>{setCourse('')},[p.selected?.id])
+ useEffect(()=>{const t=window.setTimeout(()=>setSearch(input.trim()),300);return()=>window.clearTimeout(t)},[input])
+ const chosen=(q.currentData??[]).some(c=>c.id===course)?course:''
+ const selectClass='min-h-11 w-full rounded-md border border-input bg-card px-3 text-sm'
+ return <div className="space-y-5"><div><h1 className="text-3xl font-bold">Bibliothèque pédagogique</h1><p className="mt-2 text-muted-foreground">Tous les supports de votre promotion, au même endroit.</p></div><Card className="grid gap-4 p-4 sm:grid-cols-2"><PromotionPicker/><label className="space-y-1 text-sm"><span>Cours</span><select className={selectClass} value={chosen} disabled={!p.selected||q.isFetching||q.isError} onChange={e=>setCourse(e.target.value)}><option value="">Tous les cours</option>{q.currentData?.map(c=><option key={c.id} value={c.id}>{c.title}</option>)}</select></label><label className="space-y-1 text-sm"><span>Catégorie</span><select className={selectClass} value={category} onChange={e=>setCategory(e.target.value as Category|'')}><option value="">Toutes les catégories</option>{Object.entries(categories).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label><div className="space-y-1"><label htmlFor="resource-search" className="text-sm">Recherche</label><div className="relative"><Search size={16} className="absolute left-3 top-3.5 text-muted-foreground"/><Input id="resource-search" className="pl-9" placeholder="Titre, cours ou fichier" value={input} onChange={e=>setInput(e.target.value)}/></div></div></Card>{p.isLoading?<LoadingState/>:p.isError?<ErrorState message="Promotions indisponibles." retry={p.retry}/>:!p.selected?<EmptyState title="Choisissez une promotion" description="Chaque promotion possède ses propres supports."/>:q.isError?<ErrorState message="Impossible de charger les cours." retry={()=>void q.refetch()}/>:<ResourceList key={[p.selected.id,chosen,category,search].join(':')} promotion={p.selected.id} course={chosen||undefined} category={category} search={search}/>}</div>
+}
