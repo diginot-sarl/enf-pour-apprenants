@@ -1,6 +1,13 @@
 # Historique
 
-## 0.3.0 — Lot 3 (validation CI à vérifier)
+## 0.4.0 — Lot 4 (validation CI à vérifier)
+- Bibliothèque par promotion, filtres, recherche et pagination.
+- Supports récents, supports par cours et fiches partageables.
+- Fichiers protégés, aperçu PDF natif, téléchargement et partage WhatsApp.
+- Import administratif avec SHA-256 et unicité par cours ; aucun upload anonyme.
+- Tests de permissions, publication, retrait et doublons.
+
+## 0.3.0 — Lot 3 (CI réussie : run 47920175154)
 - Sélection de promotion persistante et filtres année/cycle.
 - Catalogue par promotion, recherche et fiches de cours reliés à PocketBase.
 - Référentiel initial et gestion via console PocketBase.
