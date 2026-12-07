@@ -28,3 +28,18 @@ const home = await fetch(url('/'))
 assert.equal(home.status, 200)
 assert.match(await home.text(), /ENF pour apprenants/)
 console.log('Smoke tests OK : API, collections, droits publics et frontend')
+
+const promotionsRes = await fetch(url('/api/collections/promotions/records?perPage=100&expand=academic_year,cycle'))
+assert.equal(promotionsRes.status,200)
+const promotions = (await promotionsRes.json()).items
+const initial = promotions.find(p=>p.slug==='tronc-commun' && p.expand?.academic_year?.name==='2026-2027' && p.expand?.cycle?.name==='Cycle A')
+assert.ok(initial, 'promotion initiale')
+const params = new URLSearchParams({filter:'promotion = "'+initial.id+'"',perPage:'100',expand:'teachers'})
+const courseRes = await fetch(url('/api/collections/courses/records?'+params))
+assert.equal(courseRes.status,200)
+const courses = (await courseRes.json()).items
+assert.ok(courses.length>=10,'catalogue initial')
+assert.ok(courses.every(c=>typeof c.promotion==='string' && c.promotion===initial.id),'promotion unique')
+assert.ok(courses.find(c=>c.slug==='statistique')?.expand?.teachers?.length>0,'enseignant associé')
+assert.ok(courses.find(c=>c.slug==='droit-administratif'),'droit administratif présent')
+console.log('Référentiel académique initial vérifié')
