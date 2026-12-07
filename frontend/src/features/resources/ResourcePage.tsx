@@ -12,7 +12,7 @@ export function ResourcePage({id}:{id:string}){
  const r=q.currentData
  if(q.isError)return <div className="space-y-4"><a href="#/supports" className="text-link underline">Retour aux supports</a><ErrorState message="Ce support est indisponible ou a été retiré." retry={()=>void q.refetch()}/></div>
  if(!r||q.isFetching&&!q.currentData)return <LoadingState/>
- const file=pb.files.getURL(r,r.document),download=pb.files.getURL(r,r.document,{download:1})
+ const file=pb.files.getURL(r,r.document),download=pb.files.getURL(r,r.document,{download:true})
  const shareUrl=new URL('#/supports/'+r.id,window.location.href).href
  const pdf=r.mime_type==='application/pdf'&&r.original_name.toLowerCase().endsWith('.pdf')
  const share=async()=>{try{if(navigator.share){await navigator.share({title:r.title,url:shareUrl});return}await navigator.clipboard.writeText(shareUrl);setNotice('Lien copié.')}catch(e){if(e instanceof Error&&e.name==='AbortError')return;setNotice('Copiez le lien affiché ci-dessous.')}} 
