@@ -14,3 +14,6 @@ Audience générale ou une liste de promotions ; filtres publics de consultation
 
 ## Vérifications
 Les tests CI utilisent un superutilisateur temporaire et des enregistrements éphémères. Ne pas lancer les tests destructifs sur la production. Les tests frontend vérifient les dates et échéances dans le fuseau de Kinshasa.
+
+## Contrôle de recette v0.9.0
+Relecture visuelle des sept pages du PDF original : les paires matin/après-midi et les quatre créneaux journaliers correspondent aux 32 journées de cours (128 créneaux). Le jeudi 18/11 indiqué sur la page 3 reste une incohérence source ; le jeudi 19/11 est retenu et signalé. Les activités du 2 au 4 novembre ne comportent pas d'heures de séance ; elles restent hors de la transcription horaire. L'enseignant de droit administratif n'est pas précisé. Les intitulés abrégés ont été développés pour la lecture, sans changer les matières ; les noms et horaires doivent toujours être confirmés par l'établissement avant diffusion officielle.

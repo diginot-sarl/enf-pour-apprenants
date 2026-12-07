@@ -11,6 +11,7 @@ const heading=async name=>page.getByRole('heading',{name,exact:true}).waitFor({t
 try{
  await page.goto(base+'/#/')
  await heading('Toute votre formation, au même endroit.')
+ await page.waitForFunction(()=>Array.from(document.images).some(img=>img.alt==='Logo ENF'&&img.complete&&img.naturalWidth>0&&!img.src.endsWith('/app-icon.svg')))
  await page.evaluate(()=>navigator.serviceWorker.ready)
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller)
  await page.goto(base+'/#/cours')

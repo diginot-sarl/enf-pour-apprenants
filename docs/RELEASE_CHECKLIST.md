@@ -14,6 +14,10 @@ Statut : la version 0.9.0 est un candidat à valider ; pas une mise en productio
 | Navigation mobile et recherche, offline, connexion/reload | frontend/tests/browser-smoke.mjs (Chromium) |
 | Configuration Compose production | docker compose -f docker-compose.production.yml config --quiet |
 
+## Vérification documentaire réalisée
+- Répartition des 128 créneaux relue sur les sept pages du PDF original ; anomalie de date du jeudi documentée. Voir INFORMATION.md.
+- Logo institutionnel réextrait du PDF, sans cachet ni signature ; fichier original HD encore souhaitable.
+
 ## Avant ouverture publique (validation humaine obligatoire)
 - [ ] Vérifier le logo extrait de l'horaire, obtenir idéalement la source institutionnelle HD et remplacer les icônes typographiques si autorisé.
 - [ ] Vérifier auprès de l'ENF la transcription des horaires et enseignants. Importer uniquement les supports, TP et communiqués effectivement autorisés ; pas de données fictives.
