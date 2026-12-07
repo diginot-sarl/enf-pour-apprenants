@@ -1,0 +1,15 @@
+/// <reference path="../pb_data/types.d.ts" />
+migrate((app)=>{
+ const rel=(name,target,required=true,multiple=false)=>({name,type:"relation",collectionId:app.findCollectionByNameOrId(target).id,required,maxSelect:multiple?100:1,cascadeDelete:false})
+ const text=(name,required=false,max=255)=>({name,type:"text",required,max})
+ const select=(name,values,required=true)=>({name,type:"select",values,maxSelect:1,required})
+ const date=(name,required=false)=>({name,type:"date",required})
+ const file=(name,multiple=false)=>({name,type:"file",protected:true,maxSelect:multiple?5:1,maxSize:26214400,mimeTypes:["application/pdf","image/jpeg","image/png","image/webp","application/vnd.openxmlformats-officedocument.wordprocessingml.document","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","application/vnd.openxmlformats-officedocument.presentationml.presentation"]})
+ const status=()=>select("status",["draft","published","withdrawn"])
+ const stamps=()=>[{name:"created",type:"autodate",onCreate:true},{name:"updated",type:"autodate",onCreate:true,onUpdate:true}]
+ const create=(name,fields,indexes=[],rule='status = "published"')=>app.save(new Collection({name,type:"base",fields:[...fields,...stamps()],indexes,listRule:rule,viewRule:rule,createRule:null,updateRule:null,deleteRule:null}))
+ create("schedules",[text("title",true),rel("promotion","promotions"),date("start_date",true),date("end_date",true),text("source",false,1000),file("original_file"),status(),{name:"is_verified",type:"bool"}],["CREATE UNIQUE INDEX idx_schedules_period ON schedules (promotion,start_date,end_date)"])
+ create("schedule_sessions",[rel("schedule","schedules"),rel("course","courses",false),text("title",true),rel("teachers","teachers",false,true),date("starts_at",true),date("ends_at",true),text("location"),text("notes",false,1000),select("session_type",["course","event"]),select("status",["scheduled","cancelled","postponed"])],["CREATE UNIQUE INDEX idx_sessions_slot ON schedule_sessions (schedule,starts_at)","CREATE INDEX idx_sessions_course ON schedule_sessions (course,starts_at)"],'schedule.status = "published"')
+ create("assignments",[text("title",true),rel("course","courses"),rel("teacher","teachers",false),text("instructions",true,15000),file("files",true),date("due_date",true),select("assignment_type",["individual","group","unspecified"]),text("submission_method",false,1000),text("source"),status(),{name:"is_verified",type:"bool"},date("published_at")],["CREATE INDEX idx_assignments_course_due ON assignments (course,due_date)"])
+ create("announcements",[text("title",true),text("content",true,15000),select("category",["academic","administrative","exams","schedule","events","other"]),select("audience",["all","promotions"]),rel("promotions","promotions",false,true),file("files",true),text("source"),{name:"is_pinned",type:"bool"},{name:"is_verified",type:"bool"},status(),date("published_at")],["CREATE INDEX idx_announcements_status ON announcements (status,published_at)"])
+},(app)=>{for(const name of ["announcements","assignments","schedule_sessions","schedules"])app.delete(app.findCollectionByNameOrId(name))})
