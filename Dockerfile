@@ -1,7 +1,7 @@
 FROM node:22-alpine AS frontend
 WORKDIR /src
-COPY frontend/package*.json ./
-RUN if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
 RUN npm run build
 
@@ -20,7 +20,7 @@ RUN apk add --no-cache ca-certificates unzip curl \
 WORKDIR /pb
 COPY --chown=enf:enf backend/pb_migrations/ ./pb_migrations/
 COPY --chown=enf:enf backend/pb_hooks/ ./pb_hooks/
-COPY --chown=enf:enf scripts/update-antivirus.sh ./update-antivirus.sh
+COPY --chown=enf:enf --chmod=755 scripts/update-antivirus.sh ./update-antivirus.sh
 COPY --from=frontend --chown=enf:enf /src/dist/ ./pb_public/
 USER enf
 EXPOSE 8090

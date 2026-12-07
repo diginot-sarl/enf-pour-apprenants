@@ -1,6 +1,13 @@
 # Historique
 
-## 0.9.0 — Lot 9 (recette en cours)
+## 1.0.0 — Première livraison fonctionnelle
+- Verrou npm versionné et npm ci obligatoire.
+- Vérification des dépendances de production, rapport d'audit complet.
+- Test de l'image de production, du scanner installé et du refus des fichiers sans signatures.
+- Guide utilisateur, notes de livraison et publication GitHub conditionnée à la CI.
+- La recette opérationnelle sur VPS reste obligatoire avant ouverture publique.
+
+## 0.9.0 — Lot 9 (CI réussie : 47945935706)
 - Logo ENF extrait de nouveau du document source ; icône PWA provisoire distincte.
 - Quotas globaux de soumissions et quarantaine, anti-doublons et purge auditée.
 - Profil de production Dokploy avec ClamAV et contributions fermées par défaut.

@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 const read = (path) => readFile(new URL('../'+path, import.meta.url), 'utf8')
 test('version et configuration shadcn', async () => {
   const pkg = JSON.parse(await read('package.json'))
-  assert.equal(pkg.version, '0.9.0')
+  assert.equal(pkg.version, '1.0.0')
   assert.ok(pkg.dependencies['@fontsource-variable/dm-sans'])
   const config = JSON.parse(await read('components.json'))
   assert.equal(config.tailwind.css, 'src/index.css')
@@ -17,8 +17,12 @@ test('navigation et thèmes prévus', async () => {
   assert.ok(css.includes('DM Sans Variable'))
 })
 test('logo incorporé et absence de dépendance à une URL distante', async () => {
-  const logo = await read('src/assets/branding/logo-enf.svg')
-  const bytes = Buffer.from(logo.match(/data:image\/jpeg;base64,([^"]+)/)[1], 'base64')
+  const bytes = await readFile(new URL('../src/assets/branding/logo-enf.jpg', import.meta.url))
   assert.equal(bytes.readUInt16BE(0), 0xffd8)
   assert.equal(bytes.readUInt16BE(bytes.length-2), 0xffd9)
+  const brand=await read('src/components/shared/brand.tsx')
+  assert.ok(brand.includes('logo-enf.jpg'))
+  assert.ok(!brand.includes('http://')&&!brand.includes('https://'))
 })
+
+test('lock npm synchronisé avec la version applicative', async()=>{const pkg=JSON.parse(await read('package.json'));const lock=JSON.parse(await read('package-lock.json'));assert.equal(lock.version,pkg.version);assert.equal(lock.packages[''].version,pkg.version);assert.deepEqual(lock.packages[''].dependencies,pkg.dependencies);assert.deepEqual(lock.packages[''].devDependencies,pkg.devDependencies)})

@@ -1,6 +1,6 @@
 # ENF pour apprenants
 
-Portail communautaire de consultation des supports de cours de l’École Nationale des Finances. Version 0.9.0 — candidat à la recette, non destiné à la production publique.
+Portail communautaire de consultation des supports de cours de l’École Nationale des Finances. Version 1.0.0 — première livraison fonctionnelle. Ouverture publique conditionnée à la recette opérationnelle.
 
 ## Stack
 React, TypeScript, Vite, Redux Toolkit, RTK Query, Tailwind CSS, shadcn/ui, PocketBase (SQLite et fichiers), Docker/Dokploy. Version PocketBase épinglée : 0.43.0. DM Sans auto-hébergée, thèmes clair/sombre/système, navigation publique et structure d’administration. Le logo est un extrait du document ENF fourni ; remplacer par le fichier source haute définition autorisé avant la publication. Promotions, catalogue, bibliothèque, horaires, TP et communiqués sont connectés à PocketBase. Les contributions, signalements et le backoffice sont disponibles. Voir [docs/ADMIN.md](docs/ADMIN.md) pour créer un compte staff.
@@ -19,7 +19,7 @@ Portail : http://localhost:8090 ; console technique : http://localhost:8090/_/ ;
 3. Dans un autre terminal :
 ```sh
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 Ouvrir http://localhost:5173. Vite relaie /api vers PocketBase. Pour un backend distinct, copier frontend/.env.example vers frontend/.env.local et définir VITE_POCKETBASE_URL.
@@ -32,7 +32,7 @@ npm run build
 cd ..
 node scripts/smoke.mjs
 ```
-Le smoke test nécessite l'image Docker démarrée (API et frontend compilé sur le même port). Les versions directes npm sont épinglées ; le package-lock.json sera consolidé après une installation réussie. Ne pas utiliser npm ci avant sa création.
+Le smoke test nécessite l'image Docker démarrée (API et frontend compilé sur le même port). Le package-lock.json est versionné ; npm ci est obligatoire pour les builds. Les workflows vérifient également la PWA, les permissions, la navigation Chromium et le profil Docker de production.
 
 ## Données et permissions
 Les migrations initiales créent les années, cycles, promotions, enseignants et cours. Un cours a une seule promotion obligatoire ; Tronc commun est une promotion. Les lectures du catalogue sont publiques, les écritures sont verrouillées au lot 1. Les comptes utilisateurs sont créés par le superutilisateur, sans inscription publique ni auto-attribution de rôle. Un référentiel initial Cycle A / Tronc commun / 2026-2027 est créé par migration, à vérifier avant publication officielle. La gestion des années, cycles, promotions, enseignants et cours est accessible dans le backoffice. Les supports originaux ne sont pas publiés.
@@ -50,3 +50,6 @@ Voir [docs/PWA.md](docs/PWA.md). L'installation et le mode hors connexion sont d
 
 ## Recette et déploiement
 Voir [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) et [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Le profil de production installe ClamAV et ferme par défaut les soumissions publiques jusqu'à la validation du scanner.
+
+## Guide utilisateur
+Voir [docs/USER_GUIDE.md](docs/USER_GUIDE.md), [notes de livraison](docs/RELEASE_NOTES.md) et la [recette de production](docs/RELEASE_CHECKLIST.md).
