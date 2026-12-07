@@ -35,3 +35,40 @@ routerAdd("POST","/api/enf/admin/save/{collection}",e=>{
  })
  return e.json(200,result)
 },$apis.bodyLimit(128*1024))
+
+routerAdd("POST","/api/enf/admin/import",e=>{
+ const s=require(__hooks+"/contribution-service.js"),who=s.actor(e)
+ if(!e.hasSuperuserAuth()&&e.auth.getString("role")!=="admin")throw new ForbiddenError("Administration réservée")
+ const b=e.requestInfo().body,course=e.app.findRecordById("courses",s.str(b.course,32,true))
+ const data=s.validate(e.app,{kind:"resource",course:course.id,promotion:course.getString("promotion"),title:b.title,category:b.category,description:b.description,source:b.source})
+ const files=e.findUploadedFiles("file")
+ if(files.length!==1)throw new BadRequestError("Un fichier obligatoire")
+ const meta=s.fileMetadata(files[0])
+ if(meta.scan_status!=="clean"&&b.file_reviewed!=="yes")throw new BadRequestError("Contrôle antivirus externe obligatoire")
+ let id
+ e.app.runInTransaction(tx=>{
+   const r=s.record(tx,"resources",{title:data.title,course:course.id,...data.payload,source:data.source,document:files[0],original_name:meta.file_name,mime_type:meta.file_mime,size_bytes:meta.file_size,checksum:meta.file_checksum,status:"draft",is_verified:false})
+   id=r.id;s.log(tx,"resources",id,"imported",who,"Fichier contrôlé avant import")
+ })
+ return e.json(201,{id,status:"draft"})
+},$apis.bodyLimit(28*1024*1024))
+routerAdd("POST","/api/enf/admin/attachment/{collection}/{id}",e=>{
+ const s=require(__hooks+"/contribution-service.js"),who=s.actor(e)
+ if(!e.hasSuperuserAuth()&&e.auth.getString("role")!=="admin")throw new ForbiddenError("Administration réservée")
+ const name=s.choice(e.request.pathValue("collection"),["schedules","assignments","announcements"])
+ const id=e.request.pathValue("id"),b=e.requestInfo().body,files=e.findUploadedFiles("file")
+ if(files.length!==1)throw new BadRequestError("Un fichier obligatoire")
+ const meta=s.fileMetadata(files[0])
+ if(meta.scan_status!=="clean"&&b.file_reviewed!=="yes")throw new BadRequestError("Contrôle antivirus externe obligatoire")
+ e.app.runInTransaction(tx=>{
+  const r=tx.findRecordById(name,id)
+  if(r.getString("status")==="published")throw new BadRequestError("Passer le contenu en brouillon avant de modifier ses pièces jointes")
+  if(name==="schedules")r.set("original_file",files[0])
+  else{
+   if(r.getStringSlice("files").length>=5)throw new BadRequestError("Cinq pièces jointes maximum")
+   r.set("files+",files)
+  }
+  tx.save(r);s.log(tx,name,id,"attachment_added",who)
+ })
+ return e.json(200,{id})
+},$apis.bodyLimit(28*1024*1024))
