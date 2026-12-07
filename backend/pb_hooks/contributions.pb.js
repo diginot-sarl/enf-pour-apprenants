@@ -7,13 +7,21 @@ routerAdd("POST","/api/enf/contribute",e=>{
  if(typeof raw==="string"){try{raw=JSON.parse(raw)}catch{throw new BadRequestError("Données invalides")}}
  if(!raw||typeof raw!=="object")throw new BadRequestError("Données requises")
  const data=s.validate(e.app,raw),policy=e.app.findFirstRecordByData("moderation_policies","kind",data.kind),mode=policy.getString("mode")
- if(mode==="disabled")throw new ForbiddenError("Contributions désactivées pour cette catégorie")
+ if($os.getenv("ENF_PUBLIC_SUBMISSIONS")==="0"||mode==="disabled")throw new ForbiddenError("Contributions désactivées pour cette catégorie")
  const files=b.has_file==="yes" ? (e.findUploadedFiles("file")||[]) : []
  if(b.has_file==="yes"&&!files.length||files.length>1||data.kind==="resource"&&files.length!==1||data.kind==="correction"&&files.length)throw new BadRequestError("Nombre de fichiers invalide")
  const meta=files.length?s.fileMetadata(files[0]):{scan_status:"none"}
  if(data.kind==="resource"&&e.app.findRecordsByFilter("resources","course = {:c} && checksum = {:h}","",1,0,{c:data.course,h:meta.file_checksum}).length)throw new BadRequestError("Support déjà enregistré")
  let result
  e.app.runInTransaction(tx=>{
+  const daily=new Date(Date.now()-86400000).toISOString().replace("T"," ")
+  if(tx.findRecordsByFilter("contributions","created >= {:day}","",501,0,{day:daily}).length>=500)throw new BadRequestError("Quota journalier de contributions atteint")
+  if(tx.findRecordsByFilter("contributions",'status = "pending"',"",501,0).length>=500)throw new BadRequestError("File de modération pleine")
+  if(files.length){
+   const existing=tx.findRecordsByFilter("contributions","file_size > 0","",5001,0)
+   if(existing.length>=5000||existing.reduce((n,r)=>n+(r.getStringSlice("files").length?r.getInt("file_size"):0),0)+meta.file_size>512*1024*1024)throw new BadRequestError("Quota des fichiers de contribution atteint")
+   if(data.kind==="resource"&&tx.findRecordsByFilter("contributions",'status = "pending" && course = {:course} && file_checksum = {:checksum}',"",1,0,{course:data.course,checksum:meta.file_checksum}).length)throw new BadRequestError("Ce support est déjà en attente")
+  }
   const c=s.record(tx,"contributions",{...data,...meta,...(files.length?{files}:{}),status:"pending",validation_mode:mode==="auto"?"auto":"manual"})
   s.log(tx,"contribution",c.id,"submitted","public")
   result={id:c.id,status:"pending"}
@@ -30,8 +38,16 @@ routerAdd("POST","/api/enf/report",e=>{
  const type=s.choice(b.target_type,["resources","assignments","schedules","announcements","courses"])
  const id=s.str(b.target_id,32,true),target=e.app.findRecordById(type,id)
  if(type!=="courses"&&target.getString("status")!=="published")throw new NotFoundError("Contenu indisponible")
- const r=s.record(e.app,"reports",{target_type:type,target_id:id,reason:s.str(b.reason,2000,true),status:"pending"})
- return e.json(201,{id:r.id,status:"pending"})
+ if($os.getenv("ENF_PUBLIC_SUBMISSIONS")==="0")throw new ForbiddenError("Signalements suspendus")
+ let result
+ e.app.runInTransaction(tx=>{
+  if(tx.findRecordsByFilter("reports",'status = "pending"',"",1001,0).length>=1000)throw new BadRequestError("File de signalements pleine")
+  const reason=s.str(b.reason,2000,true)
+  if(tx.findRecordsByFilter("reports",'status = "pending" && target_type = {:type} && target_id = {:id} && reason = {:reason}',"",1,0,{type,id,reason}).length)throw new BadRequestError("Signalement déjà transmis")
+  const r=s.record(tx,"reports",{target_type:type,target_id:id,reason,status:"pending"})
+  result={id:r.id,status:"pending"}
+ })
+ return e.json(201,result)
 })
 routerAdd("POST","/api/enf/moderate/{id}",e=>{
  const s=require(__hooks+"/contribution-service.js"),who=s.actor(e),b=e.requestInfo().body
@@ -52,6 +68,7 @@ routerAdd("POST","/api/enf/policy/{kind}",e=>{
  const s=require(__hooks+"/contribution-service.js"),who=s.actor(e)
  if(!e.hasSuperuserAuth()&&e.auth.getString("role")!=="admin")throw new ForbiddenError("Administration réservée")
  const kind=s.choice(e.request.pathValue("kind"),s.kinds),mode=s.choice(e.requestInfo().body.mode,["auto","manual","disabled"])
+ if(kind==="correction"&&mode==="auto")throw new BadRequestError("Correction toujours manuelle")
  e.app.runInTransaction(tx=>{const r=tx.findFirstRecordByData("moderation_policies","kind",kind);r.set("mode",mode);tx.save(r);s.log(tx,"policy",r.id,"mode_changed",who,mode)})
  return e.json(200,{kind,mode})
 })
@@ -72,4 +89,18 @@ routerAdd("POST","/api/enf/withdraw/{collection}/{id}",e=>{
    r.set("status","withdrawn");tx.save(r);s.log(tx,collection,id,"withdrawn",who,reason)
  })
  return e.json(200,{status:"withdrawn"})
+})
+
+routerAdd("POST","/api/enf/admin/purge-quarantine/{id}",e=>{
+ const s=require(__hooks+"/contribution-service.js"),who=s.actor(e)
+ if(!e.hasSuperuserAuth()&&e.auth.getString("role")!=="admin")throw new ForbiddenError("Administration réservée")
+ const reason=s.str(e.requestInfo().body.reason,2000,true)
+ e.app.runInTransaction(tx=>{
+  const r=tx.findRecordById("contributions",e.request.pathValue("id"))
+  if(!["published","rejected","resolved"].includes(r.getString("status")))throw new BadRequestError("Traiter la proposition avant purge")
+  if(!r.getStringSlice("files").length)throw new BadRequestError("Aucun fichier à purger")
+  r.set("files",[]);r.set("file_size",0);tx.save(r)
+  s.log(tx,"contribution",r.id,"quarantine_purged",who,reason)
+ })
+ return e.json(200,{status:"purged"})
 })

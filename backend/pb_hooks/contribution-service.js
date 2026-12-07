@@ -31,6 +31,8 @@ function validate(app,b){
      const cr=app.findRecordById("courses",c);if(cr.getString("promotion")!==promotion)throw new BadRequestError("Cours hors promotion")
      return {course:c,starts_at:a,ends_at:z,location:str(s.location,255),notes:str(s.notes,1000)}
    })}
+   const ordered=p.sessions.slice().sort((a,b)=>a.starts_at.localeCompare(b.starts_at))
+   if(ordered.some((item,i)=>i>0&&item.starts_at<ordered[i-1].ends_at))throw new BadRequestError("Séances qui se chevauchent")
  }
  if(kind==="correction")p={description:str(b.description,4000,true)}
  return {kind,title,promotion,course,payload:p,source:str(b.source,255),contributor_name:str(b.contributor_name,255)}
@@ -46,9 +48,10 @@ function fileMetadata(f){
  if(!/^[a-f0-9]{64}$/.test(checksum))throw new BadRequestError("Empreinte du fichier indisponible")
  let scan="unscanned"
  // Optional scanner installed/configured by operator. Missing or failed scan never auto-publishes.
+ if($os.getenv("ENF_REQUIRE_SCAN")==="1"&&$os.getenv("ENF_SCAN_FILES")!=="1")throw new BadRequestError("Téléversements suspendus : scanner indisponible")
  if($os.getenv("ENF_SCAN_FILES")==="1"){
   const input=f.reader.open()
-  try{const cmd=$os.cmd("clamscan","--no-summary","-");cmd.stdin=input;cmd.output();scan="clean"}
+  try{const cmd=$os.cmd("timeout","90","clamscan","--no-summary","--database=/pb/clamav","--alert-exceeds-max=yes","-");cmd.stdin=input;cmd.output();scan="clean"}
   catch(err){throw new BadRequestError("Analyse antivirus non concluante : fichier refusé")}
   finally{input.close()}
  }
@@ -57,7 +60,7 @@ function fileMetadata(f){
 function publish(app,c,who,manual,reviewed){
  const kind=c.getString("kind"),p=JSON.parse(c.getString("payload")),promotion=c.getString("promotion"),course=c.getString("course")
  const attached=c.getStringSlice("files")
- if(attached.length&&c.getString("scan_status")!=="clean"&&(!manual||!reviewed))throw new BadRequestError("Contrôle du fichier obligatoire")
+ if(attached.length&&c.getString("scan_status")!=="clean"&&($os.getenv("ENF_REQUIRE_SCAN")==="1"||!manual||!reviewed))throw new BadRequestError("Contrôle du fichier obligatoire")
  let fs=null,files=[]
  try{
   if(attached.length){fs=app.newFilesystem();files=attached.map(f=>fs.getReuploadableFile(c.baseFilesPath()+"/"+f,false))}

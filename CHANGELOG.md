@@ -1,6 +1,13 @@
 # Historique
 
-## 0.8.0 — Lot 8 (validation CI à vérifier)
+## 0.9.0 — Lot 9 (recette en cours)
+- Logo ENF extrait de nouveau du document source ; icône PWA provisoire distincte.
+- Quotas globaux de soumissions et quarantaine, anti-doublons et purge auditée.
+- Profil de production Dokploy avec ClamAV et contributions fermées par défaut.
+- Contrôle des séances qui se chevauchent ; correction toujours manuelle.
+- Préparation sauvegarde et recette de production.
+
+## 0.8.0 — Lot 8 (CI réussie : 47942350551)
 - PWA native, manifest et icônes d'installation provisoires.
 - Cache public réseau d'abord, expirant et borné ; aucun cache privé ni fichier.
 - Avertissement de données anciennes, installation et mise à jour explicite.

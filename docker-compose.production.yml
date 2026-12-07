@@ -1,0 +1,21 @@
+# Dokploy: deploy this file, keep one persistent application volume.
+services:
+  enf:
+    build:
+      context: .
+      args:
+        PB_VERSION: "0.43.0"
+        ENF_WITH_CLAMAV: "1"
+    expose:
+      - "8090"
+    environment:
+      ENF_SCAN_FILES: "1"
+      ENF_REQUIRE_SCAN: "1"
+      ENF_PUBLIC_SUBMISSIONS: "${ENF_PUBLIC_SUBMISSIONS:-0}"
+    volumes:
+      - enf_data:/pb/pb_data
+      - enf_clamav:/pb/clamav
+    restart: unless-stopped
+volumes:
+  enf_data:
+  enf_clamav:
