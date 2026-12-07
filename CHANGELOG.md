@@ -1,6 +1,12 @@
 # Historique
 
-## 0.2.0 — Lot 2 (validation CI à vérifier)
+## 0.3.0 — Lot 3 (validation CI à vérifier)
+- Sélection de promotion persistante et filtres année/cycle.
+- Catalogue par promotion, recherche et fiches de cours reliés à PocketBase.
+- Référentiel initial et gestion via console PocketBase.
+- Écritures publiques toujours verrouillées.
+
+## 0.2.0 — Lot 2 (CI réussie : run 47919282595)
 - Identité ENF pour apprenants avec logo issu du document fourni, en attente de fichier HD.
 - DM Sans auto-hébergée, tokens shadcn/ui, thèmes clair, sombre et système persistants.
 - Navigation publique, mobile et structure administrative non opérationnelle.

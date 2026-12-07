@@ -1,9 +1,9 @@
 # ENF pour apprenants
 
-Portail communautaire de consultation des supports de cours de l’École Nationale des Finances. Version 0.2.0 — socle et design system, non destiné à la production publique.
+Portail communautaire de consultation des supports de cours de l’École Nationale des Finances. Version 0.3.0 — organisation académique, non destiné à la production publique.
 
 ## Stack
-React, TypeScript, Vite, Redux Toolkit, RTK Query, Tailwind CSS, shadcn/ui, PocketBase (SQLite et fichiers), Docker/Dokploy. Version PocketBase épinglée : 0.43.0. DM Sans auto-hébergée, thèmes clair/sombre/système, navigation publique et structure d’administration. Le logo est un extrait du document ENF fourni ; remplacer par le fichier source haute définition autorisé avant la publication. Les pages métier restent des états vides jusqu’aux lots correspondants.
+React, TypeScript, Vite, Redux Toolkit, RTK Query, Tailwind CSS, shadcn/ui, PocketBase (SQLite et fichiers), Docker/Dokploy. Version PocketBase épinglée : 0.43.0. DM Sans auto-hébergée, thèmes clair/sombre/système, navigation publique et structure d’administration. Le logo est un extrait du document ENF fourni ; remplacer par le fichier source haute définition autorisé avant la publication. Promotions et catalogue sont connectés à PocketBase. Les autres pages métier restent des états vides jusqu’aux lots correspondants.
 
 ## Démarrer avec Docker
 Prérequis : Docker Engine et Compose v2. Depuis la racine :
@@ -35,7 +35,7 @@ node scripts/smoke.mjs
 Le smoke test nécessite l'image Docker démarrée (API et frontend compilé sur le même port). Les versions directes npm sont épinglées ; le package-lock.json sera consolidé après une installation réussie. Ne pas utiliser npm ci avant sa création.
 
 ## Données et permissions
-Les migrations initiales créent les années, cycles, promotions, enseignants et cours. Un cours a une seule promotion obligatoire ; Tronc commun est une promotion. Les lectures du catalogue sont publiques, les écritures sont verrouillées au lot 1. Les comptes utilisateurs sont créés par le superutilisateur, sans inscription publique ni auto-attribution de rôle. Aucun contenu pédagogique réel n’est fourni avec ce lot.
+Les migrations initiales créent les années, cycles, promotions, enseignants et cours. Un cours a une seule promotion obligatoire ; Tronc commun est une promotion. Les lectures du catalogue sont publiques, les écritures sont verrouillées au lot 1. Les comptes utilisateurs sont créés par le superutilisateur, sans inscription publique ni auto-attribution de rôle. Un référentiel initial Cycle A / Tronc commun / 2026-2027 est créé par migration, à vérifier avant publication officielle. La gestion des années, cycles, promotions, enseignants et cours se fait via la console technique PocketBase jusqu’au lot 7. Les supports originaux ne sont pas publiés.
 
 Les supports, horaires, TP, communiqués, contributions et le backoffice seront ajoutés dans les lots suivants. Les soumissions publiques ne sont pas activées avant la mise en place des contrôles et de la modération.
 
