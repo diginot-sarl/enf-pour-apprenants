@@ -75,3 +75,6 @@
 - Migrations du référentiel académique et verrouillage des comptes.
 - Docker, Compose, documentation et tests de démarrage.
 - Vérifications GitHub Actions réussies (run 47918119228).
+
+## Correctif de sécurité 1.0.1
+Vite 7.3.8, tar 8.1.5 (override transitif), verrou npm régénéré, audit complet bloquant les vulnérabilités élevées. Aucun changement fonctionnel.

@@ -1,6 +1,6 @@
 {
   "name": "enf-pour-apprenants",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,8 +12,9 @@
     "test:browser": "node tests/browser-smoke.mjs"
   },
   "dependencies": {
-    "@reduxjs/toolkit": "2.8.2",
+    "@fontsource-variable/dm-sans": "5.2.8",
     "@radix-ui/react-slot": "1.2.3",
+    "@reduxjs/toolkit": "2.8.2",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "lucide-react": "0.468.0",
@@ -21,8 +22,7 @@
     "react": "19.1.1",
     "react-dom": "19.1.1",
     "react-redux": "9.2.0",
-    "tailwind-merge": "3.3.1",
-    "@fontsource-variable/dm-sans": "5.2.8"
+    "tailwind-merge": "3.3.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.1.12",
@@ -30,12 +30,15 @@
     "@types/react": "19.1.10",
     "@types/react-dom": "19.1.7",
     "@vitejs/plugin-react": "5.0.1",
+    "playwright": "1.56.1",
     "tailwindcss": "4.1.12",
     "typescript": "5.8.3",
-    "vite": "7.1.2",
-    "playwright": "1.56.1"
+    "vite": "7.3.8"
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "overrides": {
+    "tar": "8.1.5"
   }
 }

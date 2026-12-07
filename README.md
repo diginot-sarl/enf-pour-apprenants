@@ -1,6 +1,6 @@
 # ENF pour apprenants
 
-Portail communautaire de consultation des supports de cours de l’École Nationale des Finances. Version 1.0.0 — première livraison fonctionnelle. Ouverture publique conditionnée à la recette opérationnelle.
+Portail communautaire de consultation des supports de cours de l’École Nationale des Finances. Version 1.0.1 — première livraison fonctionnelle. Ouverture publique conditionnée à la recette opérationnelle.
 
 ## Stack
 React, TypeScript, Vite, Redux Toolkit, RTK Query, Tailwind CSS, shadcn/ui, PocketBase (SQLite et fichiers), Docker/Dokploy. Version PocketBase épinglée : 0.43.0. DM Sans auto-hébergée, thèmes clair/sombre/système, navigation publique et structure d’administration. Le logo est un extrait du document ENF fourni ; remplacer par le fichier source haute définition autorisé avant la publication. Promotions, catalogue, bibliothèque, horaires, TP et communiqués sont connectés à PocketBase. Les contributions, signalements et le backoffice sont disponibles. Voir [docs/ADMIN.md](docs/ADMIN.md) pour créer un compte staff.

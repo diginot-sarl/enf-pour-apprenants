@@ -1,4 +1,4 @@
-# Guide d'utilisation — ENF pour apprenants V1.0.0
+# Guide d'utilisation — ENF pour apprenants V1.0.1
 
 ## Pour les apprenants
 1. Ouvrir le portail. Choisir l'année, le cycle et la promotion ; le choix est mémorisé. Tronc commun est une promotion.
