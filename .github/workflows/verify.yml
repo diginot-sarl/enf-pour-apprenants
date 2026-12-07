@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-audit --no-fund
+      - run: if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
       - run: npm test
       - run: npm run build
       - uses: actions/upload-artifact@v4
@@ -32,6 +32,12 @@ jobs:
         with:
           node-version: '22'
       - run: docker compose up --build -d
+      - run: docker compose -f docker-compose.production.yml config --quiet
+      - name: Install browser test tools
+        working-directory: frontend
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+          npx playwright install --with-deps chromium
       - run: node scripts/smoke.mjs
       - run: node scripts/smoke-pwa.mjs
       - name: Test protected resources and academic information
@@ -48,7 +54,32 @@ jobs:
           node scripts/smoke-contributions.mjs
           sleep 4
           node scripts/smoke-admin.mjs
+          sleep 4
+          cd frontend && npm run test:browser
       - if: failure()
         run: docker compose logs --no-color
       - if: always()
         run: docker compose down -v
+
+  # One-time consolidation of the lock generated and tested by this workflow.
+  lockfile:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [frontend, integration]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontend-package-lock
+          path: /tmp/enf-lock
+      - name: Commit verified lock only if missing
+        run: |
+          if test -f frontend/package-lock.json; then exit 0; fi
+          cp /tmp/enf-lock/package-lock.json frontend/package-lock.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/package-lock.json
+          git commit -m "build: commit verified npm dependency lock"
+          git push origin HEAD:main

@@ -1,0 +1,15 @@
+# Déploiement Dokploy — profil de production
+
+1. Connecter le dépôt GitHub, branche ou tag validé. Choisir Docker Compose et le fichier docker-compose.production.yml.
+2. Définir ENF_PUBLIC_SUBMISSIONS=0 (défaut), utiliser un domaine HTTPS, service enf port interne 8090. Ne pas publier le port directement. API et React doivent partager la même origine.
+3. Conserver le volume enf_data sur /pb/pb_data et enf_clamav sur /pb/clamav. Ne jamais utiliser down -v sur une instance réelle.
+4. Créer le superutilisateur depuis un terminal privé ; limiter /_/ au réseau de confiance au niveau proxy. Créer les comptes users admin/moderator selon docs/ADMIN.md. Configurer les IP de confiance conformément au proxy Dokploy et les limites de requêtes. N'ouvrir aucun accès anonyme à la console.
+5. Dans le conteneur, exécuter /pb/update-antivirus.sh ; le script utilise freshclam puis vérifie une analyse de texte sain. Programmer l'actualisation des signatures quotidiennement via l'ordonnanceur du VPS et surveiller ses échecs. Le profil impose ENF_SCAN_FILES=1 et ENF_REQUIRE_SCAN=1 ; si le scanner est absent, non concluant ou dépasse 90 secondes, les nouveaux fichiers sont refusés. Les anciennes contributions non analysées ne peuvent être approuvées dans ce profil : rejeter et demander une nouvelle soumission après activation du scanner.
+6. Vérifier /api/health, les permissions, les pièces jointes et le profil réel d'antivirus. Garder les soumissions fermées pendant les contrôles. Ensuite définir ENF_PUBLIC_SUBMISSIONS=1 et redéployer.
+7. Les limites applicatives sont 25 Mio par fichier, 500 contributions / 24h, 500 propositions en attente, 512 Mio de copies privées de contributions, 1000 signalements en attente. Elles ne couvrent pas toutes les données du volume ; configurer quota disque, seuils d'alertes et supervision. Purger périodiquement les copies privées traitées via le backoffice avec motif ; le document publié reste intact.
+
+## Sauvegardes
+Utiliser les sauvegardes natives PocketBase et les copier vers un stockage distant sécurisé. Alternative hors ligne : exécuter depuis le projet COMPOSE_FILE=docker-compose.production.yml sh scripts/backup-offline.sh /chemin/securise. Ce script arrête l'application, archive pb_data, vérifie gzip et produit SHA-256, puis redémarre. Planifier une fenêtre de maintenance ; vérifier que les volumes de l'instance et du projet correspondent. Chiffrer les archives et ne jamais les publier sur GitHub. Pour restaurer, suivre la procédure native PocketBase, ou restaurer une archive hors ligne dans un nouveau volume de test, avec même version PocketBase et mêmes droits UID/GID, puis démarrer et contrôler les fichiers. Ne jamais restaurer par-dessus la production sans backup préalable. La restauration doit être testée avant le lancement.
+
+## Vérifications restantes
+Le scanner de production, les règles proxy, le renouvellement des signatures, le quota réel du disque et le scénario de restauration doivent être validés sur le VPS. Ne pas assimiler le succès CI du profil local à cette validation.

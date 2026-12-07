@@ -1,6 +1,6 @@
 # ENF pour apprenants
 
-Portail communautaire de consultation des supports de cours de l’École Nationale des Finances. Version 0.8.0 — PWA et recherche, non destiné à la production publique.
+Portail communautaire de consultation des supports de cours de l’École Nationale des Finances. Version 0.9.0 — candidat à la recette, non destiné à la production publique.
 
 ## Stack
 React, TypeScript, Vite, Redux Toolkit, RTK Query, Tailwind CSS, shadcn/ui, PocketBase (SQLite et fichiers), Docker/Dokploy. Version PocketBase épinglée : 0.43.0. DM Sans auto-hébergée, thèmes clair/sombre/système, navigation publique et structure d’administration. Le logo est un extrait du document ENF fourni ; remplacer par le fichier source haute définition autorisé avant la publication. Promotions, catalogue, bibliothèque, horaires, TP et communiqués sont connectés à PocketBase. Les contributions, signalements et le backoffice sont disponibles. Voir [docs/ADMIN.md](docs/ADMIN.md) pour créer un compte staff.
@@ -35,7 +35,7 @@ node scripts/smoke.mjs
 Le smoke test nécessite l'image Docker démarrée (API et frontend compilé sur le même port). Les versions directes npm sont épinglées ; le package-lock.json sera consolidé après une installation réussie. Ne pas utiliser npm ci avant sa création.
 
 ## Données et permissions
-Les migrations initiales créent les années, cycles, promotions, enseignants et cours. Un cours a une seule promotion obligatoire ; Tronc commun est une promotion. Les lectures du catalogue sont publiques, les écritures sont verrouillées au lot 1. Les comptes utilisateurs sont créés par le superutilisateur, sans inscription publique ni auto-attribution de rôle. Un référentiel initial Cycle A / Tronc commun / 2026-2027 est créé par migration, à vérifier avant publication officielle. La gestion des années, cycles, promotions, enseignants et cours se fait via la console technique PocketBase jusqu’au lot 7. Les supports originaux ne sont pas publiés.
+Les migrations initiales créent les années, cycles, promotions, enseignants et cours. Un cours a une seule promotion obligatoire ; Tronc commun est une promotion. Les lectures du catalogue sont publiques, les écritures sont verrouillées au lot 1. Les comptes utilisateurs sont créés par le superutilisateur, sans inscription publique ni auto-attribution de rôle. Un référentiel initial Cycle A / Tronc commun / 2026-2027 est créé par migration, à vérifier avant publication officielle. La gestion des années, cycles, promotions, enseignants et cours est accessible dans le backoffice. Les supports originaux ne sont pas publiés.
 
 La bibliothèque gère les supports protégés, les téléchargements et la prévisualisation PDF native. Pour importer un fichier avec son empreinte SHA-256, voir [docs/RESOURCES.md](docs/RESOURCES.md). Les horaires, TP et communiqués sont consultables. Le référentiel initial comprend sept horaires et 128 créneaux de cours, issus du PDF transmis. Voir [docs/INFORMATION.md](docs/INFORMATION.md). Les contributions publiques sont traitées par les routes métier sécurisées, avec modération automatique ou manuelle. Voir [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md). Le backoffice est accessible via /#/admin. Les soumissions publiques ne sont pas activées avant la mise en place des contrôles et de la modération.
 
@@ -47,3 +47,6 @@ Ne pas publier de données personnelles, de supports réservés, de secrets, de 
 
 ## PWA et recherche globale
 Voir [docs/PWA.md](docs/PWA.md). L'installation et le mode hors connexion sont disponibles dans le build de production sur HTTPS ou localhost, avec API de même origine.
+
+## Recette et déploiement
+Voir [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) et [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Le profil de production installe ClamAV et ferme par défaut les soumissions publiques jusqu'à la validation du scanner.

@@ -1,0 +1,58 @@
+import { chromium } from 'playwright'
+import assert from 'node:assert/strict'
+import {randomBytes} from 'node:crypto'
+const base=(process.env.ENF_URL||'http://127.0.0.1:8090').replace(/\/$/,'')
+const browser=await chromium.launch({headless:true})
+const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+const page=await context.newPage()
+const pageErrors=[]
+page.on('pageerror',err=>pageErrors.push(err.message))
+const heading=async name=>page.getByRole('heading',{name,exact:true}).waitFor({timeout:20000})
+try{
+ await page.goto(base+'/#/')
+ await heading('Toute votre formation, au même endroit.')
+ await page.evaluate(()=>navigator.serviceWorker.ready)
+ await page.waitForFunction(()=>!!navigator.serviceWorker.controller)
+ await page.goto(base+'/#/cours')
+ await heading('Catalogue des cours')
+ await page.getByRole('heading',{name:'Statistique',exact:true}).waitFor()
+ await page.getByRole('link',{name:/Statistique/}).first().click()
+ await heading('Statistique')
+ await page.getByRole('button',{name:'Travaux pratiques',exact:true}).click()
+ await page.getByRole('button',{name:'Supports',exact:true}).click()
+ await page.goto(base+'/#/recherche')
+ await heading('Rechercher')
+ await page.getByLabel('Cours, enseignant, document ou information').fill('statistique')
+ await page.getByRole('link',{name:/Statistique/}).first().waitFor()
+ await page.goto(base+'/#/cours')
+ await page.getByRole('heading',{name:'Statistique',exact:true}).waitFor()
+ await page.waitForFunction(async()=>{for(const key of await caches.keys()){if(key.startsWith('enf-public-')){const c=await caches.open(key);if((await c.keys()).some(r=>r.url.includes('/courses/records?')))return true}}return false})
+ await context.setOffline(true)
+ await page.reload()
+ await heading('Catalogue des cours')
+ await page.getByRole('heading',{name:'Statistique',exact:true}).waitFor()
+ await page.getByText(/Hors connexion/).first().waitFor()
+ await context.setOffline(false)
+ await page.goto(base+'/#/admin')
+ await heading('Administration ENF')
+ if(process.env.ENF_ADMIN_EMAIL&&process.env.ENF_ADMIN_PASSWORD){
+  const response=await fetch(base+'/api/collections/_superusers/auth-with-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identity:process.env.ENF_ADMIN_EMAIL,password:process.env.ENF_ADMIN_PASSWORD})})
+  assert.equal(response.status,200)
+  const {token}=await response.json(),email='browser-'+randomBytes(6).toString('hex')+'@example.invalid',password=randomBytes(24).toString('hex')
+  const staff=await fetch(base+'/api/collections/users/records',{method:'POST',headers:{Authorization:token,'Content-Type':'application/json'},body:JSON.stringify({email,password,passwordConfirm:password,role:'admin'})})
+  assert.equal(staff.status,200)
+  const user=await staff.json()
+  try{
+   await page.getByLabel('Adresse e-mail').fill(email)
+   await page.getByLabel('Mot de passe').fill(password)
+   await page.getByRole('button',{name:'Se connecter'}).click()
+   await heading('Tableau de bord')
+   await page.reload()
+   await heading('Tableau de bord')
+   await page.getByRole('button',{name:'Déconnexion'}).click()
+   await heading('Administration ENF')
+  }finally{await fetch(base+'/api/collections/users/records/'+user.id,{method:'DELETE',headers:{Authorization:token}})}
+ }
+ assert.deepEqual(pageErrors,[])
+ console.log('Navigateur : navigation mobile, recherche, mode hors ligne, accès admin et persistance de session vérifiés.')
+}finally{await browser.close()}

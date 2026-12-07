@@ -20,6 +20,7 @@ RUN apk add --no-cache ca-certificates unzip curl \
 WORKDIR /pb
 COPY --chown=enf:enf backend/pb_migrations/ ./pb_migrations/
 COPY --chown=enf:enf backend/pb_hooks/ ./pb_hooks/
+COPY --chown=enf:enf scripts/update-antivirus.sh ./update-antivirus.sh
 COPY --from=frontend --chown=enf:enf /src/dist/ ./pb_public/
 USER enf
 EXPOSE 8090
