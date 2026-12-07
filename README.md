@@ -1,9 +1,9 @@
 # ENF pour apprenants
 
-Portail communautaire de consultation des supports de cours de l’École Nationale des Finances. Version 0.1.0 — socle technique, non destiné à la production publique.
+Portail communautaire de consultation des supports de cours de l’École Nationale des Finances. Version 0.2.0 — socle et design system, non destiné à la production publique.
 
 ## Stack
-React, TypeScript, Vite, Redux Toolkit, RTK Query, Tailwind CSS, shadcn/ui, PocketBase (SQLite et fichiers), Docker/Dokploy. Version PocketBase épinglée : 0.43.0. Le logo original et DM Sans seront intégrés au lot 2.
+React, TypeScript, Vite, Redux Toolkit, RTK Query, Tailwind CSS, shadcn/ui, PocketBase (SQLite et fichiers), Docker/Dokploy. Version PocketBase épinglée : 0.43.0. DM Sans auto-hébergée, thèmes clair/sombre/système, navigation publique et structure d’administration. Le logo est un extrait du document ENF fourni ; remplacer par le fichier source haute définition autorisé avant la publication. Les pages métier restent des états vides jusqu’aux lots correspondants.
 
 ## Démarrer avec Docker
 Prérequis : Docker Engine et Compose v2. Depuis la racine :

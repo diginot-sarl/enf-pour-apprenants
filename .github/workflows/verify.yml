@@ -1,4 +1,4 @@
-name: Lot 1 - Verification
+name: ENF - Verification
 on:
   push:
     branches: [main]
@@ -20,6 +20,10 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontend-package-lock
+          path: frontend/package-lock.json
   integration:
     runs-on: ubuntu-latest
     steps:

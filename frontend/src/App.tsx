@@ -1,34 +1,22 @@
-import { BookOpen, RefreshCw } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { LockKeyhole, RefreshCw } from 'lucide-react'
+import { PublicLayout } from '@/layouts/PublicLayout'
+import { AdminLayout } from '@/layouts/AdminLayout'
+import { HomePage } from '@/pages/HomePage'
+import { ModulePage } from '@/pages/ModulePage'
+import { useTheme } from '@/hooks/use-theme'
+import { useRoute } from '@/hooks/use-route'
 import { useHealthQuery } from '@/services/api'
-
+import { adminNav } from '@/app/navigation'
+import { Card } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
 export default function App() {
+  const path = useRoute()
+  const theme = useTheme()
   const { data, isFetching, isError, refetch } = useHealthQuery()
-  const connected = data?.code === 200 && !isError
-  return (
-    <div className="min-h-screen">
-      <header className="border-b border-border bg-card">
-        <div className="mx-auto flex max-w-5xl items-center gap-3 px-5 py-4">
-          <span className="text-lg font-semibold">ENF pour apprenants</span>
-        </div>
-        <div className="grid h-0.5 grid-cols-3" aria-hidden="true"><div className="bg-[#167cc2]" /><div className="bg-[#f5d522]" /><div className="bg-[#de393e]" /></div>
-      </header>
-      <main className="mx-auto max-w-5xl px-5 py-10">
-        <p className="text-sm font-medium text-muted-foreground">Version 0.1.0 · Socle technique</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">Votre espace académique</h1>
-        <p className="mt-3 max-w-xl text-muted-foreground">Les cours, les supports pédagogiques, les horaires et les informations de votre promotion seront réunis ici.</p>
-        <section className="mt-8 max-w-lg rounded-xl border border-border bg-card p-5" aria-labelledby="connection-heading">
-          <BookOpen className="mb-4 size-6" aria-hidden="true" />
-          <h2 id="connection-heading" className="text-lg font-semibold">Connexion au backend</h2>
-          <p className="mt-2 text-sm text-muted-foreground" role="status">
-            {isFetching ? 'Vérification de la connexion…' : connected ? 'PocketBase est accessible.' : 'PocketBase est indisponible. Vérifiez le démarrage du serveur.'}
-          </p>
-          <Button className="mt-4" variant="outline" type="button" disabled={isFetching} onClick={() => void refetch()}>
-            <RefreshCw className="size-4" aria-hidden="true" /> Réessayer
-          </Button>
-        </section>
-        <p className="mt-8 text-xs text-muted-foreground">Initiative communautaire en cours de développement, distincte du site institutionnel de l’ENF.</p>
-      </main>
-    </div>
-  )
+  const isAdmin = path === '/admin' || path.startsWith('/admin/')
+  if (isAdmin) {
+    const item = adminNav.find(x=>x.path===path)
+    return <AdminLayout path={path} {...theme}><div className="space-y-4"><h1 className="text-3xl font-bold">{item?.label ?? 'Page introuvable'}</h1><Card className="space-y-3 p-6"><LockKeyhole size={26} className="text-muted-foreground"/><h2 className="font-semibold">Espace de gestion en préparation</h2><p className="text-sm text-muted-foreground">Aucun accès aux données administratives ni action de gestion à ce stade. L’authentification et les permissions seront mises en place avant l’activation du backoffice.</p></Card><Card className="space-y-3 p-5"><h2 className="font-semibold">État technique</h2><p role="status" className="text-sm text-muted-foreground">{isFetching?'Vérification…': data?.code===200&&!isError?'PocketBase est accessible.':'Connexion indisponible.'}</p><Button variant="outline" disabled={isFetching} onClick={()=>void refetch()}><RefreshCw size={16}/> Réessayer</Button></Card></div></AdminLayout>
+  }
+  return <PublicLayout path={path} {...theme}>{path==='/'?<HomePage/>:<ModulePage path={path}/>}</PublicLayout>
 }

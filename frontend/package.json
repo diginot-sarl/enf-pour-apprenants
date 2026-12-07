@@ -1,6 +1,6 @@
 {
   "name": "enf-pour-apprenants",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -20,7 +20,8 @@
     "react": "19.1.1",
     "react-dom": "19.1.1",
     "react-redux": "9.2.0",
-    "tailwind-merge": "3.3.1"
+    "tailwind-merge": "3.3.1",
+    "@fontsource-variable/dm-sans": "5.2.8"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.1.12",

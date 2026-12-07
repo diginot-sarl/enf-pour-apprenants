@@ -1,2 +1,2 @@
-# Identité ENF
-Le logo institutionnel original sera intégré au lot 2 après récupération et vérification du fichier source et de ses conditions d’utilisation. Aucun logo de substitution n’est utilisé au lot 1.
+# Identité visuelle
+logo-enf.svg contient un extrait raster non redessiné du logo présent en page 1 de l’horaire Cycle A – Tronc commun de base transmis par le porteur du projet. Aucun sceau, nom ou contenu de l’horaire n’a été inclus. La source vectorielle institutionnelle n’a pas pu être récupérée : remplacer cet extrait par le fichier original haute définition autorisé avant mise en production. Le logo est affiché sur fond blanc dans les deux thèmes pour préserver ses couleurs.

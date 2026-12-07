@@ -1,9 +1,24 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-test('version du lot et configuration shadcn', async () => {
-  const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
-  assert.equal(pkg.version, '0.1.0')
-  const config = JSON.parse(await readFile(new URL('../components.json', import.meta.url), 'utf8'))
+const read = (path) => readFile(new URL('../'+path, import.meta.url), 'utf8')
+test('version et configuration shadcn', async () => {
+  const pkg = JSON.parse(await read('package.json'))
+  assert.equal(pkg.version, '0.2.0')
+  assert.ok(pkg.dependencies['@fontsource-variable/dm-sans'])
+  const config = JSON.parse(await read('components.json'))
   assert.equal(config.tailwind.css, 'src/index.css')
+})
+test('navigation et thèmes prévus', async () => {
+  const nav = await read('src/app/navigation.ts')
+  for(const path of ['/promotions','/cours','/supports','/horaires','/travaux-pratiques','/communiques','/contribuer','/admin']) assert.ok(nav.includes(path))
+  const css = await read('src/index.css')
+  assert.ok(css.includes(':root.dark'))
+  assert.ok(css.includes('DM Sans Variable'))
+})
+test('logo incorporé et absence de dépendance à une URL distante', async () => {
+  const logo = await read('src/assets/branding/logo-enf.svg')
+  const bytes = Buffer.from(logo.match(/data:image\/jpeg;base64,([^"]+)/)[1], 'base64')
+  assert.equal(bytes.readUInt16BE(0), 0xffd8)
+  assert.equal(bytes.readUInt16BE(bytes.length-2), 0xffd9)
 })
