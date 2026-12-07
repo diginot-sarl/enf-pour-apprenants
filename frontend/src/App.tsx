@@ -25,6 +25,6 @@ export default function App(){return <PromotionProvider><AppContent/></Promotion
 function AppContent(){
  const path=useRoute(),theme=useTheme()
  useEffect(()=>{const label=[...publicNav,...adminNav].find(x=>x.path===path)?.label;document.title=label&&path!=='/'?label+' | ENF pour apprenants':'ENF pour apprenants'},[path])
- if(path==='/admin'||path.startsWith('/admin/'))return <RouteBoundary key={path}><Suspense fallback={<LoadingState/>}><AdminPage path={path} {...theme}/></Suspense></RouteBoundary>
+ if(path==='/admin'||path.startsWith('/admin/'))return <RouteBoundary><Suspense fallback={<LoadingState/>}><AdminPage path={path} {...theme}/></Suspense></RouteBoundary>
  return <PublicLayout path={path} {...theme}><RouteBoundary key={path}><Suspense fallback={<LoadingState/>}>{path==='/'?<HomePage/>:path==='/promotions'?<PromotionsPage/>:path==='/cours'?<CoursesPage/>:/^\/cours\/[a-zA-Z0-9]+$/.test(path)?<CoursePage key={path} id={path.split('/')[2]}/>:path==='/supports'?<LibraryPage/>:/^\/supports\/[a-zA-Z0-9]+$/.test(path)?<ResourcePage key={path} id={path.split('/')[2]}/>:path==='/horaires'?<SchedulePage/>:path==='/travaux-pratiques'?<AssignmentsPage/>:/^\/travaux-pratiques\/[a-zA-Z0-9]+$/.test(path)?<AssignmentPage key={path} id={path.split('/')[2]}/>:path==='/communiques'?<AnnouncementsPage/>:/^\/communiques\/[a-zA-Z0-9]+$/.test(path)?<AnnouncementPage key={path} id={path.split('/')[2]}/>:path==='/contribuer'?<ContributionPage/>:path==='/recherche'?<SearchPage/>:<ModulePage path={path}/>}</Suspense></RouteBoundary></PublicLayout>
 }

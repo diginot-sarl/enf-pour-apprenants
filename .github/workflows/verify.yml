@@ -33,6 +33,7 @@ jobs:
           node-version: '22'
       - run: docker compose up --build -d
       - run: node scripts/smoke.mjs
+      - run: node scripts/smoke-pwa.mjs
       - name: Test protected resources and academic information
         shell: bash
         run: |

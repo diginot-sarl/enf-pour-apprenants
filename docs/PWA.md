@@ -13,3 +13,5 @@ Métadonnées générales et titres des modules, liens hash partageables. Pas de
 
 ## Recette manuelle
 Tester Chrome Android et Safari iOS sur HTTPS : installation, icônes, navigation, thème, recherche, coupure réseau après consultation, cache expiré, rétablissement de connexion et actualisation de version. Vérifier les comptes staff en ligne et les erreurs hors connexion. Les tests Node simulent le service worker ; ils ne remplacent pas les tests sur appareils réels.
+
+Les fiches de cours, supports, TP et communiqués disposent de boutons de partage, de copie du lien et de partage WhatsApp. Le test d'intégration smoke-pwa vérifie les fichiers effectivement servis par Docker.
