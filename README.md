@@ -1,6 +1,6 @@
 # ENF pour apprenants
 
-Portail communautaire de consultation des supports de cours de l’École Nationale des Finances. Version 0.7.0 — administration, non destiné à la production publique.
+Portail communautaire de consultation des supports de cours de l’École Nationale des Finances. Version 0.8.0 — PWA et recherche, non destiné à la production publique.
 
 ## Stack
 React, TypeScript, Vite, Redux Toolkit, RTK Query, Tailwind CSS, shadcn/ui, PocketBase (SQLite et fichiers), Docker/Dokploy. Version PocketBase épinglée : 0.43.0. DM Sans auto-hébergée, thèmes clair/sombre/système, navigation publique et structure d’administration. Le logo est un extrait du document ENF fourni ; remplacer par le fichier source haute définition autorisé avant la publication. Promotions, catalogue, bibliothèque, horaires, TP et communiqués sont connectés à PocketBase. Les contributions, signalements et le backoffice sont disponibles. Voir [docs/ADMIN.md](docs/ADMIN.md) pour créer un compte staff.
@@ -44,3 +44,6 @@ Construire depuis le Dockerfile, exposer le port interne 8090 via le proxy HTTPS
 
 ## Dépôt public
 Ne pas publier de données personnelles, de supports réservés, de secrets, de sauvegardes ou de contenu non autorisé. Les migrations et les hooks sont versionnés ; pb_data et les fichiers téléversés restent locaux.
+
+## PWA et recherche globale
+Voir [docs/PWA.md](docs/PWA.md). L'installation et le mode hors connexion sont disponibles dans le build de production sur HTTPS ou localhost, avec API de même origine.

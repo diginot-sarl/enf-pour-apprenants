@@ -1,6 +1,14 @@
 # Historique
 
-## 0.7.0 — Lot 7 (validation CI à vérifier)
+## 0.8.0 — Lot 8 (validation CI à vérifier)
+- PWA native, manifest et icônes d'installation provisoires.
+- Cache public réseau d'abord, expirant et borné ; aucun cache privé ni fichier.
+- Avertissement de données anciennes, installation et mise à jour explicite.
+- Recherche globale par promotion et chargement différé des pages.
+- Métadonnées et titres, gestion des erreurs de chargement hors connexion.
+- Tests de politique de cache et dimensions des icônes.
+
+## 0.7.0 — Lot 7 (CI réussie : 47938982554)
 - Connexion staff distincte du portail public, droits admin/modérateur côté serveur.
 - Tableau de bord, gestion académique et contenus, import de supports, pièces jointes.
 - File de modération, signalements, paramètres et journal des actions.

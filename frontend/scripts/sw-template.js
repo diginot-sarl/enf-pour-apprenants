@@ -22,8 +22,9 @@ async function publicData(event){
  if(response){
    try{
     const cache=await caches.open(DATA)
-    if(response.ok&&response.headers.get('content-type')?.includes('application/json')){
+    if(response.status===200&&response.headers.get('content-type')?.includes('application/json')){
      const clone=response.clone(),bytes=await clone.arrayBuffer()
+     if(bytes.byteLength>MAX_BYTES)await cache.delete(req.url)
      if(bytes.byteLength<=MAX_BYTES){
       const headers=new Headers(clone.headers);headers.delete('content-encoding');headers.delete('content-length');headers.set('x-enf-cached-at',String(Date.now()))
       await cache.delete(req.url);await cache.put(req.url,new Response(bytes,{status:200,headers}))
