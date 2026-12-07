@@ -7,7 +7,7 @@
 - Correctif du traitement des contributions sans fichier.
 - Tests de permissions staff.
 
-## 0.6.0 — Lot 6 (validation CI à vérifier)
+## 0.6.0 — Lot 6 (CI réussie après correctif : 47938232891)
 - Correction du filtrage des communiqués ciblés ; CI du socle lot 5 réussie (47923508619).
 - Soumissions publiques typées, fichiers privés, contrôle serveur et empreinte SHA-256 brute.
 - Politiques de validation par type, publication transactionnelle, approbation/rejet et traitement des corrections.
