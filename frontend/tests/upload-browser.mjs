@@ -5,8 +5,8 @@ const base=(process.env.ENF_URL||'http://127.0.0.1:8090').replace(/\/$/,'')
 const browser=await chromium.launch({headless:true})
 try{
  const ctx=await browser.newContext({serviceWorkers:'block'}),page=await ctx.newPage()
- let interrupted=false,requests=0
- await page.route('**/api/enf/uploads/chunk',async route=>{requests++;if(requests===2&&!interrupted){interrupted=true;await route.abort()}else await route.continue()})
+ let interrupted=false,requests=0,blocked=true
+ await page.route('**/api/enf/uploads/chunk',async route=>{requests++;if(blocked&&requests>=2){interrupted=true;await route.abort()}else await route.continue()})
  await page.goto(base+'/#/contribuer')
  await page.getByRole('button',{name:'Accéder à ma promotion'}).click()
  await page.getByRole('heading',{name:'Contribuer',exact:true}).waitFor()
@@ -20,7 +20,9 @@ try{
  await panel.waitFor()
  await page.goto(base+'/#/cours')
  await page.getByRole('heading',{name:'Mes cours',exact:true}).waitFor()
- await panel.getByText(/Interrompu/).waitFor({timeout:30000})
+ await panel.getByText(/Interrompu/).first().waitFor({timeout:30000})
+ await panel.getByText(/Interrompu/).nth(1).waitFor({timeout:30000})
+ blocked=false
  await page.reload()
  await panel.getByRole('button',{name:'Reprendre',exact:true}).first().waitFor()
  while(await panel.getByRole('button',{name:'Reprendre',exact:true}).count())await panel.getByRole('button',{name:'Reprendre',exact:true}).first().click()

@@ -10,7 +10,8 @@ routerAdd("POST","/api/enf/uploads/start",e=>{
  let result
  e.app.runInTransaction(tx=>{
   let r=u.lookup(tx,hash)
-  if(r){r=u.current(tx,hash);if(r.getString("name")!==name||r.getInt("size_bytes")!==size||JSON.stringify(s.validate(tx,JSON.parse(r.getString("metadata"))))!==JSON.stringify(data))throw new BadRequestError("Session incompatible");result=u.result(tx,r);return}
+  if(r&&Date.parse(r.getString('expires').replace(' ','T'))<=Date.now()){tx.delete(r);r=null}
+  if(r){if(r.getString("name")!==name||r.getInt("size_bytes")!==size||JSON.stringify(s.validate(tx,JSON.parse(r.getString("metadata"))))!==JSON.stringify(data))throw new BadRequestError("Session incompatible");result=u.result(tx,r);return}
   u.clean(tx)
   const active=tx.findRecordsByFilter("upload_sessions",'receipt = ""',"",129,0)
   if(active.length>=128||active.reduce((n,x)=>n+x.getInt("size_bytes"),0)+size>256*1024*1024)throw new BadRequestError("Capacité des transferts temporaires atteinte")
@@ -73,7 +74,8 @@ routerAdd("POST","/api/enf/uploads/finish",e=>{
 },$apis.bodyLimit(4096))
 routerAdd("POST","/api/enf/uploads/cancel",e=>{
  const u=require(__hooks+"/upload-service.js"),hash=u.key(e.requestInfo().body)
- e.app.runInTransaction(tx=>{const r=u.lookup(tx,hash);if(r&&!r.getString("receipt"))tx.delete(r)})
- return e.json(200,{ok:true})
+ let receipt=null
+ e.app.runInTransaction(tx=>{const r=u.lookup(tx,hash);if(r){if(r.getString("receipt"))receipt=u.result(tx,r).receipt;else tx.delete(r)}})
+ return e.json(200,{ok:true,receipt})
 },$apis.bodyLimit(4096))
 cronAdd("enf-expired-uploads","*/15 * * * *",()=>{const u=require(__hooks+"/upload-service.js");$app.runInTransaction(tx=>u.clean(tx))})
