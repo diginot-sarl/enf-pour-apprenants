@@ -7,7 +7,7 @@ function initial(){try{return localStorage.getItem(KEY)||''}catch{return ''}}
 type Context={promotions:Promotion[];selected:Promotion|undefined;select:(id:string)=>void;isLoading:boolean;isError:boolean;retry:()=>void}
 const PromotionContext=createContext<Context|null>(null)
 export function PromotionProvider({children}:{children:ReactNode}){
- const q=usePromotionsQuery()
+ const q=usePromotionsQuery(undefined,{refetchOnMountOrArgChange:true,refetchOnFocus:true})
  const [id,setId]=useState(initial)
  const promotions=q.data??[]
  const selected=promotions.find(p=>p.id===id)

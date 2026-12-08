@@ -1,4 +1,5 @@
 @import "@fontsource-variable/dm-sans";
+@import "bootstrap-icons/font/bootstrap-icons.css";
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 @theme inline {
@@ -41,3 +42,6 @@ body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--backgro
 a, button, input, select { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+
+.enf-icon { display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; line-height:1; vertical-align:middle; font-style:normal; }
+.enf-icon::before { vertical-align:0; }

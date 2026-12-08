@@ -5,7 +5,7 @@ import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  resolve: { alias: { 'lucide-react': fileURLToPath(new URL('./src/components/shared/icons.tsx', import.meta.url)), '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   build: { manifest: true },
   server: {
     port: 5173,
