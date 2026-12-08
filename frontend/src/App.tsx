@@ -26,7 +26,12 @@ const SearchPage=lazy(()=>import('@/features/search/SearchPage').then(m=>({defau
 export default function App(){return <RouteBoundary><PromotionProvider><AppContent/><TransferPanel/></PromotionProvider></RouteBoundary>}
 function AppContent(){
  const path=useRoute(),theme=useTheme(),promotion=usePromotion()
- useEffect(()=>{const label=[...publicNav,...adminNav].find(x=>x.path===path)?.label;document.title=label&&path!=='/'?label+' | Espace pour apprenants':'Espace pour apprenants'},[path])
+ useEffect(()=>{
+  const section=[...publicNav,...adminNav].find(x=>x.path===path||x.path!=='/'&&path.startsWith(x.path+'/'))?.label
+  const admin=path==='/admin'||path.startsWith('/admin/')
+  document.title=path==='/'?'Espace pour apprenants ENF – Supports de cours, horaires et TP':(section||'Espace pour apprenants')+' | ENF – Espace pour apprenants'
+  document.querySelector('meta[name="robots"]')?.setAttribute('content',admin?'noindex,nofollow':'index,follow,max-image-preview:large')
+ },[path])
  if(path==='/admin'||path.startsWith('/admin/'))return <RouteBoundary><Suspense fallback={<LoadingState/>}><AdminPage path={path} {...theme}/></Suspense></RouteBoundary>
  const requested=new URLSearchParams(window.location.hash.split('?')[1]||'').get('return')||'/'
  const safeReturn=/^\/(cours|supports|travaux-pratiques|communiques)\/[a-zA-Z0-9]+$/.test(requested)||/^\/supports\/[a-zA-Z0-9]+\/lire$/.test(requested)?requested:'/'

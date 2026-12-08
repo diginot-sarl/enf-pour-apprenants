@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Private records require authentication. API and console responses carry noindex.
+Sitemap: https://enf-apprenants.com/sitemap.xml

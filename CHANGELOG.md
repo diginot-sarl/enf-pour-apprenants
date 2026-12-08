@@ -1,5 +1,11 @@
 # Historique
 
+## 1.3.3 — Référencement naturel
+- HTML initial descriptif et guide public indépendant de JavaScript.
+- Métadonnées, canonical, Open Graph, Twitter Cards, données structurées WebSite/WebPage, robots.txt et sitemap.
+- Directives noindex pour API et console, titres de navigation, liens hash conservés.
+- Documentation Search Console et recommandation analytics Umami ; aucune collecte activée.
+
 ## 1.3.2 — Pièces jointes groupées
 - Jusqu’à cinq fichiers pour les TP, communiqués, horaires et corrections ; 25 Mio cumulés par contribution.
 - Une seule publication par TP, communiqué ou horaire ; corrections et fichiers privés réservés à la modération.

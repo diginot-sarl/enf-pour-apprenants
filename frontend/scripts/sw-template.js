@@ -65,5 +65,5 @@ self.addEventListener('fetch',event=>{
  if(req.method!=='GET'||url.origin!==self.location.origin||req.headers.get('authorization')||req.headers.has('range'))return
  if(cacheable(req,url)){event.respondWith(publicData(event));return}
  if(req.mode==='navigate'&&url.pathname==='/'){event.respondWith(shell());return}
- if(url.pathname.startsWith('/assets/')||['/manifest.webmanifest','/app-icon.svg','/favicon.svg','/icon-192.png','/icon-512.png'].includes(url.pathname))event.respondWith(asset(req))
+ if(url.pathname.startsWith('/assets/')||['/seo.css','/manifest.webmanifest','/app-icon.svg','/favicon.svg','/icon-192.png','/icon-512.png'].includes(url.pathname))event.respondWith(asset(req))
 })

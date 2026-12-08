@@ -4,7 +4,7 @@ import {join} from 'node:path'
 // Precache only the shell and its static imports. Lazy modules are cached on first access.
 const manifest=JSON.parse(await readFile('dist/.vite/manifest.json','utf8'))
 const entries=Object.keys(manifest).filter(k=>manifest[k].isEntry)
-const precache=new Set(['/','/manifest.webmanifest','/app-icon.svg','/favicon.svg','/icon-192.png','/icon-512.png'])
+const precache=new Set(['/','/seo.css','/manifest.webmanifest','/app-icon.svg','/favicon.svg','/icon-192.png','/icon-512.png'])
 const seen=new Set()
 function include(key){if(seen.has(key))return;seen.add(key);const entry=manifest[key];if(!entry)return
  for(const path of [entry.file,...(entry.css||[]),...(entry.assets||[])])precache.add('/'+path)
@@ -14,7 +14,7 @@ entries.forEach(include)
 // Version includes all output assets, even lazy chunks; no stale worker after a partial rebuild.
 const hash=createHash('sha256')
 for(const path of (await readdir('dist/assets')).sort()){hash.update(path);hash.update(await readFile(join('dist/assets',path)))}
-for(const path of ['dist/index.html','dist/manifest.webmanifest','dist/app-icon.svg','dist/favicon.svg','dist/icon-192.png','dist/icon-512.png','scripts/sw-template.js'])hash.update(await readFile(path))
+for(const path of ['dist/index.html','dist/seo.css','dist/manifest.webmanifest','dist/app-icon.svg','dist/favicon.svg','dist/icon-192.png','dist/icon-512.png','scripts/sw-template.js'])hash.update(await readFile(path))
 const template=await readFile('scripts/sw-template.js','utf8')
 await writeFile('dist/sw.js',template.replace('__BUILD_ID__',JSON.stringify(hash.digest('hex').slice(0,16))).replace('__PRECACHE__',JSON.stringify([...precache])))
 console.log('PWA: service worker generated, '+precache.size+' shell assets')

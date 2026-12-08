@@ -1,0 +1,14 @@
+# Référencement et mesure d’audience
+
+## SEO
+URLs publiques indexables : https://enf-apprenants.com/ et https://enf-apprenants.com/guide.html. Le portail garde son choix de promotion obligatoire et ses liens hash existants. Les rubriques hash ne sont pas des URL indexables indépendamment : une éventuelle phase 2 nécessitera routes HTTP stables et pages publiques rendues/prérendues, avec des données autorisées. Aucun contenu privé ni document brut ne figure dans le sitemap. Les en-têtes X-Robots-Tag demandent la non-indexation des API et de la console ; ils ne constituent pas un contrôle d'accès. Le hash admin est marqué noindex côté client uniquement ; le serveur ne reçoit pas le fragment. L’authentification et les permissions PocketBase restent indispensables. L’image de partage utilise l’icône PNG existante.
+
+Après déploiement : vérifier les deux pages, /robots.txt et /sitemap.xml sur le domaine HTTPS. Dans Google Search Console, créer une propriété Domaine enf-apprenants.com, copier le TXT fourni par Google dans le DNS, puis soumettre sitemap.xml. Inspecter les deux URL et demander l’indexation. Vérifier le rapport Pages et les performances ; aucun classement ni délai d’indexation garanti.
+
+## Analytics recommandé : Umami
+https://umami.is/ — installation : https://docs.umami.is/docs/install
+Umami est une solution libre de mesure d’audience sans cookies, auto-hébergeable avec PostgreSQL, dans un projet Dokploy distinct de l’application PocketBase. Prévoir un sous-domaine analytics, HTTPS, des identifiants solides, sauvegardes et capacité VPS. Pas de nouveau service ni de script de suivi activé dans cette livraison.
+
+Une fois Umami installé et le site créé, utiliser son ID de site et son script officiel. Pour les routes hash, vérifier les pageviews sur navigation interne. Préférer des pageviews manuelles normalisées (route /supports/:id => /supports/detail, /supports/:id/lire => /supports/lire, autres routes analogues), avec data-auto-pageview="false", exclure le backoffice, supprimer paramètres sensibles et recherche libre, titres de fichiers et identifiants de promotion ou d’utilisateur. Respecter Do Not Track et publier une notice de confidentialité adaptée avant activation. Ne jamais transmettre le contenu des contributions, les coordonnées, les jetons ou les noms des fichiers. Mesurer visites, pages vues, appareils, sources, durée et événements agrégés (téléchargement, ouverture PDF, contribution acceptée par le serveur). Tester dans un navigateur ; une visite ou un téléchargement mesuré ne correspond pas nécessairement à une personne unique. Certains navigateurs bloquent les scripts.
+
+Pour la diffusion WhatsApp, un lien de campagne peut être utilisé : https://enf-apprenants.com/?utm_source=whatsapp&utm_medium=messaging&utm_campaign=promotion_enf . Ne conserver que les paramètres UTM autorisés dans l’analytics, jamais les identifiants de personnes.
