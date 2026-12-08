@@ -1,5 +1,11 @@
 # Historique
 
+## 1.3.0 — Transferts multiples reprenables
+- Sélection de 10 supports par cours et file globale, progression individuelle, pause/reprise.
+- Persistance des fichiers en IndexedDB et sessions privées serveur, morceaux de 1 Mio.
+- Contrôle et publication distincts par fichier, quotas et expiration de 24h.
+- Migration additive upload_sessions ; conservation des collections existantes.
+
 ## 1.2.3 — Consultation des PDF et téléversement
 - Champ fichier personnalisé en français : nom, taille, remplacement, retrait et validation locale.
 - Suppression de l’icône décorative du détail de cours.
