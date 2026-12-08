@@ -4,8 +4,8 @@ import { ClientResponseError, type ListResult } from 'pocketbase'
 import type { Category, Resource } from './types'
 type Filters={promotion:string;course?:string;category?:Category|'';search?:string;page?:number;perPage?:number}
 const failure=(e:unknown)=>({error:{status:e instanceof ClientResponseError?e.status:0,message:'Impossible de charger les supports.'}})
-export const resourcesApi=api.injectEndpoints({endpoints:builder=>({
-  resources:builder.query<ListResult<Resource>,Filters>({async queryFn(args){
+export const resourcesApi=api.enhanceEndpoints({addTagTypes:['Resources']}).injectEndpoints({endpoints:builder=>({
+  resources:builder.query<ListResult<Resource>,Filters>({providesTags:['Resources'],async queryFn(args){
     try{
       const filters=[pb.filter('course.promotion = {:promotion} && status = "published"',{promotion:args.promotion})]
       if(args.course)filters.push(pb.filter('course = {:course}',{course:args.course}))

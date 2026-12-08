@@ -1,3 +1,4 @@
+import {TransferPanel} from '@/features/uploads/TransferPanel'
 import {RouteBoundary} from '@/components/shared/RouteBoundary'
 import {lazy,Suspense,useEffect} from 'react'
 import {WelcomePage} from '@/features/academics/WelcomePage'
@@ -22,7 +23,7 @@ const CoursesPage=lazy(()=>import('@/features/academics/CoursesPage').then(m=>({
 const CoursePage=lazy(()=>import('@/features/academics/CoursePage').then(m=>({default:m.CoursePage})))
 const AdminPage=lazy(()=>import('@/features/admin/AdminPage').then(m=>({default:m.AdminPage})))
 const SearchPage=lazy(()=>import('@/features/search/SearchPage').then(m=>({default:m.SearchPage})))
-export default function App(){return <RouteBoundary><PromotionProvider><AppContent/></PromotionProvider></RouteBoundary>}
+export default function App(){return <RouteBoundary><PromotionProvider><AppContent/><TransferPanel/></PromotionProvider></RouteBoundary>}
 function AppContent(){
  const path=useRoute(),theme=useTheme(),promotion=usePromotion()
  useEffect(()=>{const label=[...publicNav,...adminNav].find(x=>x.path===path)?.label;document.title=label&&path!=='/'?label+' | Espace pour apprenants':'Espace pour apprenants'},[path])

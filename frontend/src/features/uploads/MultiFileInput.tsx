@@ -1,0 +1,11 @@
+import {useRef,useState} from 'react'
+import {Upload,X,FileText} from '@/components/shared/icons'
+import {formatSize} from '@/features/resources/types'
+export function MultiFileInput({files,onChange}:{files:File[];onChange:(files:File[])=>void}){
+ const input=useRef<HTMLInputElement>(null),[error,setError]=useState('')
+ function add(list:FileList|null){if(!list)return;const picked=Array.from(list);const next=[...files,...picked.filter(f=>!files.some(x=>x.name===f.name&&x.size===f.size&&x.lastModified===f.lastModified))]
+ if(next.length>10){setError('10 documents maximum par envoi.');return}
+ if(picked.some(f=>!f.size||f.size>25*1024*1024||!(/\.(pdf|docx|xlsx|pptx|jpe?g|png|webp)$/i).test(f.name))){setError('Formats autorisés uniquement, 25 Mio maximum par fichier.');return}
+ setError('');onChange(next)}
+ return <div className="space-y-2"><p className="text-sm font-medium">Documents (obligatoire)</p><div className="relative rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 focus-within:ring-2 focus-within:ring-ring"><input ref={input} type="file" name="files" multiple accept=".pdf,.docx,.xlsx,.pptx,.jpg,.jpeg,.png,.webp" aria-label="Choisir des documents" className="absolute inset-0 h-full w-full cursor-pointer opacity-0" onChange={e=>{add(e.currentTarget.files);e.currentTarget.value=''}}/><div className="flex items-center gap-3"><Upload size={24}/><div><p className="text-sm font-semibold text-link">Choisir ou ajouter des documents</p><p className="text-xs text-muted-foreground">PDF, Word, Excel, PowerPoint, images · 10 fichiers maximum</p></div></div></div>{files.map((f,i)=><div key={i} className="flex items-center gap-3 rounded-lg border p-3"><FileText size={20}/><div className="min-w-0 flex-1"><p className="break-all text-sm font-medium">{f.name}</p><p className="text-xs text-muted-foreground">{formatSize(f.size)}</p></div><button type="button" aria-label={'Retirer '+f.name} className="min-h-11 min-w-11 text-destructive" onClick={()=>onChange(files.filter((_,j)=>j!==i))}><X size={18}/></button></div>)}{error&&<p role="alert" className="text-sm text-destructive">{error}</p>}<p className="text-xs text-muted-foreground">{files.length} document(s) · 25 Mio par fichier. Chaque document sera contrôlé et publié séparément.</p></div>
+}
