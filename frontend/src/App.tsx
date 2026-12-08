@@ -26,6 +26,8 @@ function AppContent(){
  const path=useRoute(),theme=useTheme(),promotion=usePromotion()
  useEffect(()=>{const label=[...publicNav,...adminNav].find(x=>x.path===path)?.label;document.title=label&&path!=='/'?label+' | Espace pour apprenants':'Espace pour apprenants'},[path])
  if(path==='/admin'||path.startsWith('/admin/'))return <RouteBoundary><Suspense fallback={<LoadingState/>}><AdminPage path={path} {...theme}/></Suspense></RouteBoundary>
- if(path==='/bienvenue'||path==='/promotions'||!promotion.selected)return <WelcomePage key={path} destination={path==='/bienvenue'||path==='/promotions'?'/':path}/>
+ const requested=new URLSearchParams(window.location.hash.split('?')[1]||'').get('return')||'/'
+ const safeReturn=/^\/(cours|supports|travaux-pratiques|communiques)\/[a-zA-Z0-9]+$/.test(requested)?requested:'/'
+ if(path==='/bienvenue'||path==='/promotions'||!promotion.selected)return <WelcomePage key={path+safeReturn} destination={path==='/bienvenue'?safeReturn:path==='/promotions'?'/':path}/>
  return <PublicLayout path={path}><RouteBoundary key={promotion.selected.id+path}><Suspense fallback={<LoadingState/>}>{path==='/'?<HomePage/>:path==='/cours'?<CoursesPage/>:/^\/cours\/[a-zA-Z0-9]+$/.test(path)?<CoursePage key={path} id={path.split('/')[2]}/>:path==='/supports'?<LibraryPage/>:/^\/supports\/[a-zA-Z0-9]+$/.test(path)?<ResourcePage key={path} id={path.split('/')[2]}/>:path==='/horaires'?<SchedulePage/>:path==='/travaux-pratiques'?<AssignmentsPage/>:/^\/travaux-pratiques\/[a-zA-Z0-9]+$/.test(path)?<AssignmentPage key={path} id={path.split('/')[2]}/>:path==='/communiques'?<AnnouncementsPage/>:/^\/communiques\/[a-zA-Z0-9]+$/.test(path)?<AnnouncementPage key={path} id={path.split('/')[2]}/>:path==='/contribuer'?<ContributionPage/>:path==='/recherche'?<SearchPage/>:<ModulePage path={path}/>}</Suspense></RouteBoundary></PublicLayout>
 }

@@ -1,3 +1,5 @@
+import {PromotionMismatch} from '@/features/academics/PromotionMismatch'
+import {usePromotion} from '@/features/academics/promotion-context'
 import {ShareActions} from '@/components/shared/ShareActions'
 import { ReportButton } from '@/features/contributions/ReportButton'
 import { useState } from 'react'
@@ -12,6 +14,8 @@ export function ResourcePage({id}:{id:string}){
  const q=useResourceQuery(id,{refetchOnMountOrArgChange:true})
  const [preview,setPreview]=useState(false)
  const r=q.currentData
+ const promotion=usePromotion().selected
+ if(r&&r.expand?.course?.promotion!==promotion?.id)return <PromotionMismatch/>
  if(q.isError)return <div className="space-y-4"><a href="#/supports" className="text-link underline">Retour aux supports</a><ErrorState message="Ce support est indisponible ou a été retiré." retry={()=>void q.refetch()}/></div>
  if(!r||q.isFetching&&!q.currentData)return <LoadingState/>
  const file=pb.files.getURL(r,r.document),download=pb.files.getURL(r,r.document,{download:true})

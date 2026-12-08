@@ -4,16 +4,17 @@ import { readFile } from 'node:fs/promises'
 const read = (path) => readFile(new URL('../'+path, import.meta.url), 'utf8')
 test('version et configuration shadcn', async () => {
   const pkg = JSON.parse(await read('package.json'))
-  assert.equal(pkg.version, '1.0.1')
+  assert.equal(pkg.version, '1.1.0')
   assert.ok(pkg.dependencies['@fontsource-variable/dm-sans'])
   const config = JSON.parse(await read('components.json'))
   assert.equal(config.tailwind.css, 'src/index.css')
 })
 test('navigation et thèmes prévus', async () => {
   const nav = await read('src/app/navigation.ts')
-  for(const path of ['/promotions','/cours','/supports','/horaires','/travaux-pratiques','/communiques','/contribuer','/admin']) assert.ok(nav.includes(path))
+  for(const path of ['/cours','/supports','/horaires','/travaux-pratiques','/communiques','/contribuer','/admin']) assert.ok(nav.includes(path))
   const css = await read('src/index.css')
-  assert.ok(css.includes(':root.dark'))
+  assert.ok(!css.includes(':root.dark'))
+  assert.ok(css.includes('color-scheme: light'))
   assert.ok(css.includes('DM Sans Variable'))
 })
 test('logo incorporé et absence de dépendance à une URL distante', async () => {

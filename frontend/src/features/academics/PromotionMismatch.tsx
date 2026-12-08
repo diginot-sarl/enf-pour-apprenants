@@ -1,0 +1,3 @@
+import {Card} from '@/components/ui/card'
+import {Button} from '@/components/ui/button'
+export function PromotionMismatch(){const target=window.location.hash.slice(1).split('?')[0];return <Card className="space-y-3 p-6"><h1 className="text-xl font-semibold">Ce contenu concerne une autre promotion</h1><p className="text-sm text-muted-foreground">Changez de promotion pour consulter cette fiche ou revenez à votre espace.</p><div className="flex flex-wrap gap-2"><Button asChild><a href={'#/bienvenue?return='+encodeURIComponent(target)}>Changer de promotion</a></Button><Button asChild variant="outline"><a href="#/">Retour à mon espace</a></Button></div></Card>}

@@ -1,5 +1,12 @@
 # Historique
 
+## 1.1.0 — Refonte de l’espace apprenants
+- Écran d’entrée obligatoire, choix explicite de la promotion mémorisé.
+- Navigation publique horizontale, barre mobile, thème clair exclusif.
+- Accueil orienté supports et contenus, recherche, liste/grille, horaires adaptés.
+- Contrôle des fiches selon la promotion ; changement possible pour les liens directs.
+- Contribution en trois étapes ; PWA conservée sans bouton d’installation.
+
 ## 1.0.0 — Première livraison fonctionnelle
 - Verrou npm versionné et npm ci obligatoire.
 - Vérification des dépendances de production, rapport d'audit complet.
