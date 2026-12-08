@@ -26,7 +26,7 @@ const registration = await fetch(url('/api/collections/users/records'), {
 assert.ok([400, 401, 403, 404].includes(registration.status), 'inscription publique interdite')
 const home = await fetch(url('/'))
 assert.equal(home.status, 200)
-assert.match(await home.text(), /ENF pour apprenants/)
+assert.match(await home.text(), /Espace pour apprenants/)
 console.log('Smoke tests OK : API, collections, droits publics et frontend')
 
 const promotionsRes = await fetch(url('/api/collections/promotions/records?perPage=100&expand=academic_year,cycle'))
