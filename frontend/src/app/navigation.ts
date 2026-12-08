@@ -1,4 +1,4 @@
-import { Search, House, GraduationCap, BookOpen, Library, CalendarDays, ClipboardList, Megaphone, Upload, Info, LayoutDashboard, Users, ShieldCheck, Settings, Flag } from '@/components/shared/icons'
+import { Search, House, GraduationCap, BookOpen, Library, CalendarDays, ClipboardList, Megaphone, Upload, Info, LayoutDashboard, Users, ShieldCheck, Settings, Flag, BarChart } from '@/components/shared/icons'
 export const publicNav = [
   { path: '/', label: 'Accueil', icon: House, description: 'Accueil de votre promotion' },
   { path: '/recherche', label: 'Rechercher', icon: Search, description: 'Recherche globale' },
@@ -12,6 +12,7 @@ export const publicNav = [
 ]
 export const adminNav = [
   { path: '/admin', label: 'Tableau de bord', icon: LayoutDashboard },
+  { path: '/admin/audience', label: 'Fréquentation', icon: BarChart },
   { path: '/admin/academics', label: 'Organisation académique', icon: GraduationCap },
   { path: '/admin/teachers', label: 'Enseignants', icon: Users },
   { path: '/admin/courses', label: 'Cours', icon: BookOpen },

@@ -11,6 +11,7 @@ services:
     environment:
       ENF_SCAN_FILES: "1"
       ENF_REQUIRE_SCAN: "1"
+      ENF_AUDIENCE_ENABLED: "${ENF_AUDIENCE_ENABLED:-1}"
       ENF_PUBLIC_SUBMISSIONS: "${ENF_PUBLIC_SUBMISSIONS:-0}"
     volumes:
       - enf_data:/pb/pb_data

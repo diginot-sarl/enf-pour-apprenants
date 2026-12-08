@@ -1,0 +1,3 @@
+import {useState} from 'react'
+import {optedOut,setOptOut} from './track'
+export function PrivacyNotice(){const [off,setOff]=useState(optedOut);return <div className="space-y-1 text-xs leading-relaxed text-muted-foreground"><p>Mesure de fréquentation interne : rubrique consultée et identifiant temporaire de session, conservés 90 jours. Aucun nom, contenu de recherche ni nom de document n’est transmis à cette mesure.</p><label className="inline-flex items-center gap-2"><input type="checkbox" checked={off} onChange={e=>{setOptOut(e.target.checked);setOff(e.target.checked)}}/> Désactiver la mesure d’audience sur cet appareil</label></div>}

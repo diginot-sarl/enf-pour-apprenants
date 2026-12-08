@@ -59,6 +59,8 @@ jobs:
           sleep 4
           node scripts/smoke-admin.mjs
           sleep 4
+          node scripts/smoke-audience.mjs
+          sleep 4
           node scripts/smoke-uploads.mjs
           sleep 4
           cd frontend && npm run test:browser && node tests/upload-browser.mjs
@@ -113,6 +115,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(node -p "require('./frontend/package.json').version")
-          if [ "$version" != "1.3.3" ]; then exit 0; fi
+          if [ "$version" != "1.3.4" ]; then exit 0; fi
           if gh release view "v$version" >/dev/null 2>&1; then exit 0; fi
           gh release create "v$version" --target "$GITHUB_SHA" --title "ENF pour apprenants V$version" --notes-file docs/RELEASE_NOTES.md

@@ -60,3 +60,5 @@ export const PanelLeft=icon('layout-sidebar')
 export const CircleCheck=icon('check-circle')
 export const Calendar=icon('calendar')
 export const ArrowLeft=icon('arrow-left')
+
+export const BarChart=icon('bar-chart-line')

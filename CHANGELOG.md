@@ -1,5 +1,11 @@
 # Historique
 
+## 1.3.4 — Fréquentation du site
+- Mesure interne SQLite, visites estimées et pages vues, rubriques et évolution quotidienne.
+- Tableau de bord administrateur et page détaillée avec périodes 1/7/30/90 jours.
+- Identifiant temporaire de session, choix de désactivation, DNT/GPC, rétention 90 jours.
+- Umami reste indépendant et non connecté ; aucune statistique historique importée.
+
 ## 1.3.3 — Référencement naturel
 - HTML initial descriptif et guide public indépendant de JavaScript.
 - Métadonnées, canonical, Open Graph, Twitter Cards, données structurées WebSite/WebPage, robots.txt et sitemap.

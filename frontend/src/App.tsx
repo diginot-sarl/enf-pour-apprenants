@@ -1,3 +1,4 @@
+import {trackPage} from '@/features/audience/track'
 import {TransferPanel} from '@/features/uploads/TransferPanel'
 import {RouteBoundary} from '@/components/shared/RouteBoundary'
 import {lazy,Suspense,useEffect} from 'react'
@@ -32,6 +33,9 @@ function AppContent(){
   document.title=path==='/'?'Espace pour apprenants ENF – Supports de cours, horaires et TP':(section||'Espace pour apprenants')+' | ENF – Espace pour apprenants'
   document.querySelector('meta[name="robots"]')?.setAttribute('content',admin?'noindex,nofollow':'index,follow,max-image-preview:large')
  },[path])
+ const adminPath=path==='/admin'||path.startsWith('/admin/')
+ const welcome=path==='/bienvenue'||path==='/promotions'||!promotion.selected
+ useEffect(()=>{trackPage(path,!adminPath&&promotion.isLoading,welcome)},[path,adminPath,promotion.isLoading,welcome])
  if(path==='/admin'||path.startsWith('/admin/'))return <RouteBoundary><Suspense fallback={<LoadingState/>}><AdminPage path={path} {...theme}/></Suspense></RouteBoundary>
  const requested=new URLSearchParams(window.location.hash.split('?')[1]||'').get('return')||'/'
  const safeReturn=/^\/(cours|supports|travaux-pratiques|communiques)\/[a-zA-Z0-9]+$/.test(requested)||/^\/supports\/[a-zA-Z0-9]+\/lire$/.test(requested)?requested:'/'
