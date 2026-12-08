@@ -1,5 +1,11 @@
 # Historique
 
+## 1.3.2 — Pièces jointes groupées
+- Jusqu’à cinq fichiers pour les TP, communiqués, horaires et corrections ; 25 Mio cumulés par contribution.
+- Une seule publication par TP, communiqué ou horaire ; corrections et fichiers privés réservés à la modération.
+- Contrôle individuel, affichage public et téléchargement individuel en modération ; préservation des horaires historiques.
+- Correctif de publication des TP sans texte avec fichiers.
+
 ## 1.3.1 — Contributions TP et communiqués simplifiées
 - TP : pièce jointe obligatoire pour les contributions publiques, suppression des champs consignes et modalités du formulaire public.
 - Communiqué : contenu facultatif si document joint ; refus des contributions vides.

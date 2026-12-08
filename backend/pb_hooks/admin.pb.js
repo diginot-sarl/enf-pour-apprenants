@@ -26,6 +26,8 @@ routerAdd("POST","/api/enf/admin/save/{collection}",e=>{
   }
   if(id&&name==="assignments"&&data.course!==undefined&&data.course!==r.getString("course"))throw new BadRequestError("Cours du TP immuable")
   for(const key of Object.keys(data))r.set(key,data[key])
+  if(r.getString("status")==="published"&&name==="assignments"&&!r.getString("instructions").trim()&&!r.getStringSlice("files").length)throw new BadRequestError("Le TP doit contenir des consignes ou une pièce jointe")
+  if(r.getString("status")==="published"&&name==="announcements"&&!r.getString("content").trim()&&!r.getStringSlice("files").length)throw new BadRequestError("Le communiqué doit contenir du texte ou une pièce jointe")
   if(["resources","assignments","announcements"].includes(name)&&r.getString("status")==="published"&&!r.getString("published_at"))r.set("published_at",new Date().toISOString())
   if(name==="courses"&&id){
    const assignments=tx.findRecordsByFilter("assignments","course = {:id}","",0,0,{id})
@@ -63,8 +65,7 @@ routerAdd("POST","/api/enf/admin/attachment/{collection}/{id}",e=>{
  e.app.runInTransaction(tx=>{
   const r=tx.findRecordById(name,id)
   if(r.getString("status")==="published")throw new BadRequestError("Passer le contenu en brouillon avant de modifier ses pièces jointes")
-  if(name==="schedules")r.set("original_file",files[0])
-  else{
+  {
    if(r.getStringSlice("files").length>=5)throw new BadRequestError("Cinq pièces jointes maximum")
    r.set("files+",files)
   }

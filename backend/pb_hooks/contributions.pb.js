@@ -10,10 +10,11 @@ routerAdd("POST","/api/enf/contribute",e=>{
  if($os.getenv("ENF_PUBLIC_SUBMISSIONS")==="0")throw new ForbiddenError("Les contributions publiques sont temporairement suspendues par l’administration.")
  if(mode==="disabled")throw new ForbiddenError("Les contributions sont désactivées pour cette catégorie.")
  const files=b.has_file==="yes" ? (e.findUploadedFiles("file")||[]) : []
- if(b.has_file==="yes"&&!files.length||files.length>1||data.kind==="resource"&&files.length!==1||data.kind==="correction"&&files.length)throw new BadRequestError("Nombre de fichiers invalide")
+ if(b.has_file==="yes"&&!files.length||files.length>5||data.kind==="resource"&&files.length!==1)throw new BadRequestError("Nombre de fichiers invalide")
  if(data.kind==="assignment"&&!files.length)throw new BadRequestError("Joignez le document du travail pratique.")
  if(data.kind==="announcement"&&!data.payload.content&&!files.length)throw new BadRequestError("Ajoutez un contenu ou une pièce jointe au communiqué.")
- const meta=files.length?s.fileMetadata(files[0]):{scan_status:"none"}
+ if(files.reduce((n,f)=>n+f.size,0)>26214400)throw new BadRequestError("25 Mio maximum au total")
+ const meta=s.groupMetadata(files)
  if(!s.str(raw.title,255)&&["resource","assignment","announcement"].includes(data.kind)&&meta.file_name){const filename=meta.file_name.replace(/\.[^.]+$/,"").replace(/[_]+/g," ").trim();if(filename)data.title=filename.slice(0,255)}
  if(data.kind==="resource"&&e.app.findRecordsByFilter("resources","course = {:c} && checksum = {:h}","",1,0,{c:data.course,h:meta.file_checksum}).length)throw new BadRequestError("Support déjà enregistré")
  let result
@@ -93,7 +94,7 @@ routerAdd("POST","/api/enf/admin/purge-quarantine/{id}",e=>{
   const r=tx.findRecordById("contributions",e.request.pathValue("id"))
   if(!["published","rejected","resolved"].includes(r.getString("status")))throw new BadRequestError("Traiter la proposition avant purge")
   if(!r.getStringSlice("files").length)throw new BadRequestError("Aucun fichier à purger")
-  r.set("files",[]);r.set("file_size",0);tx.save(r)
+  r.set("files",[]);r.set("file_size",0);r.set("attachment_metadata",[]);tx.save(r)
   s.log(tx,"contribution",r.id,"quarantine_purged",who,reason)
  })
  return e.json(200,{status:"purged"})

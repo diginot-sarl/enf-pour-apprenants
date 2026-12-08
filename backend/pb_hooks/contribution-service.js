@@ -59,9 +59,16 @@ function fileMetadata(f){
  }
  return {file_name:name,file_mime:m[ext],file_checksum:checksum,file_size:f.size,scan_status:scan}
 }
+function groupMetadata(files){
+ if(!files.length)return {scan_status:"none"}
+ const items=files.map(fileMetadata)
+ return {...items[0],file_size:items.reduce((n,x)=>n+x.file_size,0),scan_status:items.every(x=>x.scan_status==="clean")?"clean":"unscanned",attachment_metadata:items}
+}
 function publish(app,c,who,manual,reviewed){
  const kind=c.getString("kind"),p=JSON.parse(c.getString("payload")),promotion=c.getString("promotion"),course=c.getString("course")
  const attached=c.getStringSlice("files")
+ if(kind==="assignment"&&!attached.length&&!p.instructions)throw new BadRequestError("TP sans document ni consignes")
+ if(kind==="announcement"&&!attached.length&&!p.content)throw new BadRequestError("Communiqué vide")
  if(attached.length&&c.getString("scan_status")!=="clean"&&($os.getenv("ENF_REQUIRE_SCAN")==="1"||!manual||!reviewed))throw new BadRequestError("Contrôle du fichier obligatoire")
  let fs=null,files=[]
  try{
@@ -73,7 +80,7 @@ function publish(app,c,who,manual,reviewed){
   else if(kind==="assignment"){collection="assignments";result=record(app,collection,{...common,...p,course,...(files.length?{files}:{}),published_at})}
   else if(kind==="announcement"){collection="announcements";result=record(app,collection,{...common,...p,promotions:p.audience==="all"?[]:[promotion],...(files.length?{files}:{}),published_at,is_pinned:false})}
   else if(kind==="schedule"){
-   collection="schedules";result=record(app,collection,{...common,promotion,start_date:p.start_date,end_date:p.end_date,original_file:files[0]||""})
+   collection="schedules";result=record(app,collection,{...common,promotion,start_date:p.start_date,end_date:p.end_date,...(files.length?{files}:{})})
    for(const s of p.sessions){const cr=app.findRecordById("courses",s.course);record(app,"schedule_sessions",{...s,schedule:result.id,title:cr.getString("title"),teachers:cr.getStringSlice("teachers"),session_type:"course",status:"scheduled"})}
   }else throw new BadRequestError("Une correction doit être traitée manuellement")
   c.set("status","published");c.set("published_collection",collection);c.set("published_record_id",result.id);c.set("moderated_by",who);c.set("moderated_at",published_at);app.save(c)
@@ -100,4 +107,4 @@ function policy(app,kind){
  if(mode==="disabled")throw new ForbiddenError("Les contributions sont désactivées pour cette catégorie.")
  return mode
 }
-module.exports={kinds,str,choice,record,actor,log,validate,fileMetadata,publish,storeProposal,policy}
+module.exports={kinds,str,choice,record,actor,log,validate,fileMetadata,groupMetadata,publish,storeProposal,policy}

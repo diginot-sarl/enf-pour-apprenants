@@ -20,7 +20,6 @@ onRecordValidate((e)=>{
 },"schedule_sessions")
 onRecordValidate((e)=>{
  const r=e.record
- if(r.getString("status")==="published"&&!r.getString("instructions").trim()&&!r.getStringSlice("files").length)throw new BadRequestError("Le TP doit contenir des consignes ou une pièce jointe")
  const teacher=r.getString("teacher")
  if(teacher){
    const course=e.app.findRecordById("courses",r.getString("course"))
@@ -30,7 +29,6 @@ onRecordValidate((e)=>{
 },"assignments")
 onRecordValidate((e)=>{
  const r=e.record, ids=r.getStringSlice("promotions")
- if(r.getString("status")==="published"&&!r.getString("content").trim()&&!r.getStringSlice("files").length)throw new BadRequestError("Le communiqué doit contenir du texte ou une pièce jointe")
  if(r.getString("audience")==="promotions"&&!ids.length)throw new BadRequestError("Choisir au moins une promotion")
  if(r.getString("audience")==="all"&&ids.length)throw new BadRequestError("Un communiqué général ne cible pas de promotion particulière")
  e.next()

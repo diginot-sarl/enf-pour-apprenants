@@ -15,23 +15,23 @@ const post=(route,body,expected=200,auth=false)=>request(route,{method:'POST',bo
 const courses=(await request(path('courses'))).items
 const course=courses[0]
 const tag=randomUUID()
-const proposal=(kind,values={},file)=>{const form=new FormData();form.set('consent','yes');form.set('payload',JSON.stringify({kind,title:'Temporary CI '+tag,promotion:course.promotion,course:course.id,...values}));if(file){form.set('has_file','yes');form.set('file',new Blob([file],{type:'application/pdf'}),'fixture.pdf')}return form}
+const proposal=(kind,values={},file)=>{const form=new FormData();form.set('consent','yes');form.set('payload',JSON.stringify({kind,title:'Temporary CI '+tag,promotion:course.promotion,course:course.id,...values}));if(file){form.set('has_file','yes');for(const [i,bytes] of (Array.isArray(file)?file:[file]).entries())form.append('file',new Blob([bytes],{type:'application/pdf'}),i===0?'fixture.pdf':'annexe.pdf')}return form}
 const tpBytes=Buffer.from('%PDF-1.4\n%TP '+tag+'\n%%EOF')
-const auto=await post('/api/enf/contribute',proposal('assignment',{title:'',assignment_type:'individual',due_date:'2027-01-01T11:00:00Z'},tpBytes),201)
+const auto=await post('/api/enf/contribute',proposal('assignment',{title:'',assignment_type:'individual',due_date:'2027-01-01T11:00:00Z'},[tpBytes,Buffer.from('%PDF-1.4\n%Annexe TP\n%%EOF')]),201)
 assert.equal(auto.status,'pending','TP avec fichier non analysé reste privé')
 const tpApproved=await post('/api/enf/moderate/'+auto.id,{action:'approve',file_reviewed:true},200,true)
 const tp=await request(path('assignments',tpApproved.published_id))
 assert.equal(tp.is_verified,true)
 assert.equal(tp.title,'fixture')
-assert.equal(tp.instructions,'');assert.equal(tp.submission_method,'');assert.equal(tp.files.length,1)
-const manual=await post('/api/enf/contribute',proposal('announcement',{course:'',category:'academic',audience:'promotions',content:''},Buffer.from('%PDF-1.4\n%Annonce '+tag+'\n%%EOF')),201)
+assert.equal(tp.instructions,'');assert.equal(tp.submission_method,'');assert.equal(tp.files.length,2)
+const manual=await post('/api/enf/contribute',proposal('announcement',{course:'',category:'academic',audience:'promotions',content:''},[Buffer.from('%PDF-1.4\n%Annonce '+tag+'\n%%EOF'),Buffer.from('%PDF-1.4\n%Annexe annonce\n%%EOF')]),201)
 assert.equal(manual.status,'pending')
 await request(path('contributions',manual.id),{expected:404})
 assert.equal((await request(path('contributions'))).items.length,0,'file de modération invisible au public')
 await post('/api/enf/moderate/'+manual.id,{action:'approve'},403)
 const approved=await post('/api/enf/moderate/'+manual.id,{action:'approve',file_reviewed:true},200,true)
 assert.equal(approved.status,'published')
-const notice=await request(path('announcements',approved.published_id));assert.equal(notice.is_verified,true);assert.equal(notice.content,'');assert.equal(notice.files.length,1)
+const notice=await request(path('announcements',approved.published_id));assert.equal(notice.is_verified,true);assert.equal(notice.content,'');assert.equal(notice.files.length,2)
 await post('/api/enf/moderate/'+manual.id,{action:'approve'},400,true)
 const bytes=Buffer.concat([Buffer.from('%PDF-1.4\n%'+tag+'\n'),Buffer.from([255,128,0]),Buffer.from('\n%%EOF')])
 const upload=await post('/api/enf/contribute',proposal('resource',{title:'',category:'notes',description:'CI only'},bytes),201)
