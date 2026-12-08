@@ -59,14 +59,14 @@ routerAdd("POST","/api/enf/admin/attachment/{collection}/{id}",e=>{
  if(!e.hasSuperuserAuth()&&e.auth.getString("role")!=="admin")throw new ForbiddenError("Administration réservée")
  const name=s.choice(e.request.pathValue("collection"),["schedules","assignments","announcements"])
  const id=e.request.pathValue("id"),b=e.requestInfo().body,files=e.findUploadedFiles("file")
- if(files.length!==1)throw new BadRequestError("Un fichier obligatoire")
- const meta=s.fileMetadata(files[0])
+ if(files.length<1||files.length>5||files.reduce((n,f)=>n+f.size,0)>26214400)throw new BadRequestError("1 à 5 fichiers, 25 Mio au total")
+ const meta=s.groupMetadata(files)
  if(meta.scan_status!=="clean"&&b.file_reviewed!=="yes")throw new BadRequestError("Contrôle antivirus externe obligatoire")
  e.app.runInTransaction(tx=>{
   const r=tx.findRecordById(name,id)
   if(r.getString("status")==="published")throw new BadRequestError("Passer le contenu en brouillon avant de modifier ses pièces jointes")
   {
-   if(r.getStringSlice("files").length>=5)throw new BadRequestError("Cinq pièces jointes maximum")
+   if(r.getStringSlice("files").length+files.length>5)throw new BadRequestError("Cinq pièces jointes maximum")
    r.set("files+",files)
   }
   tx.save(r);s.log(tx,name,id,"attachment_added",who)
