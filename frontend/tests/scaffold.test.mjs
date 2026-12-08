@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 const read = (path) => readFile(new URL('../'+path, import.meta.url), 'utf8')
 test('version et configuration shadcn', async () => {
   const pkg = JSON.parse(await read('package.json'))
-  assert.equal(pkg.version, '1.3.0')
+  assert.equal(pkg.version, '1.3.1')
   assert.ok(pkg.dependencies['@fontsource-variable/dm-sans'])
   const config = JSON.parse(await read('components.json'))
   assert.equal(config.tailwind.css, 'src/index.css')
@@ -38,3 +38,5 @@ test('contribution sur une page et intitulé facultatif',async()=>{const s=await
 test('champ fichier et lecteur PDF dédié',async()=>{const form=await read('src/features/contributions/ContributionPage.tsx');assert.match(form,/FileInputField/);const input=await read('src/components/shared/FileInputField.tsx');assert.match(input,/name="file"/);assert.match(input,/setCustomValidity/);const course=await read('src/features/academics/CoursePage.tsx');assert.ok(!course.includes('BookOpen'));const detail=await read('src/features/resources/ResourcePage.tsx');assert.match(detail,/Lire le PDF/);assert.ok(!detail.includes('<iframe'));const reader=await read('src/features/resources/PdfReaderPage.tsx');assert.match(reader,/h-dvh/);assert.match(reader,/PromotionMismatch/);assert.match(reader,/download:true/);assert.match(reader,/<iframe/)})
 
 test('file de transferts persistante et indépendante de la navigation',async()=>{const q=await read('src/features/uploads/queue.ts');assert.match(q,/indexedDB\.open/);assert.match(q,/file\.slice\(offset,offset\+reply.chunk_size\)/);assert.match(q,/AbortController/);assert.match(await read('src/App.tsx'),/<AppContent\/><TransferPanel\/>/);assert.match(await read('src/features/uploads/MultiFileInput.tsx'),/multiple accept/)})
+
+test('TP centré sur le fichier et communiqué sans texte',async()=>{const s=await read('src/features/contributions/ContributionPage.tsx');assert.ok(!s.includes('name="instructions"'));assert.ok(!s.includes('name="submission_method"'));assert.match(s,/<FileInputField key="assignment" required\/>/);assert.ok(!/name="content"[^>]*\brequired\b/.test(s))})

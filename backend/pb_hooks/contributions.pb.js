@@ -11,8 +11,10 @@ routerAdd("POST","/api/enf/contribute",e=>{
  if(mode==="disabled")throw new ForbiddenError("Les contributions sont désactivées pour cette catégorie.")
  const files=b.has_file==="yes" ? (e.findUploadedFiles("file")||[]) : []
  if(b.has_file==="yes"&&!files.length||files.length>1||data.kind==="resource"&&files.length!==1||data.kind==="correction"&&files.length)throw new BadRequestError("Nombre de fichiers invalide")
+ if(data.kind==="assignment"&&!files.length)throw new BadRequestError("Joignez le document du travail pratique.")
+ if(data.kind==="announcement"&&!data.payload.content&&!files.length)throw new BadRequestError("Ajoutez un contenu ou une pièce jointe au communiqué.")
  const meta=files.length?s.fileMetadata(files[0]):{scan_status:"none"}
- if(!s.str(raw.title,255)&&data.kind==="resource"&&meta.file_name){const filename=meta.file_name.replace(/\.[^.]+$/,"").replace(/[_]+/g," ").trim();if(filename)data.title=filename.slice(0,255)}
+ if(!s.str(raw.title,255)&&["resource","assignment","announcement"].includes(data.kind)&&meta.file_name){const filename=meta.file_name.replace(/\.[^.]+$/,"").replace(/[_]+/g," ").trim();if(filename)data.title=filename.slice(0,255)}
  if(data.kind==="resource"&&e.app.findRecordsByFilter("resources","course = {:c} && checksum = {:h}","",1,0,{c:data.course,h:meta.file_checksum}).length)throw new BadRequestError("Support déjà enregistré")
  let result
  e.app.runInTransaction(tx=>{

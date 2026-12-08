@@ -1,5 +1,11 @@
 # Historique
 
+## 1.3.1 — Contributions TP et communiqués simplifiées
+- TP : pièce jointe obligatoire pour les contributions publiques, suppression des champs consignes et modalités du formulaire public.
+- Communiqué : contenu facultatif si document joint ; refus des contributions vides.
+- Migration non destructive, affichage des anciens textes uniquement lorsqu’ils existent.
+- Correction du sélecteur de cours du test navigateur de reprise des transferts.
+
 ## 1.3.0 — Transferts multiples reprenables
 - Sélection de 10 supports par cours et file globale, progression individuelle, pause/reprise.
 - Persistance des fichiers en IndexedDB et sessions privées serveur, morceaux de 1 Mio.

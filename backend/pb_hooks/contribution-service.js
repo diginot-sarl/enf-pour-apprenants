@@ -16,8 +16,8 @@ function validate(app,b){
  if(course){const c=app.findRecordById("courses",course);if(c.getString("promotion")!==promotion)throw new BadRequestError("Cours hors promotion");courseTitle=c.getString("title")}
  let p={}
  if(kind==="resource")p={category:choice(b.category,categories),description:str(b.description,4000)}
- if(kind==="assignment")p={instructions:str(b.instructions,15000,true),due_date:date(b.due_date),assignment_type:choice(b.assignment_type,["individual","group","unspecified"]),submission_method:str(b.submission_method,1000)}
- if(kind==="announcement"){const audience=choice(b.audience,["all","promotions"]);if(audience==="promotions"&&!promotion)throw new BadRequestError("Promotion obligatoire");p={content:str(b.content,15000,true),category:choice(b.category,notices),audience}}
+ if(kind==="assignment")p={instructions:str(b.instructions,15000),due_date:date(b.due_date),assignment_type:choice(b.assignment_type,["individual","group","unspecified"]),submission_method:str(b.submission_method,1000)}
+ if(kind==="announcement"){const audience=choice(b.audience,["all","promotions"]);if(audience==="promotions"&&!promotion)throw new BadRequestError("Promotion obligatoire");p={content:str(b.content,15000),category:choice(b.category,notices),audience}}
  if(kind==="schedule"){
    if(!promotion)throw new BadRequestError("Promotion obligatoire")
    const start=date(b.start_date),end=date(b.end_date)
