@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 const read = (path) => readFile(new URL('../'+path, import.meta.url), 'utf8')
 test('version et configuration shadcn', async () => {
   const pkg = JSON.parse(await read('package.json'))
-  assert.equal(pkg.version, '1.1.0')
+  assert.equal(pkg.version, '1.2.0')
   assert.ok(pkg.dependencies['@fontsource-variable/dm-sans'])
   const config = JSON.parse(await read('components.json'))
   assert.equal(config.tailwind.css, 'src/index.css')
@@ -18,13 +18,15 @@ test('navigation et thèmes prévus', async () => {
   assert.ok(css.includes('DM Sans Variable'))
 })
 test('logo incorporé et absence de dépendance à une URL distante', async () => {
-  const bytes = await readFile(new URL('../src/assets/branding/logo-enf-minfin.webp', import.meta.url))
+  const bytes = await readFile(new URL('../src/assets/branding/logo-enf-ok.webp', import.meta.url))
   assert.equal(bytes.toString('ascii',0,4),'RIFF')
   assert.equal(bytes.toString('ascii',8,12),'WEBP')
   assert.equal(bytes.length,bytes.readUInt32LE(4)+8)
   const brand=await read('src/components/shared/brand.tsx')
-  assert.ok(brand.includes('logo-enf-minfin.webp'))
+  assert.ok(brand.includes('logo-enf-ok.webp'))
   assert.ok(!brand.includes('http://')&&!brand.includes('https://'))
 })
 
 test('lock npm synchronisé avec la version applicative', async()=>{const pkg=JSON.parse(await read('package.json'));const lock=JSON.parse(await read('package-lock.json'));assert.equal(lock.version,pkg.version);assert.equal(lock.packages[''].version,pkg.version);assert.deepEqual(lock.packages[''].dependencies,pkg.dependencies);assert.deepEqual(lock.packages[''].devDependencies,pkg.devDependencies)})
+
+test('Bootstrap Icons et ressources du concepteur',async()=>{const pkg=JSON.parse(await read('package.json'));assert.equal(pkg.dependencies['bootstrap-icons'],'1.13.1');assert.ok(!pkg.dependencies['lucide-react']);assert.match(await read('public/favicon.svg'),/rx="48"/);const portrait=await readFile(new URL('../src/assets/branding/aaron-dizele.webp',import.meta.url));assert.equal(portrait.length,portrait.readUInt32LE(4)+8);assert.match(await read('src/pages/ModulePage.tsx'),/Aaron DIZELE KAFUTSHI/)})

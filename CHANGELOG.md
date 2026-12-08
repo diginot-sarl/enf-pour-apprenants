@@ -1,5 +1,11 @@
 # Historique
 
+## 1.2.0 — Identité et finition visuelle
+- Logo ENF fourni et favicon arrondi, portrait du concepteur, présentation et signature.
+- Promotion et changement intégrés à l’en-tête, cartes colorées, calendrier repensé, icônes Bootstrap Icons 1.13.1.
+- Correction de la largeur des icônes de cours et de la sélection de promotion lors des tests navigateur.
+- Aucune migration PocketBase.
+
 ## 1.1.0 — Refonte de l’espace apprenants
 - Écran d’entrée obligatoire, choix explicite de la promotion mémorisé.
 - Navigation publique horizontale, barre mobile, thème clair exclusif.
