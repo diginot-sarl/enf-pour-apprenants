@@ -1,11 +1,3 @@
-# ENF pour apprenants V1.0.1
+# Espace pour apprenants — V1.1.0
 
-Première livraison fonctionnelle : portail public, catalogue par promotion, bibliothèque, horaires, TP, communiqués, contributions et modération, administration, recherche et PWA. Socle React/TypeScript + PocketBase/SQLite, un conteneur applicatif.
-
-Installation locale : docker compose up --build -d. Portail http://localhost:8090 ; administration /#/admin.
-
-Déploiement : docker-compose.production.yml et docs/DEPLOYMENT.md. Les contributions publiques sont fermées par défaut ; une analyse antivirus valide est obligatoire pour les fichiers en production. La recette CI ne remplace pas la validation opérationnelle du VPS (HTTPS, signatures antivirus, accès console, quotas, sauvegarde et restauration) ni les tests sur appareils physiques. Aucun document pédagogique réel n'est livré hormis les métadonnées du catalogue et des horaires ; le logo extrait du PDF est conservé, les icônes PWA typographiques sont provisoires. Les contenus autorisés sont à importer depuis le backoffice.
-
-Voir docs/USER_GUIDE.md, docs/ADMIN.md et docs/RELEASE_CHECKLIST.md.
-
-Correctif 1.0.1 : actualisation de Vite et tar, sans changement fonctionnel.
+Refonte du portail public : logo complet ENF / ministère des Finances, mode clair exclusivement, sélection obligatoire de promotion avant accès, persistance locale, navigation horizontale et barre inférieure mobile. Les listes et fiches sont limitées à la promotion choisie, sauf communiqués généraux. Les liens vers une autre promotion proposent de changer de promotion. Supports prioritaires, liste/grille, horaires jour/semaine, contribution en trois étapes, PWA en arrière-plan sans bouton d’installation. Backoffice séparé et backend PocketBase inchangé. Aucune migration de données. Les droits publics du backend restent inchangés : le filtrage par promotion est une règle d’affichage, pas une isolation de données confidentielles.

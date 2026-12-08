@@ -18,11 +18,12 @@ test('navigation et thèmes prévus', async () => {
   assert.ok(css.includes('DM Sans Variable'))
 })
 test('logo incorporé et absence de dépendance à une URL distante', async () => {
-  const bytes = await readFile(new URL('../src/assets/branding/logo-enf.jpg', import.meta.url))
-  assert.equal(bytes.readUInt16BE(0), 0xffd8)
-  assert.equal(bytes.readUInt16BE(bytes.length-2), 0xffd9)
+  const bytes = await readFile(new URL('../src/assets/branding/logo-enf-minfin.webp', import.meta.url))
+  assert.equal(bytes.toString('ascii',0,4),'RIFF')
+  assert.equal(bytes.toString('ascii',8,12),'WEBP')
+  assert.equal(bytes.length,bytes.readUInt32LE(4)+8)
   const brand=await read('src/components/shared/brand.tsx')
-  assert.ok(brand.includes('logo-enf.jpg'))
+  assert.ok(brand.includes('logo-enf-minfin.webp'))
   assert.ok(!brand.includes('http://')&&!brand.includes('https://'))
 })
 
