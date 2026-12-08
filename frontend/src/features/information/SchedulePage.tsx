@@ -11,7 +11,7 @@ import {useSchedulesQuery,useSessionsQuery} from './api'
 import {dayKey,dayLabel,hourLabel,shiftDay,monday,dateLabel} from './dates'
 export function ScheduleContent({promotion,course,compact=false}:{promotion:string;course?:string;compact?:boolean}){
  const [anchor,setAnchor]=useState(()=>dayKey(new Date()))
- const [mode,setMode]=useState<'day'|'week'>(compact||window.matchMedia('(max-width: 767px)').matches?'day':'week')
+ const [mode,setMode]=useState<'day'|'week'>('day')
  const start=mode==='day'?anchor:monday(anchor),end=mode==='day'?start:shiftDay(start,6)
  const args={promotion,start,end}
  const q=useSessionsQuery({...args,course}),s=useSchedulesQuery(args)
