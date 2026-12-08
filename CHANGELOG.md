@@ -1,5 +1,9 @@
 # Historique
 
+## 1.3.5 — Footer épuré
+- Notice de fréquentation et préférence de confidentialité déplacées dans une page dédiée, accessible sans choix de promotion.
+- Collecte et tableau de bord inchangés ; la page Confidentialité elle-même n’est pas mesurée.
+
 ## 1.3.4 — Fréquentation du site
 - Mesure interne SQLite, visites estimées et pages vues, rubriques et évolution quotidienne.
 - Tableau de bord administrateur et page détaillée avec périodes 1/7/30/90 jours.

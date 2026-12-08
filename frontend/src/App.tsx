@@ -1,3 +1,4 @@
+import {PrivacyPage} from '@/features/audience/PrivacyPage'
 import {trackPage} from '@/features/audience/track'
 import {TransferPanel} from '@/features/uploads/TransferPanel'
 import {RouteBoundary} from '@/components/shared/RouteBoundary'
@@ -28,7 +29,7 @@ export default function App(){return <RouteBoundary><PromotionProvider><AppConte
 function AppContent(){
  const path=useRoute(),theme=useTheme(),promotion=usePromotion()
  useEffect(()=>{
-  const section=[...publicNav,...adminNav].find(x=>x.path===path||x.path!=='/'&&path.startsWith(x.path+'/'))?.label
+  const section=path==='/confidentialite'?'Confidentialité':[...publicNav,...adminNav].find(x=>x.path===path||x.path!=='/'&&path.startsWith(x.path+'/'))?.label
   const admin=path==='/admin'||path.startsWith('/admin/')
   document.title=path==='/'?'Espace pour apprenants ENF – Supports de cours, horaires et TP':(section||'Espace pour apprenants')+' | ENF – Espace pour apprenants'
   document.querySelector('meta[name="robots"]')?.setAttribute('content',admin?'noindex,nofollow':'index,follow,max-image-preview:large')
@@ -37,6 +38,7 @@ function AppContent(){
  const welcome=path==='/bienvenue'||path==='/promotions'||!promotion.selected
  useEffect(()=>{trackPage(path,!adminPath&&promotion.isLoading,welcome)},[path,adminPath,promotion.isLoading,welcome])
  if(path==='/admin'||path.startsWith('/admin/'))return <RouteBoundary><Suspense fallback={<LoadingState/>}><AdminPage path={path} {...theme}/></Suspense></RouteBoundary>
+ if(path==='/confidentialite')return <PrivacyPage/>
  const requested=new URLSearchParams(window.location.hash.split('?')[1]||'').get('return')||'/'
  const safeReturn=/^\/(cours|supports|travaux-pratiques|communiques)\/[a-zA-Z0-9]+$/.test(requested)||/^\/supports\/[a-zA-Z0-9]+\/lire$/.test(requested)?requested:'/'
  if(path==='/bienvenue'||path==='/promotions'||!promotion.selected)return <WelcomePage key={path+safeReturn} destination={path==='/bienvenue'?safeReturn:path==='/promotions'?'/':path}/>

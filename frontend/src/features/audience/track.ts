@@ -12,6 +12,7 @@ function section(path:string){
  return ''
 }
 export function trackPage(path:string,waiting:boolean,welcome:boolean){
+ if(path==='/confidentialite'){last='';return}
  if(waiting)return
  const page=section(welcome&&!path.startsWith('/admin')?'/bienvenue':path)
  const key=page==='bienvenue'?'bienvenue':path

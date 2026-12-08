@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 const read = (path) => readFile(new URL('../'+path, import.meta.url), 'utf8')
 test('version et configuration shadcn', async () => {
   const pkg = JSON.parse(await read('package.json'))
-  assert.equal(pkg.version, '1.3.4')
+  assert.equal(pkg.version, '1.3.5')
   assert.ok(pkg.dependencies['@fontsource-variable/dm-sans'])
   const config = JSON.parse(await read('components.json'))
   assert.equal(config.tailwind.css, 'src/index.css')
@@ -42,3 +42,5 @@ test('file de transferts persistante et indépendante de la navigation',async()=
 test('TP centré sur le fichier et communiqué sans texte',async()=>{const s=await read('src/features/contributions/ContributionPage.tsx');assert.ok(!s.includes('name="instructions"'));assert.ok(!s.includes('name="submission_method"'));assert.match(s,/grouped required\/>/);assert.ok(!/name="content"[^>]*\brequired\b/.test(s))})
 
 test('fréquentation sans identifiant de contenu',async()=>{const s=await read('src/features/audience/track.ts');assert.match(s,/sessionStorage/);assert.match(s,/globalPrivacyControl/);assert.match(s,/body:\{session:id,section:page\}/);assert.match(await read('src/features/admin/AdminPage.tsx'),/AudiencePage compact/)})
+
+test('confidentialité accessible sans encombrer les pages publiques',async()=>{for(const path of ['src/layouts/PublicLayout.tsx','src/features/academics/WelcomePage.tsx']){const s=await read(path);assert.ok(!s.includes('PrivacyNotice'));assert.match(s,/href="#\/confidentialite"/)}const app=await read('src/App.tsx');assert.ok(app.indexOf("if(path==='/confidentialite')return <PrivacyPage/>")<app.indexOf("if(path==='/bienvenue'||path==='/promotions'||!promotion.selected)return"));assert.match(await read('src/features/audience/PrivacyPage.tsx'),/<PrivacyNotice\/>/);assert.match(await read('src/features/audience/track.ts'),/if\(path==='\/confidentialite'\)/)})
