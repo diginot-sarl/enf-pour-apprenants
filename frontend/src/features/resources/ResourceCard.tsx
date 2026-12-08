@@ -1,4 +1,4 @@
-import { Download, FileText, ChevronRight, CheckCircle2 } from 'lucide-react'
+import { Download, FileText, ChevronRight, CheckCircle2 } from '@/components/shared/icons'
 import { Card } from '@/components/ui/card'
 import { pb } from '@/lib/pocketbase'
 import { categories,formatSize,formatPublication,type Resource } from './types'

@@ -1,6 +1,6 @@
 import { useState,useEffect } from 'react'
 import { skipToken } from '@reduxjs/toolkit/query'
-import { Search,LayoutGrid,List } from 'lucide-react'
+import { Search,LayoutGrid,List } from '@/components/shared/icons'
 import { usePromotion } from '@/features/academics/promotion-context'
 import { useCoursesQuery } from '@/features/academics/api'
 import { Card } from '@/components/ui/card'

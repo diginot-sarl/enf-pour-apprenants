@@ -1,5 +1,5 @@
 import {useState,type FormEvent} from 'react'
-import {Flag} from 'lucide-react'
+import {Flag} from '@/components/shared/icons'
 import {Button} from '@/components/ui/button'
 import {Card} from '@/components/ui/card'
 import {useReportMutation} from './api'

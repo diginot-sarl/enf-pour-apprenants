@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Library, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Library, ChevronLeft, ChevronRight } from '@/components/shared/icons'
 import { useResourcesQuery } from './api'
 import { ResourceCard } from './ResourceCard'
 import { EmptyState,ErrorState,LoadingState } from '@/components/shared/states'

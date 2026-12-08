@@ -1,8 +1,8 @@
-import type { LucideIcon } from 'lucide-react'
-import { AlertCircle, Inbox, RefreshCw } from 'lucide-react'
+import type { BootstrapIcon } from '@/components/shared/icons'
+import { AlertCircle, Inbox, RefreshCw } from '@/components/shared/icons'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-export function EmptyState({ title, description, icon: Icon = Inbox }: {title: string; description: string; icon?: LucideIcon}) {
+export function EmptyState({ title, description, icon: Icon = Inbox }: {title: string; description: string; icon?: BootstrapIcon}) {
   return <Card className="flex min-h-48 flex-col items-center justify-center gap-3 p-8 text-center"><span className="rounded-lg bg-muted p-3 text-muted-foreground"><Icon size={24} aria-hidden="true"/></span><h2 className="font-semibold">{title}</h2><p className="max-w-md text-sm text-muted-foreground">{description}</p></Card>
 }
 export function ErrorState({message, retry}: {message: string; retry: () => void}) {

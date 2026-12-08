@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { GraduationCap, ArrowRight } from 'lucide-react'
+import { GraduationCap, ArrowRight } from '@/components/shared/icons'
 import { usePromotion } from './promotion-context'
 import { useAcademicYearsQuery,useCyclesQuery } from './api'
 import { promotionLabel } from './types'

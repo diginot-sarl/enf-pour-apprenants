@@ -1,4 +1,4 @@
-import { Sun, Moon, Monitor } from 'lucide-react'
+import { Sun, Moon, Monitor } from '@/components/shared/icons'
 import type { Theme } from '@/hooks/use-theme'
 export function ThemeSelect({ theme, setTheme }: {theme: Theme; setTheme: (value: Theme) => void}) {
   const options = [{ value: 'light', label: 'Clair', icon: Sun }, { value: 'dark', label: 'Sombre', icon: Moon }, { value: 'system', label: 'Système', icon: Monitor }] as const

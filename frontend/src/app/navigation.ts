@@ -1,4 +1,4 @@
-import { Search, House, GraduationCap, BookOpen, Library, CalendarDays, ClipboardList, Megaphone, Upload, Info, LayoutDashboard, Users, ShieldCheck, Settings, Flag } from 'lucide-react'
+import { Search, House, GraduationCap, BookOpen, Library, CalendarDays, ClipboardList, Megaphone, Upload, Info, LayoutDashboard, Users, ShieldCheck, Settings, Flag } from '@/components/shared/icons'
 export const publicNav = [
   { path: '/', label: 'Accueil', icon: House, description: 'Accueil de votre promotion' },
   { path: '/recherche', label: 'Rechercher', icon: Search, description: 'Recherche globale' },

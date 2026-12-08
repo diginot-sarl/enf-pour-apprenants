@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import {Share2,Copy} from 'lucide-react'
+import {Share2,Copy} from '@/components/shared/icons'
 import {Button} from '@/components/ui/button'
 export function ShareActions({title,path}:{title:string;path:string}){
  const [message,setMessage]=useState('')

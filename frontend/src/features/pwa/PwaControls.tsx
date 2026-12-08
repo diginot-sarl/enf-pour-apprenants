@@ -1,5 +1,5 @@
 import {useEffect,useState,useRef} from 'react'
-import {RefreshCw,WifiOff} from 'lucide-react'
+import {RefreshCw,WifiOff} from '@/components/shared/icons'
 import {Button} from '@/components/ui/button'
 export function PwaControls(){
  const [online,setOnline]=useState(navigator.onLine),[stale,setStale]=useState<number|null>(null),[waiting,setWaiting]=useState<ServiceWorker|null>(null)

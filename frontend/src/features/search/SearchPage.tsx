@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'
 import {skipToken} from '@reduxjs/toolkit/query'
-import {Search,BookOpen,FileText,ClipboardList,Megaphone} from 'lucide-react'
+import {Search,BookOpen,FileText,ClipboardList,Megaphone} from '@/components/shared/icons'
 import {usePromotion} from '@/features/academics/promotion-context'
 import {useCoursesQuery} from '@/features/academics/api'
 import {useResourcesQuery} from '@/features/resources/api'

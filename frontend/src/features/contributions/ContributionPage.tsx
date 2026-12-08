@@ -1,6 +1,6 @@
 import {useState,type FormEvent} from 'react'
 import {skipToken} from '@reduxjs/toolkit/query'
-import {Upload,Plus,Trash2,CheckCircle2} from 'lucide-react'
+import {Upload,Plus,Trash2,CheckCircle2} from '@/components/shared/icons'
 import {usePromotion} from '@/features/academics/promotion-context'
 import {useCoursesQuery} from '@/features/academics/api'
 import {categories} from '@/features/resources/types'
