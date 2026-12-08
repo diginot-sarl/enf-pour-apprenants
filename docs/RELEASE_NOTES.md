@@ -1,3 +1,3 @@
-# Espace pour apprenants — V1.2.0
+# Espace pour apprenants — V1.2.1
 
-Identité ENF mise à jour : logo fourni, favicon arrondi, promotion active dans l’en-tête, bouton de changement de promotion, cartes d’accès rapide colorées et calendrier académique amélioré. Bootstrap Icons remplace Lucide. La page À propos présente l’origine du projet, le parcours du concepteur et les coordonnées qu’il a fournies. Le pied de page porte son crédit. L’application reste en mode clair, avec la PWA en arrière-plan. Aucun changement du backend ni migration de données. Recette CI requise avant déploiement.
+Correctif de démarrage de la V1.2.0 : la page de sélection ne relance plus une requête RTK Query non initialisée (erreur 38). L’actualisation utilise un dispatch initiate sûr et le rendu dispose d’une protection globale. Un test navigateur couvre le démarrage à froid avec indisponibilité temporaire de l’API puis nouvelle tentative. Aucun changement de base de données. Si une ancienne version PWA reste en cache, fermer toutes les fenêtres du site et rouvrir, ou désinscrire son service worker dans DevTools puis actualiser. Ne pas effacer le stockage local ni les volumes PocketBase.

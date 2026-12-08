@@ -21,7 +21,7 @@ const CoursesPage=lazy(()=>import('@/features/academics/CoursesPage').then(m=>({
 const CoursePage=lazy(()=>import('@/features/academics/CoursePage').then(m=>({default:m.CoursePage})))
 const AdminPage=lazy(()=>import('@/features/admin/AdminPage').then(m=>({default:m.AdminPage})))
 const SearchPage=lazy(()=>import('@/features/search/SearchPage').then(m=>({default:m.SearchPage})))
-export default function App(){return <PromotionProvider><AppContent/></PromotionProvider>}
+export default function App(){return <RouteBoundary><PromotionProvider><AppContent/></PromotionProvider></RouteBoundary>}
 function AppContent(){
  const path=useRoute(),theme=useTheme(),promotion=usePromotion()
  useEffect(()=>{const label=[...publicNav,...adminNav].find(x=>x.path===path)?.label;document.title=label&&path!=='/'?label+' | Espace pour apprenants':'Espace pour apprenants'},[path])

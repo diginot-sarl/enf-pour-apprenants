@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react'
+import {useState} from 'react'
 import {ArrowRight} from '@/components/shared/icons'
 import {Brand} from '@/components/shared/brand'
 import {Button} from '@/components/ui/button'
@@ -9,7 +9,6 @@ import {PwaControls} from '@/features/pwa/PwaControls'
 const cls='block min-h-11 w-full rounded-md border border-input bg-white px-3 text-sm'
 export function WelcomePage({destination='/'}:{destination?:string}){
  const p=usePromotion(),[year,setYear]=useState<string|null>(null),[cycle,setCycle]=useState<string|null>(null),[promotion,setPromotion]=useState<string|null>(null)
- useEffect(()=>{p.retry()},[])
  const years=[...new Map(p.promotions.map(x=>[x.academic_year,x.expand?.academic_year?.name||x.academic_year])).entries()].sort((a,b)=>b[1].localeCompare(a[1]))
  const y=year??(p.selected?.academic_year|| (years.length===1?years[0][0]:''))
  const cycles=[...new Map(p.promotions.filter(x=>x.academic_year===y).map(x=>[x.cycle,x.expand?.cycle?.name||x.cycle])).entries()]

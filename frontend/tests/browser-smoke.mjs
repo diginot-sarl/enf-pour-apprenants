@@ -9,6 +9,27 @@ const pageErrors=[]
 page.on('pageerror',err=>pageErrors.push(err.message))
 const heading=async name=>page.getByRole('heading',{name,exact:true}).waitFor({timeout:20000})
 try{
+ // Cold boot on a slow or unavailable API, with no service worker or local storage.
+ const fresh=await browser.newContext({serviceWorkers:'block'})
+ try{
+  const initialPage=await fresh.newPage(),errors=[]
+  initialPage.on('pageerror',error=>errors.push(error.message))
+  let unavailable=true
+  await initialPage.route('**/api/collections/promotions/records*',async route=>{
+   await new Promise(resolve=>setTimeout(resolve,350))
+   if(unavailable)await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({message:'Temporary test outage'})})
+   else await route.continue()
+  })
+  await initialPage.goto(base+'/#/')
+  await initialPage.getByRole('heading',{name:'Choisissez votre promotion'}).waitFor()
+  await initialPage.getByText('Impossible de charger les promotions.',{exact:true}).waitFor()
+  assert.deepEqual(errors,[])
+  unavailable=false
+  await initialPage.getByRole('button',{name:'Réessayer'}).click()
+  await initialPage.getByRole('button',{name:'Accéder à ma promotion'}).click()
+  await initialPage.getByRole('heading',{name:'Bienvenue dans votre promotion'}).waitFor()
+  assert.deepEqual(errors,[])
+ }finally{await fresh.close()}
  await page.goto(base+'/#/')
  await heading('Choisissez votre promotion')
  assert.equal(await page.evaluate(()=>localStorage.getItem('enf.promotion.confirmed')),null)

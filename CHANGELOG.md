@@ -1,5 +1,11 @@
 # Historique
 
+## 1.2.1 — Correctif de démarrage
+- Suppression du refetch prématuré au montage de WelcomePage (Redux Toolkit #38).
+- Actualisation des promotions via dispatch initiate, y compris lors du retour explicite à la sélection.
+- Protection globale du rendu et test navigateur démarrage à froid, API indisponible puis nouvelle tentative.
+- Métadonnée mobile-web-app-capable ajoutée. Aucun changement PocketBase.
+
 ## 1.2.0 — Identité et finition visuelle
 - Logo ENF fourni et favicon arrondi, portrait du concepteur, présentation et signature.
 - Promotion et changement intégrés à l’en-tête, cartes colorées, calendrier repensé, icônes Bootstrap Icons 1.13.1.
