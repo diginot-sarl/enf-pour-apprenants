@@ -90,8 +90,8 @@ function storeProposal(tx,data,meta,files,mode){
    if(existing.length>=5000||existing.reduce((n,r)=>n+(r.getStringSlice("files").length?r.getInt("file_size"):0),0)+meta.file_size>512*1024*1024)throw new BadRequestError("Quota des fichiers de contribution atteint")
    if(data.kind==="resource"&&tx.findRecordsByFilter("contributions",'status = "pending" && course = {:course} && file_checksum = {:checksum}',"",1,0,{course:data.course,checksum:meta.file_checksum}).length)throw new BadRequestError("Ce support est déjà en attente")
   }
-  const c=s.record(tx,"contributions",{...data,...meta,...(files.length?{files}:{}),status:"pending",validation_mode:mode==="auto"?"auto":"manual"})
-  s.log(tx,"contribution",c.id,"submitted","public")
+  const c=record(tx,"contributions",{...data,...meta,...(files.length?{files}:{}),status:"pending",validation_mode:mode==="auto"?"auto":"manual"})
+  log(tx,"contribution",c.id,"submitted","public")
   return {id:c.id,status:"pending"}
 }
 function policy(app,kind){
