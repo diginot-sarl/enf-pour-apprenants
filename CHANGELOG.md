@@ -1,5 +1,10 @@
 # Historique
 
+## 1.3.6 — Header mobile compact
+- Logo, titre, promotion et actions alignés sur une rangée, texte adaptable sans chevauchement.
+- Boutons de 44 px minimum, navigation et header desktop conservés.
+- Test navigateur de géométrie sur 320, 360, 390, 768 et 1366 px.
+
 ## 1.3.5 — Footer épuré
 - Notice de fréquentation et préférence de confidentialité déplacées dans une page dédiée, accessible sans choix de promotion.
 - Collecte et tableau de bord inchangés ; la page Confidentialité elle-même n’est pas mesurée.

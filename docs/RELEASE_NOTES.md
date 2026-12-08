@@ -1,3 +1,3 @@
-# Espace pour apprenants — V1.3.5
+# Espace pour apprenants — V1.3.6
 
-Le pied de page et l’écran de bienvenue sont allégés : la notice de fréquentation et le réglage de confidentialité sont accessibles depuis le lien Confidentialité (/#/confidentialite), sans sélection de promotion. Les préférences existantes restent respectées. La collecte des visites et le tableau de bord ne changent pas. Aucune migration de base de données.
+Correction du header public sur smartphone : une rangée flexible avec logo réduit, titre et promotion qui peuvent revenir à la ligne dans leur propre bloc, actions de recherche et changement de promotion toujours à droite. Cibles tactiles de 44 px, libellé complet de changement de promotion sur ordinateur. Navigation inférieure inchangée. Aucun changement de backend, de collecte ou de base de données. Tests navigateur de géométrie ajoutés.

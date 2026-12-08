@@ -38,6 +38,21 @@ try{
  await heading('Bienvenue dans votre promotion')
  assert.equal(await page.locator('header').getByRole('link',{name:'Changer de promotion'}).count(),1)
  await page.locator('header').getByText(/Tronc commun — Cycle A/).waitFor()
+ // Compact header: buttons must stay beside the brand, not on a second row.
+ for(const width of [320,360,390,768,1366]){
+  await page.setViewportSize({width,height:844})
+  const geometry=await page.getByTestId('public-header-row').evaluate(row=>{
+   const rect=el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,height:r.height,width:r.width}}
+   return {row:rect(row),brand:rect(row.querySelector('a[aria-label="Espace pour apprenants — accueil"]')),change:rect(row.querySelector('a[aria-label="Changer de promotion"]')),search:rect(row.querySelector('a[aria-label="Rechercher"]')),viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}
+  })
+  assert.ok(geometry.brand.right<=geometry.change.left+1,'brand overlaps actions at '+width)
+  assert.ok(Math.abs(geometry.change.top-geometry.search.top)<=1,'misaligned actions at '+width)
+  assert.ok(Math.abs((geometry.brand.top+geometry.brand.bottom)/2-(geometry.change.top+geometry.change.bottom)/2)<=2,'actions wrapped at '+width)
+  assert.ok(geometry.change.width>=44&&geometry.change.height>=44&&geometry.search.width>=44&&geometry.search.height>=44,'touch targets at '+width)
+  assert.ok(geometry.search.right<=geometry.row.right&&geometry.scroll<=geometry.viewport,'horizontal overflow at '+width)
+  if(width<=390)assert.ok(geometry.row.height<=110,'header too tall at '+width)
+ }
+ await page.setViewportSize({width:390,height:844})
  await page.goto(base+'/#/a-propos')
  await heading('À propos')
  await heading('Aaron DIZELE KAFUTSHI')
