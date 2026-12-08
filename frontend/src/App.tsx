@@ -1,6 +1,7 @@
 import {RouteBoundary} from '@/components/shared/RouteBoundary'
 import {lazy,Suspense,useEffect} from 'react'
-import {PromotionProvider} from '@/features/academics/promotion-context'
+import {WelcomePage} from '@/features/academics/WelcomePage'
+import {PromotionProvider,usePromotion} from '@/features/academics/promotion-context'
 import {PublicLayout} from '@/layouts/PublicLayout'
 import {HomePage} from '@/pages/HomePage'
 import {ModulePage} from '@/pages/ModulePage'
@@ -16,15 +17,15 @@ const AnnouncementsPage=lazy(()=>import('@/features/information/AnnouncementsPag
 const AnnouncementPage=lazy(()=>import('@/features/information/AnnouncementsPage').then(m=>({default:m.AnnouncementPage})))
 const LibraryPage=lazy(()=>import('@/features/resources/LibraryPage').then(m=>({default:m.LibraryPage})))
 const ResourcePage=lazy(()=>import('@/features/resources/ResourcePage').then(m=>({default:m.ResourcePage})))
-const PromotionsPage=lazy(()=>import('@/features/academics/PromotionsPage').then(m=>({default:m.PromotionsPage})))
 const CoursesPage=lazy(()=>import('@/features/academics/CoursesPage').then(m=>({default:m.CoursesPage})))
 const CoursePage=lazy(()=>import('@/features/academics/CoursePage').then(m=>({default:m.CoursePage})))
 const AdminPage=lazy(()=>import('@/features/admin/AdminPage').then(m=>({default:m.AdminPage})))
 const SearchPage=lazy(()=>import('@/features/search/SearchPage').then(m=>({default:m.SearchPage})))
 export default function App(){return <PromotionProvider><AppContent/></PromotionProvider>}
 function AppContent(){
- const path=useRoute(),theme=useTheme()
- useEffect(()=>{const label=[...publicNav,...adminNav].find(x=>x.path===path)?.label;document.title=label&&path!=='/'?label+' | ENF pour apprenants':'ENF pour apprenants'},[path])
+ const path=useRoute(),theme=useTheme(),promotion=usePromotion()
+ useEffect(()=>{const label=[...publicNav,...adminNav].find(x=>x.path===path)?.label;document.title=label&&path!=='/'?label+' | Espace pour apprenants':'Espace pour apprenants'},[path])
  if(path==='/admin'||path.startsWith('/admin/'))return <RouteBoundary><Suspense fallback={<LoadingState/>}><AdminPage path={path} {...theme}/></Suspense></RouteBoundary>
- return <PublicLayout path={path} {...theme}><RouteBoundary key={path}><Suspense fallback={<LoadingState/>}>{path==='/'?<HomePage/>:path==='/promotions'?<PromotionsPage/>:path==='/cours'?<CoursesPage/>:/^\/cours\/[a-zA-Z0-9]+$/.test(path)?<CoursePage key={path} id={path.split('/')[2]}/>:path==='/supports'?<LibraryPage/>:/^\/supports\/[a-zA-Z0-9]+$/.test(path)?<ResourcePage key={path} id={path.split('/')[2]}/>:path==='/horaires'?<SchedulePage/>:path==='/travaux-pratiques'?<AssignmentsPage/>:/^\/travaux-pratiques\/[a-zA-Z0-9]+$/.test(path)?<AssignmentPage key={path} id={path.split('/')[2]}/>:path==='/communiques'?<AnnouncementsPage/>:/^\/communiques\/[a-zA-Z0-9]+$/.test(path)?<AnnouncementPage key={path} id={path.split('/')[2]}/>:path==='/contribuer'?<ContributionPage/>:path==='/recherche'?<SearchPage/>:<ModulePage path={path}/>}</Suspense></RouteBoundary></PublicLayout>
+ if(path==='/bienvenue'||path==='/promotions'||!promotion.selected)return <WelcomePage key={path} destination={path==='/bienvenue'||path==='/promotions'?'/':path}/>
+ return <PublicLayout path={path}><RouteBoundary key={promotion.selected.id+path}><Suspense fallback={<LoadingState/>}>{path==='/'?<HomePage/>:path==='/cours'?<CoursesPage/>:/^\/cours\/[a-zA-Z0-9]+$/.test(path)?<CoursePage key={path} id={path.split('/')[2]}/>:path==='/supports'?<LibraryPage/>:/^\/supports\/[a-zA-Z0-9]+$/.test(path)?<ResourcePage key={path} id={path.split('/')[2]}/>:path==='/horaires'?<SchedulePage/>:path==='/travaux-pratiques'?<AssignmentsPage/>:/^\/travaux-pratiques\/[a-zA-Z0-9]+$/.test(path)?<AssignmentPage key={path} id={path.split('/')[2]}/>:path==='/communiques'?<AnnouncementsPage/>:/^\/communiques\/[a-zA-Z0-9]+$/.test(path)?<AnnouncementPage key={path} id={path.split('/')[2]}/>:path==='/contribuer'?<ContributionPage/>:path==='/recherche'?<SearchPage/>:<ModulePage path={path}/>}</Suspense></RouteBoundary></PublicLayout>
 }

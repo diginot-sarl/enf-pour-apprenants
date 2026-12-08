@@ -1,8 +1,7 @@
 import { Search, House, GraduationCap, BookOpen, Library, CalendarDays, ClipboardList, Megaphone, Upload, Info, LayoutDashboard, Users, ShieldCheck, Settings, Flag } from 'lucide-react'
 export const publicNav = [
-  { path: '/', label: 'Accueil', icon: House, description: 'Votre espace académique' },
+  { path: '/', label: 'Accueil', icon: House, description: 'Accueil de votre promotion' },
   { path: '/recherche', label: 'Rechercher', icon: Search, description: 'Recherche globale' },
-  { path: '/promotions', label: 'Promotions', icon: GraduationCap, description: 'Choisir votre promotion' },
   { path: '/cours', label: 'Cours', icon: BookOpen, description: 'Catalogue et enseignants' },
   { path: '/supports', label: 'Supports', icon: Library, description: 'Documents pédagogiques' },
   { path: '/horaires', label: 'Horaires', icon: CalendarDays, description: 'Planning académique' },

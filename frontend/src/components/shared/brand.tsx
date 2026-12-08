@@ -1,6 +1,4 @@
-import {useState} from 'react'
 import logo from '@/assets/branding/logo-enf.jpg'
-export function Brand(){
- const [failed,setFailed]=useState(false)
- return <a href="#/" className="flex min-h-11 items-center gap-3 rounded-md" aria-label="ENF pour apprenants — accueil"><img src={failed?'/app-icon.svg':logo} onError={()=>setFailed(true)} alt={failed?'':'Logo ENF'} width={51} height={46} className="h-12 w-14 shrink-0 rounded-md bg-white object-contain p-1"/><span className="leading-tight"><span className="block text-base font-bold tracking-tight sm:text-lg">ENF pour apprenants</span><span className="hidden text-xs text-muted-foreground sm:block">École Nationale des Finances</span></span></a>
+export function Brand({centered=false}:{centered?:boolean}){
+ return <a href="#/" className={centered?'flex flex-col items-center gap-3':'flex min-w-0 items-center gap-3'} aria-label="Espace pour apprenants — accueil"><img src={logo} alt="Logo ENF" className={centered?'h-auto max-w-full w-[260px] object-contain':'h-10 w-auto max-w-[145px] object-contain sm:h-12 sm:max-w-[190px]'}/><span className="text-sm font-semibold leading-tight sm:text-lg">Espace pour apprenants</span></a>
 }

@@ -37,15 +37,6 @@
   --ring: #167cc2; --link: #0966a7; --destructive: #b91c1c; --destructive-foreground: #ffffff;
   --success: #15803d; --warning: #92400e;
 }
-:root.dark {
-  color-scheme: dark;
-  --background: #0b1220; --foreground: #f1f5f9; --card: #162132;
-  --primary: #60b5ed; --primary-foreground: #0b1220;
-  --secondary: #1e293b; --muted: #1e293b; --muted-foreground: #a7b6ca;
-  --accent: #24364c; --border: #334155; --input: #64748b;
-  --ring: #60b5ed; --link: #8dcfff; --destructive: #f87171; --destructive-foreground: #0b1220;
-  --success: #4ade80; --warning: #fbbf24;
-}
 body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
 a, button, input, select { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
