@@ -81,4 +81,23 @@ function publish(app,c,who,manual,reviewed){
   return result.id
  }finally{if(fs)fs.close()}
 }
-module.exports={kinds,str,choice,record,actor,log,validate,fileMetadata,publish}
+function storeProposal(tx,data,meta,files,mode){
+  const daily=new Date(Date.now()-86400000).toISOString().replace("T"," ")
+  if(tx.findRecordsByFilter("contributions","created >= {:day}","",501,0,{day:daily}).length>=500)throw new BadRequestError("Quota journalier de contributions atteint")
+  if(tx.findRecordsByFilter("contributions",'status = "pending"',"",501,0).length>=500)throw new BadRequestError("File de modération pleine")
+  if(files.length){
+   const existing=tx.findRecordsByFilter("contributions","file_size > 0","",5001,0)
+   if(existing.length>=5000||existing.reduce((n,r)=>n+(r.getStringSlice("files").length?r.getInt("file_size"):0),0)+meta.file_size>512*1024*1024)throw new BadRequestError("Quota des fichiers de contribution atteint")
+   if(data.kind==="resource"&&tx.findRecordsByFilter("contributions",'status = "pending" && course = {:course} && file_checksum = {:checksum}',"",1,0,{course:data.course,checksum:meta.file_checksum}).length)throw new BadRequestError("Ce support est déjà en attente")
+  }
+  const c=s.record(tx,"contributions",{...data,...meta,...(files.length?{files}:{}),status:"pending",validation_mode:mode==="auto"?"auto":"manual"})
+  s.log(tx,"contribution",c.id,"submitted","public")
+  return {id:c.id,status:"pending"}
+}
+function policy(app,kind){
+ if($os.getenv("ENF_PUBLIC_SUBMISSIONS")==="0")throw new ForbiddenError("Les contributions publiques sont temporairement suspendues par l’administration.")
+ const mode=app.findFirstRecordByData("moderation_policies","kind",kind).getString("mode")
+ if(mode==="disabled")throw new ForbiddenError("Les contributions sont désactivées pour cette catégorie.")
+ return mode
+}
+module.exports={kinds,str,choice,record,actor,log,validate,fileMetadata,publish,storeProposal,policy}
