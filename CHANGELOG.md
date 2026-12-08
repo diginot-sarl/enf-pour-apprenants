@@ -1,5 +1,11 @@
 # Historique
 
+## 1.2.3 — Consultation des PDF et téléversement
+- Champ fichier personnalisé en français : nom, taille, remplacement, retrait et validation locale.
+- Suppression de l’icône décorative du détail de cours.
+- Lecteur PDF dédié plein écran, retour, téléchargement et ouverture externe ; respect de la promotion.
+- Aucun changement du backend ou des dépendances.
+
 ## 1.2.2 — Contributions simplifiées
 - Formulaire unique sans étapes, intitulé facultatif et généré côté serveur.
 - Source et nom regroupés dans les informations complémentaires.

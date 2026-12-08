@@ -1,6 +1,7 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import {randomBytes} from 'node:crypto'
+import {importResource} from '../../scripts/import-resource.mjs'
 const base=(process.env.ENF_URL||'http://127.0.0.1:8090').replace(/\/$/,'')
 const browser=await chromium.launch({headless:true})
 const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
@@ -64,11 +65,23 @@ try{
  assert.equal(await page.locator('#promotion-picker').count(),0)
  await page.getByRole('link',{name:/Statistique/}).first().click()
  await heading('Statistique')
+ assert.equal(await page.locator('main .bi-book').count(),0)
  await page.getByRole('button',{name:'Travaux pratiques',exact:true}).click()
  await page.getByRole('button',{name:'Supports',exact:true}).click()
  await page.goto(base+'/#/contribuer')
  await heading('Contribuer')
+ const picker=page.locator('input[name=file]')
+ await picker.setInputFiles({name:'notes.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\n%%EOF')})
+ await page.getByText('notes.pdf',{exact:true}).waitFor()
+ await picker.setInputFiles({name:'remplacement.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\n%%EOF')})
+ await page.getByText('remplacement.pdf',{exact:true}).waitFor()
+ await picker.setInputFiles({name:'interdit.exe',mimeType:'application/octet-stream',buffer:Buffer.from('test')})
+ await page.getByText('Format de fichier non autorisé.',{exact:true}).waitFor()
+ await page.getByRole('button',{name:'Retirer le fichier'}).click()
+ assert.equal(await picker.evaluate(input=>input.files.length),0)
+ assert.equal(await picker.evaluate(input=>input.required),true)
  await page.getByLabel('Type de contribution').selectOption('correction')
+ assert.equal(await picker.count(),0)
  await page.getByLabel(/Information à corriger/).fill('Test de formulaire uniquement')
  assert.equal(await page.getByLabel('Intitulé (facultatif)').getAttribute('required'),null)
  assert.equal(await page.getByRole('button',{name:'Continuer'}).count(),0)
@@ -101,7 +114,34 @@ try{
   const create=async(collection,data)=>{const r=await fetch(base+'/api/collections/'+collection+'/records',{method:'POST',headers:{Authorization:token,'Content-Type':'application/json'},body:JSON.stringify(data)});assert.equal(r.status,200,collection);return r.json()}
   const other=await create('promotions',{name:'Promotion recette CI',slug:'ci-'+randomBytes(4).toString('hex'),academic_year:initial.academic_year,cycle:initial.cycle,is_active:true})
   const otherCourse=await create('courses',{title:'Cours recette autre promotion',slug:'ci-other-course',promotion:other.id})
+  const ownCourse=(await (await fetch(base+'/api/collections/courses/records?perPage=100')).json()).items.find(c=>c.promotion===initial.id)
+  // Minimal, valid single-page PDF generated solely for this test.
+  const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] /Resources << >> >>']
+  let pdf='%PDF-1.4\n';const offsets=[0];for(const [i,obj] of objects.entries()){offsets.push(Buffer.byteLength(pdf));pdf+=(i+1)+' 0 obj\n'+obj+'\nendobj\n'}
+  const start=Buffer.byteLength(pdf);pdf+='xref\n0 4\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 4 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n'
+  const fixture={title:'PDF recette navigateur',category:'notes',filename:'lecture.pdf',bytes:Buffer.from(pdf),publish:true}
+  const ownPdf=await importResource(base,token,{...fixture,course:ownCourse.id})
+  const otherPdf=await importResource(base,token,{...fixture,course:otherCourse.id})
   try{
+   await page.goto(base+'/#/supports/'+ownPdf.id)
+   await heading(fixture.title)
+   await page.getByRole('link',{name:'Lire le PDF',exact:true}).click()
+   await page.getByTestId('pdf-reader').waitFor()
+   assert.equal(await page.getByRole('navigation',{name:'Navigation principale'}).count(),0)
+   const frame=page.locator('iframe[title="Lecture PDF : '+fixture.title+'"]')
+   await frame.waitFor({state:'visible'})
+   const fileUrl=await frame.getAttribute('src')
+   const fileResponse=await fetch(fileUrl.split('#')[0])
+   assert.equal(fileResponse.status,200)
+   assert.deepEqual(Buffer.from(await fileResponse.arrayBuffer()),fixture.bytes)
+   assert.match(await page.getByRole('link',{name:'Télécharger',exact:true}).getAttribute('href'),/download=/)
+   await page.getByRole('link',{name:'Retour au support'}).click()
+   await heading(fixture.title)
+   await page.goto(base+'/#/supports/'+otherPdf.id+'/lire')
+   await heading('Ce contenu concerne une autre promotion')
+   assert.equal(await page.locator('iframe').count(),0)
+   await page.goto(base+'/#/admin')
+   await heading('Administration ENF')
    await page.getByLabel('Adresse e-mail').fill(email)
    await page.getByLabel('Mot de passe').fill(password)
    await page.getByRole('button',{name:'Se connecter'}).click()
@@ -125,7 +165,7 @@ try{
    await page.setViewportSize({width:1366,height:768})
    await page.getByRole('navigation',{name:'Navigation principale',exact:true}).waitFor({state:'visible'})
    assert.equal(await page.locator('aside').count(),0)
-  }finally{for(const [collection,id] of [['courses',otherCourse.id],['promotions',other.id],['users',user.id]])await fetch(base+'/api/collections/'+collection+'/records/'+id,{method:'DELETE',headers:{Authorization:token}})}
+  }finally{for(const [collection,id] of [['resources',ownPdf.id],['resources',otherPdf.id],['courses',otherCourse.id],['promotions',other.id],['users',user.id]])await fetch(base+'/api/collections/'+collection+'/records/'+id,{method:'DELETE',headers:{Authorization:token}})}
  }
  assert.deepEqual(pageErrors,[])
  console.log('Navigateur : navigation mobile, recherche, mode hors ligne, accès admin et persistance de session vérifiés.')

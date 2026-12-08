@@ -16,6 +16,7 @@ const AssignmentPage=lazy(()=>import('@/features/information/AssignmentsPage').t
 const AnnouncementsPage=lazy(()=>import('@/features/information/AnnouncementsPage').then(m=>({default:m.AnnouncementsPage})))
 const AnnouncementPage=lazy(()=>import('@/features/information/AnnouncementsPage').then(m=>({default:m.AnnouncementPage})))
 const LibraryPage=lazy(()=>import('@/features/resources/LibraryPage').then(m=>({default:m.LibraryPage})))
+const PdfReaderPage=lazy(()=>import('@/features/resources/PdfReaderPage').then(m=>({default:m.PdfReaderPage})))
 const ResourcePage=lazy(()=>import('@/features/resources/ResourcePage').then(m=>({default:m.ResourcePage})))
 const CoursesPage=lazy(()=>import('@/features/academics/CoursesPage').then(m=>({default:m.CoursesPage})))
 const CoursePage=lazy(()=>import('@/features/academics/CoursePage').then(m=>({default:m.CoursePage})))
@@ -27,7 +28,8 @@ function AppContent(){
  useEffect(()=>{const label=[...publicNav,...adminNav].find(x=>x.path===path)?.label;document.title=label&&path!=='/'?label+' | Espace pour apprenants':'Espace pour apprenants'},[path])
  if(path==='/admin'||path.startsWith('/admin/'))return <RouteBoundary><Suspense fallback={<LoadingState/>}><AdminPage path={path} {...theme}/></Suspense></RouteBoundary>
  const requested=new URLSearchParams(window.location.hash.split('?')[1]||'').get('return')||'/'
- const safeReturn=/^\/(cours|supports|travaux-pratiques|communiques)\/[a-zA-Z0-9]+$/.test(requested)?requested:'/'
+ const safeReturn=/^\/(cours|supports|travaux-pratiques|communiques)\/[a-zA-Z0-9]+$/.test(requested)||/^\/supports\/[a-zA-Z0-9]+\/lire$/.test(requested)?requested:'/'
  if(path==='/bienvenue'||path==='/promotions'||!promotion.selected)return <WelcomePage key={path+safeReturn} destination={path==='/bienvenue'?safeReturn:path==='/promotions'?'/':path}/>
+ if(/^\/supports\/[a-zA-Z0-9]+\/lire$/.test(path))return <RouteBoundary key={promotion.selected.id+path}><Suspense fallback={<LoadingState/>}><PdfReaderPage id={path.split('/')[2]}/></Suspense></RouteBoundary>
  return <PublicLayout path={path}><RouteBoundary key={promotion.selected.id+path}><Suspense fallback={<LoadingState/>}>{path==='/'?<HomePage/>:path==='/cours'?<CoursesPage/>:/^\/cours\/[a-zA-Z0-9]+$/.test(path)?<CoursePage key={path} id={path.split('/')[2]}/>:path==='/supports'?<LibraryPage/>:/^\/supports\/[a-zA-Z0-9]+$/.test(path)?<ResourcePage key={path} id={path.split('/')[2]}/>:path==='/horaires'?<SchedulePage/>:path==='/travaux-pratiques'?<AssignmentsPage/>:/^\/travaux-pratiques\/[a-zA-Z0-9]+$/.test(path)?<AssignmentPage key={path} id={path.split('/')[2]}/>:path==='/communiques'?<AnnouncementsPage/>:/^\/communiques\/[a-zA-Z0-9]+$/.test(path)?<AnnouncementPage key={path} id={path.split('/')[2]}/>:path==='/contribuer'?<ContributionPage/>:path==='/recherche'?<SearchPage/>:<ModulePage path={path}/>}</Suspense></RouteBoundary></PublicLayout>
 }

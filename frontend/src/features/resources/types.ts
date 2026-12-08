@@ -18,3 +18,5 @@ export function formatPublication(value:string){
   const date=new Date(value.replace(' ','T'))
   return Number.isNaN(date.getTime())?'':new Intl.DateTimeFormat('fr-FR',{dateStyle:'medium',timeZone:'Africa/Kinshasa'}).format(date)
 }
+
+export function isPdfResource(r:Resource){return r.mime_type==='application/pdf'&&/\.pdf$/i.test(r.original_name)&&!!r.document}

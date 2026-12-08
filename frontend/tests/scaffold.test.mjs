@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 const read = (path) => readFile(new URL('../'+path, import.meta.url), 'utf8')
 test('version et configuration shadcn', async () => {
   const pkg = JSON.parse(await read('package.json'))
-  assert.equal(pkg.version, '1.2.2')
+  assert.equal(pkg.version, '1.2.3')
   assert.ok(pkg.dependencies['@fontsource-variable/dm-sans'])
   const config = JSON.parse(await read('components.json'))
   assert.equal(config.tailwind.css, 'src/index.css')
@@ -34,3 +34,5 @@ test('Bootstrap Icons et ressources du concepteur',async()=>{const pkg=JSON.pars
 test('initialisation des promotions sans refetch prématuré',async()=>{const welcome=await read('src/features/academics/WelcomePage.tsx');const provider=await read('src/features/academics/promotion-context.tsx');assert.ok(!welcome.includes('useEffect'));assert.ok(!provider.includes('q.refetch()'));assert.match(provider,/promotions\.initiate\(undefined,\{subscribe:false,forceRefetch:true\}\)/)})
 
 test('contribution sur une page et intitulé facultatif',async()=>{const s=await read('src/features/contributions/ContributionPage.tsx');assert.ok(!s.includes('setStep'));assert.ok(!s.includes('name="title" required'));assert.match(s,/Intitulé \(facultatif\)/)})
+
+test('champ fichier et lecteur PDF dédié',async()=>{const form=await read('src/features/contributions/ContributionPage.tsx');assert.match(form,/FileInputField/);const input=await read('src/components/shared/FileInputField.tsx');assert.match(input,/name="file"/);assert.match(input,/setCustomValidity/);const course=await read('src/features/academics/CoursePage.tsx');assert.ok(!course.includes('BookOpen'));const detail=await read('src/features/resources/ResourcePage.tsx');assert.match(detail,/Lire le PDF/);assert.ok(!detail.includes('<iframe'));const reader=await read('src/features/resources/PdfReaderPage.tsx');assert.match(reader,/h-dvh/);assert.match(reader,/PromotionMismatch/);assert.match(reader,/download:true/);assert.match(reader,/<iframe/)})

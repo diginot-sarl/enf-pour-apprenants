@@ -1,3 +1,3 @@
-# Espace pour apprenants — V1.2.2
+# Espace pour apprenants — V1.2.3
 
-Formulaire unique de contribution, intitulé facultatif (nom du fichier pour les supports, intitulé de secours pour les autres types), messages d’erreur explicites. La configuration de production continue de fermer les contributions par défaut jusqu’à validation du scanner. Pour ouvrir, suivre docs/DEPLOYMENT.md ; vérifier également le mode de la catégorie dans les paramètres du backoffice. Aucun changement de schéma ni de données existantes.
+Champ fichier personnalisé dans la contribution, sélection et remplacement en français, nom et taille visibles, retrait et validation locale. Détail du cours épuré. Lecture PDF dédiée à la route /#/supports/:id/lire, sans navigation principale, avec retour au support, téléchargement et ouverture externe. Le lecteur utilise la capacité PDF native du navigateur ; sur les mobiles ne prenant pas en charge les PDF intégrés, l’ouverture externe ou le téléchargement reste disponible. Le filtrage par promotion est conservé. Aucun nouveau paquet npm ni migration PocketBase.
