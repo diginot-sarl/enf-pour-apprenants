@@ -1,3 +1,3 @@
-# Espace pour apprenants — V1.2.1
+# Espace pour apprenants — V1.2.2
 
-Correctif de démarrage de la V1.2.0 : la page de sélection ne relance plus une requête RTK Query non initialisée (erreur 38). L’actualisation utilise un dispatch initiate sûr et le rendu dispose d’une protection globale. Un test navigateur couvre le démarrage à froid avec indisponibilité temporaire de l’API puis nouvelle tentative. Aucun changement de base de données. Si une ancienne version PWA reste en cache, fermer toutes les fenêtres du site et rouvrir, ou désinscrire son service worker dans DevTools puis actualiser. Ne pas effacer le stockage local ni les volumes PocketBase.
+Formulaire unique de contribution, intitulé facultatif (nom du fichier pour les supports, intitulé de secours pour les autres types), messages d’erreur explicites. La configuration de production continue de fermer les contributions par défaut jusqu’à validation du scanner. Pour ouvrir, suivre docs/DEPLOYMENT.md ; vérifier également le mode de la catégorie dans les paramètres du backoffice. Aucun changement de schéma ni de données existantes.

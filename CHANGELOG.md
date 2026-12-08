@@ -1,5 +1,11 @@
 # Historique
 
+## 1.2.2 — Contributions simplifiées
+- Formulaire unique sans étapes, intitulé facultatif et généré côté serveur.
+- Source et nom regroupés dans les informations complémentaires.
+- Messages distincts pour fermeture globale et catégorie désactivée.
+- Contrôles des fichiers, consentement, quotas et modération inchangés.
+
 ## 1.2.1 — Correctif de démarrage
 - Suppression du refetch prématuré au montage de WelcomePage (Redux Toolkit #38).
 - Actualisation des promotions via dispatch initiate, y compris lors du retour explicite à la sélection.

@@ -7,10 +7,12 @@ routerAdd("POST","/api/enf/contribute",e=>{
  if(typeof raw==="string"){try{raw=JSON.parse(raw)}catch{throw new BadRequestError("Données invalides")}}
  if(!raw||typeof raw!=="object")throw new BadRequestError("Données requises")
  const data=s.validate(e.app,raw),policy=e.app.findFirstRecordByData("moderation_policies","kind",data.kind),mode=policy.getString("mode")
- if($os.getenv("ENF_PUBLIC_SUBMISSIONS")==="0"||mode==="disabled")throw new ForbiddenError("Contributions désactivées pour cette catégorie")
+ if($os.getenv("ENF_PUBLIC_SUBMISSIONS")==="0")throw new ForbiddenError("Les contributions publiques sont temporairement suspendues par l’administration.")
+ if(mode==="disabled")throw new ForbiddenError("Les contributions sont désactivées pour cette catégorie.")
  const files=b.has_file==="yes" ? (e.findUploadedFiles("file")||[]) : []
  if(b.has_file==="yes"&&!files.length||files.length>1||data.kind==="resource"&&files.length!==1||data.kind==="correction"&&files.length)throw new BadRequestError("Nombre de fichiers invalide")
  const meta=files.length?s.fileMetadata(files[0]):{scan_status:"none"}
+ if(!s.str(raw.title,255)&&data.kind==="resource"&&meta.file_name){const filename=meta.file_name.replace(/\.[^.]+$/,"").replace(/[_]+/g," ").trim();if(filename)data.title=filename.slice(0,255)}
  if(data.kind==="resource"&&e.app.findRecordsByFilter("resources","course = {:c} && checksum = {:h}","",1,0,{c:data.course,h:meta.file_checksum}).length)throw new BadRequestError("Support déjà enregistré")
  let result
  e.app.runInTransaction(tx=>{

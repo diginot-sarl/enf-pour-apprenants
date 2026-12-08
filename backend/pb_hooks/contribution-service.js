@@ -9,10 +9,11 @@ function record(app,name,values){const r=new Record(app.findCollectionByNameOrId
 function actor(e){if(e.hasSuperuserAuth())return e.auth.id;if(!e.auth||e.auth.collection().name!=="users"||!["admin","moderator"].includes(e.auth.getString("role")))throw new ForbiddenError("Modération réservée");return e.auth.id}
 function log(app,subject,id,action,who,reason=""){return record(app,"moderation_logs",{subject_type:subject,subject_id:id,action,actor:who,reason})}
 function validate(app,b){
- const kind=choice(b.kind,kinds),title=str(b.title,255,true),promotion=str(b.promotion,32),course=str(b.course,32)
+ const kind=choice(b.kind,kinds),title=str(b.title,255),promotion=str(b.promotion,32),course=str(b.course,32)
  if(promotion)app.findRecordById("promotions",promotion)
  if(["resource","assignment"].includes(kind)&&(!promotion||!course))throw new BadRequestError("Promotion et cours obligatoires")
- if(course){const c=app.findRecordById("courses",course);if(c.getString("promotion")!==promotion)throw new BadRequestError("Cours hors promotion")}
+ let courseTitle=""
+ if(course){const c=app.findRecordById("courses",course);if(c.getString("promotion")!==promotion)throw new BadRequestError("Cours hors promotion");courseTitle=c.getString("title")}
  let p={}
  if(kind==="resource")p={category:choice(b.category,categories),description:str(b.description,4000)}
  if(kind==="assignment")p={instructions:str(b.instructions,15000,true),due_date:date(b.due_date),assignment_type:choice(b.assignment_type,["individual","group","unspecified"]),submission_method:str(b.submission_method,1000)}
@@ -35,7 +36,8 @@ function validate(app,b){
    if(ordered.some((item,i)=>i>0&&item.starts_at<ordered[i-1].ends_at))throw new BadRequestError("Séances qui se chevauchent")
  }
  if(kind==="correction")p={description:str(b.description,4000,true)}
- return {kind,title,promotion,course,payload:p,source:str(b.source,255),contributor_name:str(b.contributor_name,255)}
+ const fallback={resource:"Support de cours — "+courseTitle,assignment:"TP — "+courseTitle,schedule:"Horaire — "+(p.start_date||"").slice(0,10),announcement:"Communiqué",correction:"Correction d’information"}[kind]
+ return {kind,title:title||fallback.slice(0,255),promotion,course,payload:p,source:str(b.source,255),contributor_name:str(b.contributor_name,255)}
 }
 function fileMetadata(f){
  const name=str(f.originalName,255,true)

@@ -13,3 +13,6 @@ Utiliser les sauvegardes natives PocketBase et les copier vers un stockage dista
 
 ## Vérifications restantes
 Le scanner de production, les règles proxy, le renouvellement des signatures, le quota réel du disque et le scénario de restauration doivent être validés sur le VPS. Ne pas assimiler le succès CI du profil local à cette validation.
+
+## Contributions : résoudre une erreur 403
+Dans le terminal du conteneur enf, vérifier `printenv ENF_PUBLIC_SUBMISSIONS`. Si la valeur vaut 0, les contributions publiques sont fermées indépendamment des politiques de modération. Après exécution réussie de `sh /pb/update-antivirus.sh` et validation du scanner, définir `ENF_PUBLIC_SUBMISSIONS=1` dans les variables du projet Compose Dokploy et redéployer. Vérifier la valeur effective dans le nouveau conteneur. Dans le backoffice /#/admin/settings, sélectionner Manuel ou Automatique pour Supports ; Désactivé refuse toujours la catégorie. Ne jamais désactiver ENF_REQUIRE_SCAN pour contourner une analyse défaillante.
