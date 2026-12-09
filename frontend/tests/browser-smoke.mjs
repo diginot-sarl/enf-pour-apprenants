@@ -40,6 +40,15 @@ try{
  await page.evaluate(()=>document.fonts.ready)
  assert.match(await page.locator('body').evaluate(el=>getComputedStyle(el).fontFamily),/Instrument Sans Variable/)
  assert.ok(await page.evaluate(()=>Array.from(document.fonts).some(f=>f.family.includes('Instrument Sans Variable')&&f.status==='loaded')))
+ const hero=page.getByTestId('home-hero')
+ await hero.waitFor()
+ await hero.locator('img').evaluate(img=>img.decode())
+ assert.equal(await hero.locator('img').evaluate(img=>img.naturalWidth),640)
+ assert.equal(await hero.getByTestId('home-promotion').count(),1)
+ assert.equal(await hero.getByRole('heading',{name:'Bienvenue dans votre promotion'}).count(),1)
+ assert.equal(await hero.getByTestId('home-search').getAttribute('href'),'#/recherche')
+ assert.equal(await hero.getByTestId('home-search').locator('span').evaluate(el=>getComputedStyle(el).whiteSpace),'nowrap')
+ assert.equal(await hero.locator('[data-mage-icon="book-fill"]').count(),0)
  const shortcutGrid=page.locator('main section').first()
  for(const [name,color] of [['book-fill','rgb(29, 78, 216)'],['file-records-fill','rgb(67, 56, 202)'],['calendar-2-fill','rgb(14, 116, 144)'],['checklist-note-fill','rgb(146, 64, 14)'],['megaphone-a-fill','rgb(190, 24, 93)'],['file-upload-fill','rgb(4, 120, 87)']]){
   const icon=shortcutGrid.locator('[data-mage-icon="'+name+'"]')
@@ -60,6 +69,9 @@ try{
    const rect=el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,height:r.height,width:r.width}}
    return {row:rect(row),brand:rect(row.querySelector('a[aria-label="Espace pour apprenants — accueil"]')),change:rect(row.querySelector('a[aria-label="Changer de promotion"]')),search:rect(row.querySelector('a[aria-label="Rechercher"]')),viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}
   })
+  const card=await hero.boundingBox(),search=await hero.getByTestId('home-search').boundingBox()
+  assert.ok(card&&search&&search.x>=card.x&&search.x+search.width<=card.x+card.width+1,'search overflow at '+width)
+  assert.ok(search.y>=card.y&&search.y+search.height<=card.y+card.height+1,'search outside hero at '+width)
   assert.ok(geometry.brand.right<=geometry.change.left+1,'brand overlaps actions at '+width)
   assert.ok(Math.abs(geometry.change.top-geometry.search.top)<=1,'misaligned actions at '+width)
   assert.ok(Math.abs((geometry.brand.top+geometry.brand.bottom)/2-(geometry.change.top+geometry.change.bottom)/2)<=2,'actions wrapped at '+width)

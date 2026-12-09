@@ -1,5 +1,9 @@
 # Historique
 
+## 1.4.3 — Accueil illustré
+- Carte de bienvenue avec photo réelle ENF fournie, titre, promotion et recherche regroupés.
+- Image WebP locale optimisée (640 × 427, 11 050 octets), voile contrasté et cadrage responsive ; raccourcis conservés sous la carte.
+
 ## 1.4.2 — Backoffice responsive
 - Header administratif fixe, déconnexion accessible et menu burger mobile avec panneau latéral modal.
 - Navigation regroupée, menu indépendant du défilement sur ordinateur, contenu accessible immédiatement.
