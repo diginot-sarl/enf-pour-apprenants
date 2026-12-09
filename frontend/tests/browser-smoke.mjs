@@ -47,7 +47,8 @@ try{
  assert.equal(await page.locator('header [data-mage-icon="search"]').getAttribute('data-icon-variant'),'outline')
  assert.equal(await page.locator('.bi').count(),0)
  assert.equal(await page.locator('header').getByRole('link',{name:'Changer de promotion'}).count(),1)
- await page.locator('header').getByText(/Tronc commun — Cycle A/).waitFor()
+ assert.match(await page.getByTestId('home-promotion').innerText(),/Tronc commun — Cycle A/)
+ assert.equal(await page.locator('header').getByText(/Tronc commun — Cycle A/).count(),0)
  // Compact header: buttons must stay beside the brand, not on a second row.
  for(const width of [320,360,390,768,1366]){
   await page.setViewportSize({width,height:844})
