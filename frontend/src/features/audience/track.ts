@@ -1,8 +1,9 @@
+import {CONSENT_EVENT} from './googleAnalytics'
 import {pb} from '@/lib/pocketbase'
 const OPT='enf.audience.optout',SESSION='enf.audience.session'
 let last=''
 export function optedOut(){try{return localStorage.getItem(OPT)==='1'}catch{return true}}
-export function setOptOut(value:boolean){try{if(value){localStorage.setItem(OPT,'1');sessionStorage.removeItem(SESSION)}else localStorage.removeItem(OPT)}catch{}}
+export function setOptOut(value:boolean){try{if(value){localStorage.setItem(OPT,'1');sessionStorage.removeItem(SESSION)}else localStorage.removeItem(OPT);window.dispatchEvent(new Event(CONSENT_EVENT))}catch{}}
 function section(path:string){
  if(path==='/')return 'accueil'
  if(path==='/bienvenue'||path==='/promotions')return 'bienvenue'

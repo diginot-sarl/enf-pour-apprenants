@@ -1,4 +1,5 @@
 import {PrivacyPage} from '@/features/audience/PrivacyPage'
+import {syncGooglePage,CONSENT_EVENT} from '@/features/audience/googleAnalytics'
 import {trackPage} from '@/features/audience/track'
 import {TransferPanel} from '@/features/uploads/TransferPanel'
 import {RouteBoundary} from '@/components/shared/RouteBoundary'
@@ -37,6 +38,7 @@ function AppContent(){
  const adminPath=path==='/admin'||path.startsWith('/admin/')
  const welcome=path==='/bienvenue'||path==='/promotions'||!promotion.selected
  useEffect(()=>{trackPage(path,!adminPath&&promotion.isLoading,welcome)},[path,adminPath,promotion.isLoading,welcome])
+ useEffect(()=>{const sync=()=>syncGooglePage(path,!adminPath&&promotion.isLoading,welcome);sync();window.addEventListener(CONSENT_EVENT,sync);window.addEventListener('storage',sync);return()=>{window.removeEventListener(CONSENT_EVENT,sync);window.removeEventListener('storage',sync)}},[path,adminPath,promotion.isLoading,welcome])
  if(path==='/admin'||path.startsWith('/admin/'))return <RouteBoundary><Suspense fallback={<LoadingState/>}><AdminPage path={path} {...theme}/></Suspense></RouteBoundary>
  if(path==='/confidentialite')return <PrivacyPage/>
  const requested=new URLSearchParams(window.location.hash.split('?')[1]||'').get('return')||'/'

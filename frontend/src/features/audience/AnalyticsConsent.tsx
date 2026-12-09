@@ -1,0 +1,9 @@
+import {useState,useEffect} from 'react'
+import {Button} from '@/components/ui/button'
+import {googleAvailable,googleChoice,setGoogleChoice,CONSENT_EVENT} from './googleAnalytics'
+export function AnalyticsConsent({settings=false}:{settings?:boolean}){
+ const [choice,setChoice]=useState(googleChoice),[available,setAvailable]=useState(googleAvailable)
+ useEffect(()=>{const change=()=>{setChoice(googleChoice());setAvailable(googleAvailable())};window.addEventListener(CONSENT_EVENT,change);window.addEventListener('storage',change);return()=>{window.removeEventListener(CONSENT_EVENT,change);window.removeEventListener('storage',change)}},[])
+ if(!settings&&(!available||choice!==null))return null
+ return <section aria-label="Préférences Google Analytics" className="w-full rounded-lg border border-border bg-white p-3 text-sm"><p className="font-medium">{settings?'Google Analytics':'Statistiques d’utilisation (facultatif)'}</p><p className="mt-1 text-xs text-muted-foreground">Autoriser Google Analytics à mesurer les visites et l’utilisation du portail ? Google peut utiliser des cookies. Ce choix est facultatif et modifiable dans Confidentialité.</p>{settings&&<p className="mt-1 text-xs text-muted-foreground">État : {!available?'Désactivé par vos préférences ou votre navigateur':choice==='yes'?'Autorisé':choice==='no'?'Refusé':'Non défini'}. Voir la <a className="text-link underline" href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">politique de confidentialité de Google</a>.</p>}<div className="mt-2 flex flex-wrap gap-2"><Button type="button" variant="outline" disabled={choice==='no'} onClick={()=>setGoogleChoice('no')}>Refuser</Button><Button type="button" variant="outline" disabled={!available||choice==='yes'} onClick={()=>setGoogleChoice('yes')}>Autoriser</Button>{!settings&&<a className="self-center text-xs text-link underline" href="#/confidentialite">Confidentialité</a>}</div></section>
+}
