@@ -1,0 +1,14 @@
+# Performance et identité — V1.3.8
+
+## État mesuré dans GitHub Actions
+Comparaison des logs Vite de V1.3.7 (run 48324348195) et du commit intermédiaire 46d25c3 (run 48328668930) : CSS principale 110,84 → 30,77 kB (−72 %), JS principal 404,24 → 396,71 kB (−1,9 %), police Bootstrap Icons WOFF2 134,04 kB et WOFF 180,29 kB supprimées. JS/CSS principal gzip 150,78 → 134,67 kB. Ce ne sont pas des temps de chargement ni la totalité des requêtes : les modules lazy sont chargés selon la route, et les polices DM Sans restent présentes. Les tailles de la version finale sont générées par scripts/report-performance.mjs, publiées comme artefact CI. Budget de 180 Kio gzip pour les JS/CSS statiques initiaux.
+
+## Optimisations
+- Le shell et les écrans de chargement réutilisent le logo officiel, sans temporisation artificielle. Les icônes 192/512 sont des PNG carrés sur fond blanc avec marge pour le masque Android ; favicon arrondi conservé. La PWA installée peut nécessiter une mise à jour ou réinstallation pour rafraîchir l'icône native.
+- Pages accueil, confidentialité et à propos en import dynamique ; les modules de l'accueil ne sont plus chargés lors de la sélection initiale ou d'une navigation directe ailleurs. Les sections sous l'écran montent leurs requêtes à proximité du viewport (250 px). Le service worker précache aussi le module d'accueil et ses imports statiques pour la cohérence hors connexion.
+- SVG Bootstrap individuels provenant de la dépendance locale, sans police globale. Portrait lazy et dimensions explicites.
+- Filtre serveur des communiqués par audience et promotion, défense client conservée. Recherche n'interroge que les catégories sélectionnées. Les listes supports, TP et communiqués réutilisent les résultats 30 secondes, avec actualisation au focus et à la reconnexion ; les détails et le calendrier conservent leurs comportements. Ne pas confondre ce cache court en mémoire avec le cache hors connexion signalé.
+- Cache HTTP long des assets content-addressed seulement ; HTML/manifest/worker/icônes stables revalidés. Les API privées, documents et données d'administration ne sont pas ajoutés au cache. Aucun changement des collections ou de la sécurité.
+
+## Recette réelle après déploiement
+Comparer PageSpeed Insights/Lighthouse mobile avant/après dans les mêmes conditions, navigation privée avec cache froid, puis navigation avec cache chaud. Vérifier FCP, LCP, CLS, INP sur données terrain si disponibles, et Network (taille transférée, requêtes API) ; mesurer plusieurs fois et comparer les médianes. Tester aussi Android/iOS/PWA, un réseau lent, lecture PDF, recherche et reprise d'un transfert. Ne pas effacer la base ou les sessions de transfert pour mettre à jour les icônes. Les chiffres Vite ne prouvent pas un gain en secondes ; celui-ci doit être mesuré sur l'instance déployée.

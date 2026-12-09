@@ -14,8 +14,9 @@ export function SearchPage(){
  const [input,setInput]=useState(''),[term,setTerm]=useState(''),[type,setType]=useState('all')
  useEffect(()=>{const t=window.setTimeout(()=>setTerm(input.trim()),350);return()=>window.clearTimeout(t)},[input])
  const active=term.length>=2
- const courses=useCoursesQuery(active&&promotion?promotion:skipToken),resources=useResourcesQuery(active&&promotion?{promotion,search:term,perPage:12}:skipToken)
- const assignments=useAssignmentsQuery(active&&promotion?{promotion}:skipToken),announcements=useAnnouncementsQuery(active?promotion||'':skipToken)
+ const enabled=(key:string)=>active&&(type==='all'||type===key)
+ const courses=useCoursesQuery(enabled('courses')&&promotion?promotion:skipToken),resources=useResourcesQuery(enabled('resources')&&promotion?{promotion,search:term,perPage:12}:skipToken)
+ const assignments=useAssignmentsQuery(enabled('assignments')&&promotion?{promotion}:skipToken),announcements=useAnnouncementsQuery(enabled('announcements')?promotion||'':skipToken)
  const match=(...s:(string|undefined)[])=>normal(s.filter(Boolean).join(' ')).includes(normal(term))
  const groups=[
  {key:'courses',label:'Cours',icon:BookOpen,query:courses,items:(courses.currentData||[]).filter(c=>match(c.title,...(c.expand?.teachers||[]).map(t=>t.name))).slice(0,12).map(c=>({id:c.id,title:c.title,detail:c.expand?.teachers?.map(t=>t.name).join(', '),url:'#/cours/'+c.id}))},

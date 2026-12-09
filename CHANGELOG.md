@@ -1,5 +1,12 @@
 # Historique
 
+## 1.3.8 — Identité ENF et performances
+- Icônes PWA officielles PNG/SVG, splash ENF sans délai artificiel et guide public harmonisé.
+- Modules accueil, confidentialité et à propos chargés à la demande ; requêtes d’accueil différées hors écran.
+- Bootstrap Icons SVG individuels, suppression des polices d’icônes, portrait lazy.
+- Recherche limitée à la catégorie sélectionnée, filtrage serveur des communiqués, réutilisation courte des listes publiques.
+- Cache HTTP des ressources statiques versionnées, contrôle de taille JS/CSS au build et rapport CI.
+
 ## 1.3.7 — Firebase Analytics
 - Google tag du flux Firebase enf-apprenants, pages SPA normalisées, événements métier sans données pédagogiques.
 - Consentement facultatif, aucun chargement Google avant accord, exclusion des routes privées, DNT/GPC et opt-out respectés.

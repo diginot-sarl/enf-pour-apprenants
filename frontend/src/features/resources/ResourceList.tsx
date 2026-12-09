@@ -8,7 +8,7 @@ import type { Category } from './types'
 type Props={promotion:string;course?:string;category?:Category|'';search?:string;compact?:boolean;display?:'list'|'grid'}
 export function ResourceList(props:Props){
  const [page,setPage]=useState(1)
- const q=useResourcesQuery({promotion:props.promotion,course:props.course,category:props.category,search:props.search,page,perPage:props.compact?5:20},{refetchOnMountOrArgChange:true})
+ const q=useResourcesQuery({promotion:props.promotion,course:props.course,category:props.category,search:props.search,page,perPage:props.compact?5:20},{refetchOnMountOrArgChange:30,refetchOnFocus:true,refetchOnReconnect:true})
  const result=q.currentData
  if(q.isError)return <ErrorState message="Impossible de charger les supports." retry={()=>void q.refetch()}/>
  if(q.isFetching&&!result)return <LoadingState/>

@@ -10,7 +10,7 @@ import {useAssignmentsQuery,useAssignmentQuery} from './api'
 import {deadline,dateLabel,hourLabel,parseDate} from './dates'
 import {Attachments} from './Attachments'
 export function AssignmentList({promotion,course,compact=false}:{promotion:string;course?:string;compact?:boolean}){
- const q=useAssignmentsQuery({promotion,course},{refetchOnMountOrArgChange:true})
+ const q=useAssignmentsQuery({promotion,course},{refetchOnMountOrArgChange:30,refetchOnFocus:true,refetchOnReconnect:true})
  const [filter,setFilter]=useState('upcoming')
  const now=new Date()
  const items=(q.currentData??[]).filter(x=>filter==='all'||(filter==='past'?parseDate(x.due_date)<=now:parseDate(x.due_date)>now))
