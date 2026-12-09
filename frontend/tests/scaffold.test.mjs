@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 const read = (path) => readFile(new URL('../'+path, import.meta.url), 'utf8')
 test('version et configuration shadcn', async () => {
   const pkg = JSON.parse(await read('package.json'))
-  assert.equal(pkg.version, '1.4.1')
+  assert.equal(pkg.version, '1.4.2')
   assert.ok(pkg.dependencies['@fontsource-variable/instrument-sans'])
   const config = JSON.parse(await read('components.json'))
   assert.equal(config.tailwind.css, 'src/index.css')
@@ -46,3 +46,5 @@ test('fréquentation sans identifiant de contenu',async()=>{const s=await read('
 test('confidentialité accessible sans encombrer les pages publiques',async()=>{for(const path of ['src/layouts/PublicLayout.tsx','src/features/academics/WelcomePage.tsx']){const s=await read(path);assert.ok(!s.includes('PrivacyNotice'));assert.match(s,/href="#\/confidentialite"/)}const app=await read('src/App.tsx');assert.ok(app.indexOf("if(path==='/confidentialite')return <Suspense")<app.indexOf("if(path==='/bienvenue'||path==='/promotions'||!promotion.selected)return"));assert.match(await read('src/features/audience/PrivacyPage.tsx'),/<PrivacyNotice\/>/);assert.match(await read('src/features/audience/track.ts'),/if\(path==='\/confidentialite'\)/)})
 
 test('header mobile sur une rangée',async()=>{const layout=await read('src/layouts/PublicLayout.tsx');const brand=await read('src/components/shared/brand.tsx');assert.match(layout,/flex-nowrap/);assert.match(layout,/<Brand compactHeader/);assert.match(brand,/min-w-0 flex-1/);assert.match(layout,/h-11 min-w-11/);assert.match(layout,/h-11 w-11/)})
+
+test('backoffice responsive : header fixe et navigation escamotable',async()=>{const s=await read('src/layouts/AdminLayout.tsx');assert.match(s,/data-testid="admin-header" className="fixed/);assert.match(s,/showModal\(\)/);assert.match(s,/aria-expanded=\{open\}/);assert.match(s,/aria-current=\{path===url/);assert.match(s,/lg:flex/);assert.match(s,/onLogout/);assert.match(s,/overflow-y-auto/);assert.match(s,/x.path!==\x27\/admin\/audience\x27\|\|admin/);})

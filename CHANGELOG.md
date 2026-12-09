@@ -1,5 +1,10 @@
 # Historique
 
+## 1.4.2 — Backoffice responsive
+- Header administratif fixe, déconnexion accessible et menu burger mobile avec panneau latéral modal.
+- Navigation regroupée, menu indépendant du défilement sur ordinateur, contenu accessible immédiatement.
+- Fermeture du menu par navigation, bouton, clic extérieur, Échap et passage en mode desktop ; focus géré par le dialogue natif.
+
 ## 1.4.1 — Instrument Sans
 - Nouvelle police variable Instrument Sans, hébergée localement, pour le portail, le backoffice et les pages statiques de production.
 - Correction du test navigateur de transferts après la migration shadcn Select.
