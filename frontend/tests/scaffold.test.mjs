@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 const read = (path) => readFile(new URL('../'+path, import.meta.url), 'utf8')
 test('version et configuration shadcn', async () => {
   const pkg = JSON.parse(await read('package.json'))
-  assert.equal(pkg.version, '1.3.8')
+  assert.equal(pkg.version, '1.3.9')
   assert.ok(pkg.dependencies['@fontsource-variable/dm-sans'])
   const config = JSON.parse(await read('components.json'))
   assert.equal(config.tailwind.css, 'src/index.css')
@@ -29,7 +29,7 @@ test('logo incorporé et absence de dépendance à une URL distante', async () =
 
 test('lock npm synchronisé avec la version applicative', async()=>{const pkg=JSON.parse(await read('package.json'));const lock=JSON.parse(await read('package-lock.json'));assert.equal(lock.version,pkg.version);assert.equal(lock.packages[''].version,pkg.version);assert.deepEqual(lock.packages[''].dependencies,pkg.dependencies);assert.deepEqual(lock.packages[''].devDependencies,pkg.devDependencies)})
 
-test('Bootstrap Icons et ressources du concepteur',async()=>{const pkg=JSON.parse(await read('package.json'));assert.equal(pkg.dependencies['bootstrap-icons'],'1.13.1');assert.ok(!pkg.dependencies['lucide-react']);assert.match(await read('public/favicon.svg'),/rx="48"/);const portrait=await readFile(new URL('../src/assets/branding/aaron-dizele.webp',import.meta.url));assert.equal(portrait.length,portrait.readUInt32LE(4)+8);assert.match(await read('src/pages/ModulePage.tsx'),/Aaron DIZELE KAFUTSHI/)})
+test('Mage Icons et ressources du concepteur',async()=>{const pkg=JSON.parse(await read('package.json'));assert.ok(!pkg.dependencies['bootstrap-icons']);assert.match(await read('src/components/shared/icons.tsx'),/mage-data/);assert.match(await read('public/licenses/mage-icons.txt'),/Apache License/);assert.ok(!pkg.dependencies['lucide-react']);assert.match(await read('public/favicon.svg'),/rx="48"/);const portrait=await readFile(new URL('../src/assets/branding/aaron-dizele.webp',import.meta.url));assert.equal(portrait.length,portrait.readUInt32LE(4)+8);assert.match(await read('src/pages/ModulePage.tsx'),/Aaron DIZELE KAFUTSHI/)})
 
 test('initialisation des promotions sans refetch prématuré',async()=>{const welcome=await read('src/features/academics/WelcomePage.tsx');const provider=await read('src/features/academics/promotion-context.tsx');assert.ok(!welcome.includes('useEffect'));assert.ok(!provider.includes('q.refetch()'));assert.match(provider,/promotions\.initiate\(undefined,\{subscribe:false,forceRefetch:true\}\)/)})
 
