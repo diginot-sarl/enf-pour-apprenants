@@ -8,6 +8,7 @@ const context=await browser.newContext({viewport:{width:390,height:844},isMobile
 const page=await context.newPage()
 const pageErrors=[]
 page.on('pageerror',err=>pageErrors.push(err.message))
+const choose=async (name,value)=>{await page.getByRole('combobox',{name,exact:true}).click();await page.locator('[role="option"][data-value="'+value+'"]').click()}
 const heading=async name=>page.getByRole('heading',{name,exact:true}).waitFor({timeout:20000})
 try{
  // Cold boot on a slow or unavailable API, with no service worker or local storage.
@@ -116,17 +117,17 @@ try{
  await page.getByText('Formats autorisés uniquement, 25 Mio maximum par fichier.',{exact:true}).waitFor()
  await page.getByRole('button',{name:'Retirer notes.pdf'}).click()
  assert.equal(await page.getByText('notes.pdf',{exact:true}).count(),0)
- await page.getByLabel('Type de contribution').selectOption('assignment')
+ await choose('Type de contribution','assignment')
  assert.equal(await page.locator('textarea[name=instructions],textarea[name=submission_method]').count(),0)
  assert.equal(await picker.getAttribute('multiple'),'')
  await picker.setInputFiles([{name:'tp.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4')},{name:'annexe.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4')}])
  await page.getByText('tp.pdf',{exact:true}).waitFor()
  await page.getByText('annexe.pdf',{exact:true}).waitFor()
- await page.getByLabel('Type de contribution').selectOption('announcement')
+ await choose('Type de contribution','announcement')
  assert.equal(await page.locator('textarea[name=content]').getAttribute('required'),null)
  assert.equal(await picker.getAttribute('multiple'),'')
  assert.equal(await page.getByText('tp.pdf',{exact:true}).count(),0)
- await page.getByLabel('Type de contribution').selectOption('correction')
+ await choose('Type de contribution','correction')
  assert.equal(await picker.getAttribute('multiple'),'')
  await page.getByLabel(/Information à corriger/).fill('Test de formulaire uniquement')
  assert.equal(await page.getByLabel('Intitulé (facultatif)').getAttribute('required'),null)
@@ -201,7 +202,7 @@ try{
    assert.equal(await page.getByRole('heading',{name:otherCourse.title,exact:true}).count(),0)
    await page.getByRole('link',{name:'Changer de promotion',exact:true}).last().click()
    await heading('Choisissez votre promotion')
-   await page.getByLabel('Promotion',{exact:true}).selectOption(other.id)
+   await choose('Promotion',other.id)
    await page.getByRole('button',{name:'Accéder à ma promotion'}).click()
    await heading(otherCourse.title)
    await page.goto(base+'/#/cours')

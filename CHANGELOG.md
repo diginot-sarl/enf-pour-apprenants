@@ -1,5 +1,11 @@
 # Historique
 
+## 1.4.0 — Navigation et formulaires
+- Promotion affichée sous le titre d’accueil et recherche tronquée sur une ligne.
+- Chargement initial ENF au lieu du texte HTML transitoire ; contenu alternatif sans JavaScript conservé.
+- Sélecteurs Radix/shadcn dans le portail et l’administration ; sélections multiples adaptées avec cases à cocher.
+- Action d’installation PWA si le navigateur émet beforeinstallprompt ; aucun popup forcé.
+
 ## 1.3.9 — Mage Icons
 - Remplacement intégral du rendu Bootstrap Icons par les SVG Mage locaux (licence Apache 2.0).
 - Icônes remplies et couleurs sémantiques pour les raccourcis, rubriques, navigation et cartes ; actions secondaires sobres.
