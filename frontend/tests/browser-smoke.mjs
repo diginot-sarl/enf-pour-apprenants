@@ -36,6 +36,16 @@ try{
  assert.equal(await page.evaluate(()=>localStorage.getItem('enf.promotion.confirmed')),null)
  await page.getByRole('button',{name:'Accéder à ma promotion'}).click()
  await heading('Bienvenue dans votre promotion')
+ const shortcutGrid=page.locator('main section').first()
+ for(const [name,color] of [['book-fill','rgb(29, 78, 216)'],['file-records-fill','rgb(67, 56, 202)'],['calendar-2-fill','rgb(14, 116, 144)'],['checklist-note-fill','rgb(146, 64, 14)'],['megaphone-a-fill','rgb(190, 24, 93)'],['file-upload-fill','rgb(4, 120, 87)']]){
+  const icon=shortcutGrid.locator('[data-mage-icon="'+name+'"]')
+  await icon.waitFor()
+  assert.equal(await icon.getAttribute('data-icon-variant'),'fill')
+  assert.equal(await icon.evaluate(el=>getComputedStyle(el).color),color)
+  assert.equal(await icon.locator('svg').count(),1)
+ }
+ assert.equal(await page.locator('header [data-mage-icon="search"]').getAttribute('data-icon-variant'),'outline')
+ assert.equal(await page.locator('.bi').count(),0)
  assert.equal(await page.locator('header').getByRole('link',{name:'Changer de promotion'}).count(),1)
  await page.locator('header').getByText(/Tronc commun — Cycle A/).waitFor()
  // Compact header: buttons must stay beside the brand, not on a second row.
@@ -92,7 +102,7 @@ try{
  await page.getByRole('link',{name:/Statistique/}).first().click()
  await heading('Statistique')
  await page.getByTestId('course-header').waitFor()
- assert.equal(await page.getByTestId('course-header').locator('.bi-book').count(),0)
+ assert.equal(await page.getByTestId('course-header').locator('[data-mage-icon="book-fill"]').count(),0)
  await page.getByRole('button',{name:'Travaux pratiques',exact:true}).click()
  await page.getByRole('button',{name:'Supports',exact:true}).click()
  await page.goto(base+'/#/contribuer')

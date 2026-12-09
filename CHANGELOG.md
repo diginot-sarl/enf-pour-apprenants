@@ -1,5 +1,11 @@
 # Historique
 
+## 1.3.9 — Mage Icons
+- Remplacement intégral du rendu Bootstrap Icons par les SVG Mage locaux (licence Apache 2.0).
+- Icônes remplies et couleurs sémantiques pour les raccourcis, rubriques, navigation et cartes ; actions secondaires sobres.
+- Suppression de la dépendance Bootstrap Icons et du paquet dans le lockfile, sans nouvelle dépendance ni appel CDN.
+- Tests de rendu et budget de performance conservés.
+
 ## 1.3.8 — Identité ENF et performances
 - Icônes PWA officielles PNG/SVG, splash ENF sans délai artificiel et guide public harmonisé.
 - Modules accueil, confidentialité et à propos chargés à la demande ; requêtes d’accueil différées hors écran.
