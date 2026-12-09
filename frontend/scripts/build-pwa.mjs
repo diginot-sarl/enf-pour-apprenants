@@ -11,6 +11,8 @@ function include(key){if(seen.has(key))return;seen.add(key);const entry=manifest
  for(const dependency of entry.imports||[])include(dependency)
 }
 entries.forEach(include)
+// Keep the home module available offline even when the first visit preceded SW activation.
+for(const key of Object.keys(manifest))if(key.endsWith('/pages/HomePage.tsx'))include(key)
 // Version includes all output assets, even lazy chunks; no stale worker after a partial rebuild.
 const hash=createHash('sha256')
 for(const path of (await readdir('dist/assets')).sort()){hash.update(path);hash.update(await readFile(join('dist/assets',path)))}

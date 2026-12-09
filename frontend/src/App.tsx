@@ -1,4 +1,3 @@
-import {PrivacyPage} from '@/features/audience/PrivacyPage'
 import {syncGooglePage,CONSENT_EVENT} from '@/features/audience/googleAnalytics'
 import {trackPage} from '@/features/audience/track'
 import {TransferPanel} from '@/features/uploads/TransferPanel'
@@ -7,12 +6,13 @@ import {lazy,Suspense,useEffect} from 'react'
 import {WelcomePage} from '@/features/academics/WelcomePage'
 import {PromotionProvider,usePromotion} from '@/features/academics/promotion-context'
 import {PublicLayout} from '@/layouts/PublicLayout'
-import {HomePage} from '@/pages/HomePage'
-import {ModulePage} from '@/pages/ModulePage'
-import {LoadingState} from '@/components/shared/states'
+import {SplashScreen} from '@/components/shared/SplashScreen'
 import {useTheme} from '@/hooks/use-theme'
 import {useRoute} from '@/hooks/use-route'
 import {publicNav,adminNav} from '@/app/navigation'
+const HomePage=lazy(()=>import('@/pages/HomePage').then(m=>({default:m.HomePage})))
+const ModulePage=lazy(()=>import('@/pages/ModulePage').then(m=>({default:m.ModulePage})))
+const PrivacyPage=lazy(()=>import('@/features/audience/PrivacyPage').then(m=>({default:m.PrivacyPage})))
 const ContributionPage=lazy(()=>import('@/features/contributions/ContributionPage').then(m=>({default:m.ContributionPage})))
 const SchedulePage=lazy(()=>import('@/features/information/SchedulePage').then(m=>({default:m.SchedulePage})))
 const AssignmentsPage=lazy(()=>import('@/features/information/AssignmentsPage').then(m=>({default:m.AssignmentsPage})))
@@ -39,11 +39,12 @@ function AppContent(){
  const welcome=path==='/bienvenue'||path==='/promotions'||!promotion.selected
  useEffect(()=>{trackPage(path,!adminPath&&promotion.isLoading,welcome)},[path,adminPath,promotion.isLoading,welcome])
  useEffect(()=>{const sync=()=>syncGooglePage(path,!adminPath&&promotion.isLoading,welcome);sync();window.addEventListener(CONSENT_EVENT,sync);window.addEventListener('storage',sync);return()=>{window.removeEventListener(CONSENT_EVENT,sync);window.removeEventListener('storage',sync)}},[path,adminPath,promotion.isLoading,welcome])
- if(path==='/admin'||path.startsWith('/admin/'))return <RouteBoundary><Suspense fallback={<LoadingState/>}><AdminPage path={path} {...theme}/></Suspense></RouteBoundary>
- if(path==='/confidentialite')return <PrivacyPage/>
+ if(path==='/admin'||path.startsWith('/admin/'))return <RouteBoundary><Suspense fallback={<SplashScreen compact/>}><AdminPage path={path} {...theme}/></Suspense></RouteBoundary>
+ if(path==='/confidentialite')return <Suspense fallback={<SplashScreen/>}><PrivacyPage/></Suspense>
+ if(promotion.isLoading)return <SplashScreen/>
  const requested=new URLSearchParams(window.location.hash.split('?')[1]||'').get('return')||'/'
  const safeReturn=/^\/(cours|supports|travaux-pratiques|communiques)\/[a-zA-Z0-9]+$/.test(requested)||/^\/supports\/[a-zA-Z0-9]+\/lire$/.test(requested)?requested:'/'
  if(path==='/bienvenue'||path==='/promotions'||!promotion.selected)return <WelcomePage key={path+safeReturn} destination={path==='/bienvenue'?safeReturn:path==='/promotions'?'/':path}/>
- if(/^\/supports\/[a-zA-Z0-9]+\/lire$/.test(path))return <RouteBoundary key={promotion.selected.id+path}><Suspense fallback={<LoadingState/>}><PdfReaderPage id={path.split('/')[2]}/></Suspense></RouteBoundary>
- return <PublicLayout path={path}><RouteBoundary key={promotion.selected.id+path}><Suspense fallback={<LoadingState/>}>{path==='/'?<HomePage/>:path==='/cours'?<CoursesPage/>:/^\/cours\/[a-zA-Z0-9]+$/.test(path)?<CoursePage key={path} id={path.split('/')[2]}/>:path==='/supports'?<LibraryPage/>:/^\/supports\/[a-zA-Z0-9]+$/.test(path)?<ResourcePage key={path} id={path.split('/')[2]}/>:path==='/horaires'?<SchedulePage/>:path==='/travaux-pratiques'?<AssignmentsPage/>:/^\/travaux-pratiques\/[a-zA-Z0-9]+$/.test(path)?<AssignmentPage key={path} id={path.split('/')[2]}/>:path==='/communiques'?<AnnouncementsPage/>:/^\/communiques\/[a-zA-Z0-9]+$/.test(path)?<AnnouncementPage key={path} id={path.split('/')[2]}/>:path==='/contribuer'?<ContributionPage/>:path==='/recherche'?<SearchPage/>:<ModulePage path={path}/>}</Suspense></RouteBoundary></PublicLayout>
+ if(/^\/supports\/[a-zA-Z0-9]+\/lire$/.test(path))return <RouteBoundary key={promotion.selected.id+path}><Suspense fallback={<SplashScreen compact/>}><PdfReaderPage id={path.split('/')[2]}/></Suspense></RouteBoundary>
+ return <PublicLayout path={path}><RouteBoundary key={promotion.selected.id+path}><Suspense fallback={<SplashScreen compact/>}>{path==='/'?<HomePage/>:path==='/cours'?<CoursesPage/>:/^\/cours\/[a-zA-Z0-9]+$/.test(path)?<CoursePage key={path} id={path.split('/')[2]}/>:path==='/supports'?<LibraryPage/>:/^\/supports\/[a-zA-Z0-9]+$/.test(path)?<ResourcePage key={path} id={path.split('/')[2]}/>:path==='/horaires'?<SchedulePage/>:path==='/travaux-pratiques'?<AssignmentsPage/>:/^\/travaux-pratiques\/[a-zA-Z0-9]+$/.test(path)?<AssignmentPage key={path} id={path.split('/')[2]}/>:path==='/communiques'?<AnnouncementsPage/>:/^\/communiques\/[a-zA-Z0-9]+$/.test(path)?<AnnouncementPage key={path} id={path.split('/')[2]}/>:path==='/contribuer'?<ContributionPage/>:path==='/recherche'?<SearchPage/>:<ModulePage path={path}/>}</Suspense></RouteBoundary></PublicLayout>
 }
