@@ -4,8 +4,8 @@ import { readFile } from 'node:fs/promises'
 const read = (path) => readFile(new URL('../'+path, import.meta.url), 'utf8')
 test('version et configuration shadcn', async () => {
   const pkg = JSON.parse(await read('package.json'))
-  assert.equal(pkg.version, '1.4.0')
-  assert.ok(pkg.dependencies['@fontsource-variable/dm-sans'])
+  assert.equal(pkg.version, '1.4.1')
+  assert.ok(pkg.dependencies['@fontsource-variable/instrument-sans'])
   const config = JSON.parse(await read('components.json'))
   assert.equal(config.tailwind.css, 'src/index.css')
 })
@@ -15,7 +15,7 @@ test('navigation et thèmes prévus', async () => {
   const css = await read('src/index.css')
   assert.ok(!css.includes(':root.dark'))
   assert.ok(css.includes('color-scheme: light'))
-  assert.ok(css.includes('DM Sans Variable'))
+  assert.ok(css.includes('Instrument Sans Variable'))
 })
 test('logo incorporé et absence de dépendance à une URL distante', async () => {
   const bytes = await readFile(new URL('../src/assets/branding/logo-enf-ok.webp', import.meta.url))

@@ -37,6 +37,9 @@ try{
  assert.equal(await page.evaluate(()=>localStorage.getItem('enf.promotion.confirmed')),null)
  await page.getByRole('button',{name:'Accéder à ma promotion'}).click()
  await heading('Bienvenue dans votre promotion')
+ await page.evaluate(()=>document.fonts.ready)
+ assert.match(await page.locator('body').evaluate(el=>getComputedStyle(el).fontFamily),/Instrument Sans Variable/)
+ assert.ok(await page.evaluate(()=>Array.from(document.fonts).some(f=>f.family.includes('Instrument Sans Variable')&&f.status==='loaded')))
  const shortcutGrid=page.locator('main section').first()
  for(const [name,color] of [['book-fill','rgb(29, 78, 216)'],['file-records-fill','rgb(67, 56, 202)'],['calendar-2-fill','rgb(14, 116, 144)'],['checklist-note-fill','rgb(146, 64, 14)'],['megaphone-a-fill','rgb(190, 24, 93)'],['file-upload-fill','rgb(4, 120, 87)']]){
   const icon=shortcutGrid.locator('[data-mage-icon="'+name+'"]')

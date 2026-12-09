@@ -1,5 +1,9 @@
 # Historique
 
+## 1.4.1 — Instrument Sans
+- Nouvelle police variable Instrument Sans, hébergée localement, pour le portail, le backoffice et les pages statiques de production.
+- Correction du test navigateur de transferts après la migration shadcn Select.
+
 ## 1.4.0 — Navigation et formulaires
 - Promotion affichée sous le titre d’accueil et recherche tronquée sur une ligne.
 - Chargement initial ENF au lieu du texte HTML transitoire ; contenu alternatif sans JavaScript conservé.

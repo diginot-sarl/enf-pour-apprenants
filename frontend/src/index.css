@@ -1,8 +1,8 @@
-@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/instrument-sans";
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 @theme inline {
-  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

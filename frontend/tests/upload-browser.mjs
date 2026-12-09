@@ -10,7 +10,7 @@ try{
  await page.goto(base+'/#/contribuer')
  await page.getByRole('button',{name:'Accéder à ma promotion'}).click()
  await page.getByRole('heading',{name:'Contribuer',exact:true}).waitFor()
- const select=page.locator('select[name=course]');await select.locator('option').nth(1).waitFor({state:'attached'});await select.selectOption({index:1})
+ const select=page.getByRole('combobox',{name:'Cours',exact:true});await select.click();await page.getByRole('option').first().click();assert.ok(await page.locator('input[type=hidden][name=course]').inputValue())
  const tag=randomBytes(6).toString('hex')
  const files=[{name:'lot-a-'+tag+'.pdf',mimeType:'application/pdf',buffer:Buffer.concat([Buffer.from('%PDF-1.4\n'),randomBytes(1048576+55),Buffer.from('\n%%EOF')])},{name:'lot-b-'+tag+'.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\n%'+tag+'\n%%EOF')}]
  await page.locator('input[name=files]').setInputFiles(files)

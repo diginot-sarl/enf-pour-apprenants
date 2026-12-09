@@ -11,6 +11,21 @@ function include(key){if(seen.has(key))return;seen.add(key);const entry=manifest
  for(const dependency of entry.imports||[])include(dependency)
 }
 entries.forEach(include)
+// Reuse Vite's actual hashed local font URLs in the standalone guide and initial
+// HTML loader, without a second font download or a Google Fonts request.
+const fontFaces=[]
+for(const path of precache){
+ if(!path.endsWith('.css')||path==='/seo.css')continue
+ const css=await readFile('dist'+path,'utf8')
+ for(const face of css.matchAll(/@font-face\s*\{[^}]+\}/g)){
+  if(!/Instrument Sans Variable/i.test(face[0]))continue
+  fontFaces.push(face[0])
+  for(const url of face[0].matchAll(/url\(["']?(\/assets\/[^)"']+)["']?\)/g))precache.add(url[1])
+ }
+}
+if(!fontFaces.length)throw new Error('Instrument Sans font faces missing from build')
+await writeFile('dist/seo.css',(await readFile('dist/seo.css','utf8'))+'\n'+fontFaces.join('\n')+'\n')
+
 // Keep the home module available offline even when the first visit preceded SW activation.
 for(const key of Object.keys(manifest))if(key.endsWith('/pages/HomePage.tsx'))include(key)
 // Version includes all output assets, even lazy chunks; no stale worker after a partial rebuild.
