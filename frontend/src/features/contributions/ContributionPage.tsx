@@ -1,3 +1,4 @@
+import {googleEvent} from '@/features/audience/googleAnalytics'
 import {useState,type FormEvent} from 'react'
 import {skipToken} from '@reduxjs/toolkit/query'
 import {Upload,Plus,Trash2,CheckCircle2} from '@/components/shared/icons'
@@ -48,7 +49,7 @@ export function ContributionPage(){
    if(selectedFiles.length>5||selectedFiles.reduce((n,f)=>n+f.size,0)>25*1024*1024)throw new Error('Maximum 5 pièces jointes et 25 Mio au total.')
    if(hasFile){body.set('has_file','yes');for(const file of selectedFiles)body.append('file',file)}
 
-   await send(body).unwrap();form.reset();setSelectedFiles([]);setCourse('');setSessions([emptySession()])
+   await send(body).unwrap();googleEvent('contribution_received');form.reset();setSelectedFiles([]);setCourse('');setSessions([emptySession()])
   }catch(err){setMessage(err instanceof Error?err.message:(err as {message?:string})?.message||'Impossible d’envoyer la contribution.')}
  }
  if(state.isSuccess&&state.data)return <Card className="space-y-4 p-6"><CheckCircle2 className="text-success" size={32}/><h1 className="text-2xl font-bold">Merci pour votre contribution</h1><p>{state.data.status==='published'?'Votre contenu a été publié automatiquement.':'Votre proposition est en attente de modération. Elle n’est pas encore publique.'}</p><p className="break-all text-sm text-muted-foreground">Référence : {state.data.id}</p>{state.data.published_id&&kind!=='schedule'&&<Button asChild><a href={'#/'+({resource:'supports',assignment:'travaux-pratiques',announcement:'communiques',correction:'cours'}[kind])+'/'+state.data.published_id}>Voir la publication</a></Button>}<Button variant="outline" onClick={()=>{state.reset();setMessage('')}}>Nouvelle contribution</Button></Card>

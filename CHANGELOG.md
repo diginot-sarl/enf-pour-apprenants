@@ -1,5 +1,10 @@
 # Historique
 
+## 1.3.7 — Firebase Analytics
+- Google tag du flux Firebase enf-apprenants, pages SPA normalisées, événements métier sans données pédagogiques.
+- Consentement facultatif, aucun chargement Google avant accord, exclusion des routes privées, DNT/GPC et opt-out respectés.
+- Statistiques internes SQLite conservées ; Umami abandonné. Aucun paquet npm supplémentaire.
+
 ## 1.3.6 — Header mobile compact
 - Logo, titre, promotion et actions alignés sur une rangée, texte adaptable sans chevauchement.
 - Boutons de 44 px minimum, navigation et header desktop conservés.

@@ -1,3 +1,3 @@
-# Espace pour apprenants — V1.3.6
+# Espace pour apprenants — V1.3.7
 
-Correction du header public sur smartphone : une rangée flexible avec logo réduit, titre et promotion qui peuvent revenir à la ligne dans leur propre bloc, actions de recherche et changement de promotion toujours à droite. Cibles tactiles de 44 px, libellé complet de changement de promotion sur ordinateur. Navigation inférieure inchangée. Aucun changement de backend, de collecte ou de base de données. Tests navigateur de géométrie ajoutés.
+Firebase Analytics via la balise Google officielle, flux Web G-JEYMXPZLQH du projet enf-apprenants. Pages publiques normalisées, clics de téléchargement et de partage WhatsApp, contributions reçues pendant la navigation publique. Consentement facultatif distinct, respect des préférences existantes, aucune balise chargée avant accord. Désactiver les mesures améliorées du flux GA4 avant déploiement pour éviter les événements automatiques et les URL brutes. Les statistiques internes SQLite restent indépendantes. Aucun changement PocketBase ni nouveau paquet npm. Voir docs/SEO_ANALYTICS.md pour configuration et vérification.

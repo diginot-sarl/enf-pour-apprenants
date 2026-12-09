@@ -1,3 +1,4 @@
+import {googleEvent} from '@/features/audience/googleAnalytics'
 import {pb} from '@/lib/pocketbase'
 import {store} from '@/app/store'
 import {resourcesApi} from '@/features/resources/api'
@@ -48,6 +49,7 @@ async function transfer(t:Transfer){
   if(!reply.receipt){update(t.key,{state:'checking'});reply=await request('finish',{key:t.key},signal)}
   if(!reply.receipt)throw new Error('Confirmation serveur manquante.')
   await erase(t.key)
+  googleEvent('contribution_received')
   update(t.key,{state:'done',offset:t.file.size,receipt:reply.receipt,message:undefined})
   store.dispatch(resourcesApi.util.invalidateTags(['Resources']))
  }catch(e){if(!['paused','queued'].includes(rows.find(x=>x.key===t.key)?.state||''))update(t.key,{state:!navigator.onLine?'paused':'error',message:!navigator.onLine?'Connexion interrompue. Reprenez après reconnexion.':e instanceof Error?e.message:'Transfert interrompu.'})}
