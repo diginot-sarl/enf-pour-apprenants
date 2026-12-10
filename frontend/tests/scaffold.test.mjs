@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 const read = (path) => readFile(new URL('../'+path, import.meta.url), 'utf8')
 test('version et configuration shadcn', async () => {
   const pkg = JSON.parse(await read('package.json'))
-  assert.equal(pkg.version, '1.4.3')
+  assert.equal(pkg.version, '1.4.4')
   assert.ok(pkg.dependencies['@fontsource-variable/instrument-sans'])
   const config = JSON.parse(await read('components.json'))
   assert.equal(config.tailwind.css, 'src/index.css')
@@ -50,3 +50,5 @@ test('header mobile sur une rangée',async()=>{const layout=await read('src/layo
 test('backoffice responsive : header fixe et navigation escamotable',async()=>{const s=await read('src/layouts/AdminLayout.tsx');assert.match(s,/data-testid="admin-header" className="fixed/);assert.match(s,/showModal\(\)/);assert.match(s,/aria-expanded=\{open\}/);assert.match(s,/aria-current=\{path===url/);assert.match(s,/lg:flex/);assert.match(s,/onLogout/);assert.match(s,/overflow-y-auto/);assert.match(s,/x.path!==\x27\/admin\/audience\x27\|\|admin/);})
 
 test('carte de bienvenue avec la photo réelle ENF locale',async()=>{const home=await read('src/pages/HomePage.tsx');assert.match(home,/enf-campus\.webp/);assert.match(home,/data-testid="home-hero"/);assert.match(home,/truncate whitespace-nowrap/);const b=await readFile(new URL('../src/assets/branding/enf-campus.webp',import.meta.url));assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WEBP');assert.equal(b.length,11050);assert.equal(b.readUInt32LE(4)+8,b.length);assert.equal((await import('node:crypto')).createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),'b5a23c13ba7e8a35a32c71d4f96feac4e2085c22')})
+
+test('page juridique et réglages uniquement dans la page dédiée',async()=>{for(const p of ['src/pages/HomePage.tsx','src/features/academics/WelcomePage.tsx','src/layouts/PublicLayout.tsx'])assert.ok(!(await read(p)).includes('AnalyticsConsent'));const legal=await read('src/features/audience/PrivacyPage.tsx');assert.match(legal,/Conditions d’utilisation/);assert.match(legal,/Politique de confidentialité/i);assert.match(legal,/<AnalyticsConsent settings\/>/);assert.match(legal,/mailto:aldizele@gmail.com/);assert.match(await read('src/features/audience/googleAnalytics.ts'),/googleChoice\(\)==='yes'/);assert.match(await read('src/features/audience/track.ts'),/if\(optedOut\(\)\|\|navigator.doNotTrack/);assert.match(await read('public/guide.html'),/href="\/#\/confidentialite"/)})

@@ -1,6 +1,5 @@
 import campusPhoto from '@/assets/branding/enf-campus.webp'
 import {DeferredSection} from '@/components/shared/DeferredSection'
-import {AnalyticsConsent} from '@/features/audience/AnalyticsConsent'
 import {ScheduleContent} from '@/features/information/SchedulePage'
 import {AssignmentList} from '@/features/information/AssignmentsPage'
 import {AnnouncementList} from '@/features/information/AnnouncementsPage'
@@ -26,7 +25,6 @@ export function HomePage(){
    <a href="#/recherche" data-testid="home-search" aria-label="Rechercher un cours, un support, un enseignant" className="flex min-h-12 min-w-0 items-center gap-3 rounded-lg border border-white/70 bg-white px-3 text-sm text-muted-foreground shadow-sm hover:bg-slate-50 focus-visible:outline-white sm:px-4"><Search size={20} className="shrink-0"/><span className="min-w-0 flex-1 truncate whitespace-nowrap">Rechercher un cours, un support, un enseignant…</span></a>
   </div>
  </div><div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">{shortcuts.map(({path,label,icon:Icon},i)=><a key={path} href={'#'+path} className="group rounded-lg"><Card className={"flex h-full flex-col items-center justify-center gap-3 p-4 text-center transition hover:shadow-sm hover:border-current "+tones[i]}><span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/80"><Icon size={28} colored/></span><span className="text-sm font-semibold">{label}</span></Card></a>)}</div></section>
- <AnalyticsConsent/>
  <section>{title('Derniers supports de cours','/supports')}<DeferredSection><ResourceList promotion={selected.id} compact/></DeferredSection></section>
  <div className="grid items-start gap-6 lg:grid-cols-2"><section>{title('Au programme aujourd’hui','/horaires','Horaire complet')}<DeferredSection><ScheduleContent promotion={selected.id} compact/></DeferredSection></section><div className="space-y-6"><section>{title('Prochains travaux pratiques','/travaux-pratiques')}<DeferredSection><AssignmentList promotion={selected.id} compact/></DeferredSection></section><section>{title('Derniers communiqués','/communiques')}<DeferredSection><AnnouncementList promotion={selected.id} compact/></DeferredSection></section></div></div></div>
 }

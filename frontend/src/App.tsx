@@ -30,7 +30,7 @@ export default function App(){return <RouteBoundary><PromotionProvider><AppConte
 function AppContent(){
  const path=useRoute(),theme=useTheme(),promotion=usePromotion()
  useEffect(()=>{
-  const section=path==='/confidentialite'?'Confidentialité':[...publicNav,...adminNav].find(x=>x.path===path||x.path!=='/'&&path.startsWith(x.path+'/'))?.label
+  const section=path==='/confidentialite'?'Conditions d’utilisation et politique de confidentialité':[...publicNav,...adminNav].find(x=>x.path===path||x.path!=='/'&&path.startsWith(x.path+'/'))?.label
   const admin=path==='/admin'||path.startsWith('/admin/')
   document.title=path==='/'?'Espace pour apprenants ENF – Supports de cours, horaires et TP':(section||'Espace pour apprenants')+' | ENF – Espace pour apprenants'
   document.querySelector('meta[name="robots"]')?.setAttribute('content',admin?'noindex,nofollow':'index,follow,max-image-preview:large')

@@ -1,5 +1,10 @@
 # Historique
 
+## 1.4.4 — Informations légales
+- Retrait de la carte de consentement Analytics de l’accueil et de la sélection de promotion.
+- Page Conditions d’utilisation et politique de confidentialité, accessible sans promotion depuis les liens existants et le guide.
+- Statistiques internes par défaut inchangées ; choix Google Analytics uniquement dans la page juridique, refus antérieurs et signaux de confidentialité conservés.
+
 ## 1.4.3 — Accueil illustré
 - Carte de bienvenue avec photo réelle ENF fournie, titre, promotion et recherche regroupés.
 - Image WebP locale optimisée (640 × 427, 11 050 octets), voile contrasté et cadrage responsive ; raccourcis conservés sous la carte.
