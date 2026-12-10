@@ -8,6 +8,7 @@ const buttonVariants = cva(
   { variants: { variant: {
     default: 'bg-primary text-primary-foreground hover:opacity-90',
     outline: 'border border-border bg-card hover:bg-muted',
+    destructive: 'bg-destructive text-destructive-foreground hover:opacity-90',
   } }, defaultVariants: { variant: 'default' } },
 )
 export function Button({ className, variant, asChild = false, ...props }: ComponentProps<'button'> & VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
