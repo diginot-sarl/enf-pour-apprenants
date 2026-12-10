@@ -1,5 +1,5 @@
 import * as SelectPrimitive from '@radix-ui/react-select'
-import {Children,isValidElement,useEffect,useId,useRef,useState,type ReactNode,type ReactElement} from 'react'
+import {Children,createContext,isValidElement,useContext,useEffect,useId,useRef,useState,type ReactNode,type ReactElement} from 'react'
 import {Check,ChevronDown} from '@/components/shared/icons'
 function ChevronUpCompat({size}:{size:number}){return <span className="inline-flex rotate-180"><ChevronDown size={size}/></span>}
 import {cn} from '@/lib/utils'
@@ -11,8 +11,10 @@ export const SelectValue=SelectPrimitive.Value
 export function SelectTrigger({className,children,...props}:React.ComponentProps<typeof SelectPrimitive.Trigger>){
  return <SelectPrimitive.Trigger {...props} data-enf-select="" className={cn('flex min-h-11 min-w-0 w-full items-center justify-between gap-2 rounded-md border border-input bg-card px-3 py-2 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 data-[placeholder]:text-muted-foreground',className)}><span className="min-w-0 flex-1 truncate">{children}</span><SelectPrimitive.Icon asChild><ChevronDown size={16} className="shrink-0 text-muted-foreground"/></SelectPrimitive.Icon></SelectPrimitive.Trigger>
 }
+export const SelectPortalContext=createContext<HTMLElement|null>(null)
 export function SelectContent({children,...props}:React.ComponentProps<typeof SelectPrimitive.Content>){
- return <SelectPrimitive.Portal><SelectPrimitive.Content {...props} position="popper" sideOffset={5} className="z-[100] min-w-[var(--radix-select-trigger-width)] max-w-[calc(100vw-24px)] overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-lg"><SelectPrimitive.ScrollUpButton className="flex justify-center py-1"><ChevronUpCompat size={16}/></SelectPrimitive.ScrollUpButton><SelectPrimitive.Viewport className="max-h-[min(18rem,var(--radix-select-content-available-height))] p-1">{children}</SelectPrimitive.Viewport><SelectPrimitive.ScrollDownButton className="flex justify-center py-1"><ChevronDown size={16}/></SelectPrimitive.ScrollDownButton></SelectPrimitive.Content></SelectPrimitive.Portal>
+ const container=useContext(SelectPortalContext)
+ return <SelectPrimitive.Portal container={container??undefined}><SelectPrimitive.Content {...props} position="popper" sideOffset={5} className="z-[100] min-w-[var(--radix-select-trigger-width)] max-w-[calc(100vw-24px)] overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-lg"><SelectPrimitive.ScrollUpButton className="flex justify-center py-1"><ChevronUpCompat size={16}/></SelectPrimitive.ScrollUpButton><SelectPrimitive.Viewport className="max-h-[min(18rem,var(--radix-select-content-available-height))] p-1">{children}</SelectPrimitive.Viewport><SelectPrimitive.ScrollDownButton className="flex justify-center py-1"><ChevronDown size={16}/></SelectPrimitive.ScrollDownButton></SelectPrimitive.Content></SelectPrimitive.Portal>
 }
 export function SelectItem({children,...props}:React.ComponentProps<typeof SelectPrimitive.Item>){
  return <SelectPrimitive.Item {...props} data-value={props.value} className="relative flex min-h-10 cursor-default select-none items-center rounded-sm py-2 pl-8 pr-3 text-sm outline-none data-[highlighted]:bg-accent data-[disabled]:opacity-50"><span className="absolute left-2 flex items-center"><SelectPrimitive.ItemIndicator><Check size={16}/></SelectPrimitive.ItemIndicator></span><SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText></SelectPrimitive.Item>
